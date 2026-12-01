@@ -1,407 +1,584 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap');
 
-/* Rewear - shared website styling */
+/* ReWear — sage + rose hang-tag palette */
+
+:root {
+  --bg: #c9d5c5;            /* page: soft sage fog */
+  --bg-deep: #b9c8b5;       /* gradient depth */
+  --surface: #e3eadf;       /* cards, panels (never pure white) */
+  --surface-2: #d4dfd0;     /* hover, inputs bg, placeholders */
+  --forest: #1d3629;        /* primary ink + buttons */
+  --forest-light: #2f5240;
+  --ink: #223028;
+  --muted: #475a4d;         /* AA on sage + surface */
+  --line: #a8b9a4;
+  --rose: #b24d66;          /* accent: prices, focus, highlights */
+  --rose-soft: #e8c5cc;
+  --danger: #9a4538;
+
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 22px;
+
+  --display: 'Fraunces', Georgia, serif;
+  --body: 'Hanken Grotesk', system-ui, sans-serif;
+}
 
 * {
   box-sizing: border-box;
 }
 
-body {
-  margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  background-color: #f7f5f0;
-  color: #26352d;
+html {
+  scroll-behavior: smooth;
 }
 
-h1,
-h2 {
-  color: #26352d;
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(900px 600px at 8% -5%, #d9e3d5 0%, transparent 60%),
+    radial-gradient(800px 700px at 100% 30%, var(--bg-deep) 0%, transparent 65%),
+    var(--bg);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select {
+  font: inherit;
 }
 
 button {
-  background-color: #385943;
-  color: white;
-  border: none;
-  padding: 12px 22px;
-  border-radius: 8px;
-  font-size: 15px;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease;
 }
 
-button:hover {
-  background-color: #294331;
+:focus-visible {
+  outline: 3px solid var(--rose);
+  outline-offset: 2px;
 }
 
-input,
-textarea {
-  width: 100%;
-  padding: 12px;
-  margin: 8px 0 18px;
-  border: 1px solid #d5d9d2;
-  border-radius: 8px;
-  font-size: 15px;
-  background-color: white;
+::selection {
+  background: var(--rose-soft);
+  color: var(--forest);
 }
 
-input:focus,
-textarea:focus {
-  outline: 2px solid #8da894;
-  border-color: #385943;
+/* NAVIGATION */
+
+.rewear-header {
+  min-height: 80px;
+  padding: 16px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(201, 213, 197, .82);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
 
-label {
-  display: block;
+.rewear-logo {
+  color: var(--forest);
+  font-family: var(--display);
+  font-size: 34px;
   font-weight: 600;
-  color: #45554a;
-}
-
-a {
-  color: #385943;
+  letter-spacing: -1px;
   text-decoration: none;
 }
 
-a:hover {
-  text-decoration: underline;
-}
-
-.auth-container {
-  max-width: 420px;
-  margin: 60px auto;
-  padding: 35px;
-  background-color: white;
-  border-radius: 16px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-}
-
-.auth-container h1 {
-  text-align: center;
-  font-size: 32px;
-  line-height: 1.2;
-  margin: 20px 0 12px;
-  font-weight: 600;
-}
-
-.auth-container p {
-  text-align: center;
-  line-height: 1.6;
-}
-
-.auth-container button {
-  width: 100%;
-}
-
-.profile-container {
-  max-width: 600px;
-  margin: 60px auto;
-  padding: 35px;
-  background-color: white;
-  border-radius: 16px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-}
-
-.profile-container h1 {
-  text-align: center;
-  margin-bottom: 25px;
-}
-
-.profile-container h2 {
-  text-align: center;
-  font-size: 28px;
-}
-
-.profile-container p {
-  line-height: 1.7;
-  color: #536157;
-}
-
-.profile-container img {
-  display: block;
-  margin: 20px auto;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.profile-container a {
-  font-weight: 600;
-}
-
-.rewear-header {
+.rewear-header nav {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: 20px 50px;
-  background-color: white;
-  border-bottom: 1px solid #e5e7e2;
-}
-
-.rewear-logo {
-  font-size: 28px;
-  font-weight: bold;
-  color: #385943;
-  letter-spacing: 1px;
-}
-
-.rewear-header nav {
-  display: flex;
-  gap: 25px;
-}
-
-.rewear-header nav a {
-  color: #45554a;
-  font-weight: 600;
-}
-
-.rewear-header nav a:hover {
-  color: #385943;
-}
-
-@media (max-width: 600px) {
-  .rewear-header {
-    flex-direction: column;
-    gap: 15px;
-    padding: 20px;
-  }
-
-  .rewear-header nav {
-    gap: 15px;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .auth-container,
-  .profile-container {
-    margin: 25px 15px;
-    padding: 25px;
-  }
-}
-
-.welcome-section {
-  text-align: center;
-  margin-bottom: 30px;
-}
-
-.welcome-tagline {
-  font-size: 11px;
-  font-weight: bold;
-  letter-spacing: 2px;
-  color: #7b927e;
-  margin-bottom: 12px;
-}
-
-.welcome-section h2 {
-  font-size: 26px;
-  margin: 0 0 12px;
-  color: #26352d;
-}
-
-.welcome-section p {
-  line-height: 1.6;
-  color: #68766b;
-}
-
-
-/* REWEAR — Quiet Luxury Design */
-
-:root {
-  --color-ivory: #f8f5ef;
-  --color-white: #fffdf9;
-  --color-espresso: #30251f;
-  --color-taupe: #8d7c6f;
-  --color-olive: #6b7157;
-  --color-border: #e6dfd6;
-}
-
-/* Elegant page background and typography */
-body {
-  background-color: var(--color-ivory);
-  color: var(--color-espresso);
-  font-family: "Helvetica Neue", Arial, sans-serif;
-  letter-spacing: 0.2px;
-}
-
-/* Elegant headings */
-h1,
-h2,
-h3 {
-  color: var(--color-espresso);
-  font-family: Georgia, "Times New Roman", serif;
-  font-weight: 400;
-  letter-spacing: -0.5px;
-}
-
-/* Refined buttons */
-button {
-  background-color: var(--color-espresso);
-  color: var(--color-white);
-  border: 1px solid var(--color-espresso);
-  border-radius: 2px;
-  padding: 14px 24px;
-  font-size: 13px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  transition: all 0.25s ease;
-}
-
-button:hover {
-  background-color: var(--color-olive);
-  border-color: var(--color-olive);
-}
-
-/* Minimal form fields */
-input,
-textarea {
-  background-color: var(--color-white);
-  border: 1px solid var(--color-border);
-  border-radius: 2px;
-  color: var(--color-espresso);
-  padding: 14px;
-}
-
-input:focus,
-textarea:focus {
-  outline: none;
-  border-color: var(--color-taupe);
-}
-
-/* Refined navigation */
-.rewear-header {
-  background-color: var(--color-ivory);
-  border-bottom: 1px solid var(--color-border);
-}
-
-.rewear-logo {
-  color: var(--color-espresso);
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 32px;
-  font-weight: 400;
-  letter-spacing: 1px;
-}
-
-.rewear-header nav a {
-  color: var(--color-espresso);
-  font-size: 12px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
-/* Elegant cards */
-.auth-container,
-.profile-container {
-  background-color: var(--color-white);
-  border: 1px solid var(--color-border);
-  border-radius: 4px;
-  box-shadow: 0 12px 40px rgba(48, 37, 31, 0.06);
-}
-
-/* Luxury registration page */
-
-.auth-container {
-  max-width: 480px;
-  margin: 70px auto;
-  padding: 45px 40px;
-  background-color: #fffdf9;
-  border: 1px solid #e6dfd6;
-  border-radius: 3px;
-  box-shadow: 0 15px 50px rgba(48, 37, 31, 0.05);
-}
-
-.auth-container h1 {
-  font-size: 38px;
-  line-height: 1.15;
-  text-align: center;
-  margin: 25px 0 12px;
-}
-
-.auth-container > p {
-  text-align: center;
-  font-size: 14px;
-  color: #8d7c6f;
-  line-height: 1.7;
-}
-
-.auth-container input {
-  margin-bottom: 16px;
-  font-size: 14px;
-}
-
-.auth-container button {
-  width: 100%;
-  margin-top: 8px;
-}
-
-.auth-container a {
-  color: #6b7157;
-  font-weight: 500;
-}
-
-
-/* Premium boutique navigation */
-
-.rewear-header {
-  padding: 24px 60px;
-}
-
-.rewear-logo {
-  font-size: 36px;
-  letter-spacing: 2px;
-}
-
-.rewear-header nav {
   gap: 30px;
 }
 
 .rewear-header nav a {
-  font-size: 11px;
-  letter-spacing: 1.5px;
-  transition: color 0.2s ease;
-}
-
-.rewear-header nav a:hover {
-  color: #8d7c6f;
+  position: relative;
   text-decoration: none;
+  color: var(--forest);
+  font-size: 15px;
+  font-weight: 600;
+  padding: 4px 0;
 }
 
-/* Elegant editorial welcome section */
+.rewear-header nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 2px;
+  background: var(--rose);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .25s ease;
+}
 
-.welcome-section {
+.rewear-header nav a:hover::after,
+.rewear-header nav a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* CLOTHING PAGE */
+
+.clothing-page {
+  max-width: 1440px;
+  margin: auto;
+  padding: 30px 6% 100px;
+}
+
+.clothing-heading {
   text-align: center;
-  margin-bottom: 38px;
+  padding: 80px 15px 60px;
 }
 
 .welcome-tagline {
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 3px;
-  color: #8d7c6f;
-  text-transform: uppercase;
-  margin-bottom: 18px;
-}
-
-.welcome-section h2 {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 34px;
-  font-weight: 400;
-  line-height: 1.2;
-  letter-spacing: -0.5px;
-  color: #30251f;
-  margin: 0 0 16px;
-}
-
-.welcome-section p {
+  display: inline-block;
+  padding: 7px 16px;
+  background: var(--rose-soft);
+  color: #6e2639;
+  border-radius: 40px;
   font-size: 13px;
-  line-height: 1.8;
-  color: #8d7c6f;
+  font-weight: 600;
+  letter-spacing: .2px;
 }
 
+.clothing-heading h1 {
+  font-family: var(--display);
+  font-size: clamp(44px, 7vw, 84px);
+  line-height: 1.04;
+  font-weight: 500;
+  letter-spacing: -2.5px;
+  color: var(--forest);
+  margin: 22px auto;
+  max-width: 14ch;
+}
 
-/* Editorial fashion image */
+.clothing-heading p {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.7;
+  max-width: 52ch;
+  margin: 0 auto;
+}
 
-.welcome-image {
+/* SECTION NAVIGATION */
+
+.clothing-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 70px;
+}
+
+.clothing-nav button {
+  background: var(--surface);
+  color: var(--forest);
+  border: 1px solid var(--line);
+  padding: 13px 26px;
+  border-radius: 40px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.clothing-nav button:hover {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: var(--surface);
+}
+
+.clothing-page h2 {
+  color: var(--forest);
+  font-family: var(--display);
+  font-size: 38px;
+  font-weight: 500;
+  letter-spacing: -1px;
+  margin: 0 0 28px;
+}
+
+/* FILTERS */
+
+.clothing-filters {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+}
+
+.clothing-filters input,
+.clothing-filters select,
+.clothing-form input,
+.clothing-form select {
+  min-width: 140px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: #eef3eb;
+  color: var(--ink);
+  outline: none;
+  font-size: 15px;
+  transition: border-color .2s, box-shadow .2s, background-color .2s;
+}
+
+.clothing-filters input {
+  flex: 1;
+}
+
+.clothing-filters input::placeholder,
+.clothing-form input::placeholder,
+.auth-container input::placeholder,
+.profile-container input::placeholder {
+  color: #66786b;
+}
+
+.clothing-filters input:focus,
+.clothing-filters select:focus,
+.clothing-form input:focus,
+.clothing-form select:focus,
+.auth-container input:focus,
+.profile-container input:focus {
+  border-color: var(--rose);
+  background: #f4f7f2;
+  box-shadow: 0 0 0 3px rgba(178, 77, 102, .18);
+}
+
+.clothing-filters button,
+.clothing-form button {
+  background: var(--forest);
+  color: var(--surface);
+  border: none;
+  padding: 14px 26px;
+  border-radius: var(--r-sm);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.clothing-filters button:hover,
+.clothing-form button:hover {
+  background: var(--forest-light);
+}
+
+/* PRODUCT GRID */
+
+.clothing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 28px;
+}
+
+.clothing-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 160px 160px var(--r-md) var(--r-md); /* arched top, like a shop window */
+  overflow: hidden;
+  isolation: isolate;
+  transition: box-shadow .3s ease, border-color .3s ease;
+}
+
+.clothing-card:hover {
+  border-color: var(--forest-light);
+  box-shadow: 0 20px 44px rgba(29, 54, 41, .18);
+}
+
+.clothing-image {
   display: block;
   width: 100%;
-  height: 190px;
+  height: 340px;
   object-fit: cover;
-  object-position: center;
-  margin: 24px 0;
-  filter: saturate(0.75);
+  background: var(--surface-2);
+  transition: transform .6s ease;
+}
+
+.clothing-card:hover .clothing-image {
+  transform: scale(1.04);
+}
+
+.clothing-info {
+  padding: 22px 22px 24px;
+  background: var(--surface);
+  position: relative;
+}
+
+.clothing-info h3 {
+  color: var(--forest);
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -.3px;
+  margin: 0 0 10px;
+}
+
+.clothing-info p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 4px 0;
+}
+
+.clothing-info p strong,
+.clothing-info .price {
+  color: var(--rose);
+  font-weight: 700;
+}
+
+/* EDIT AND DELETE */
+
+.clothing-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.clothing-actions button {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: var(--r-sm);
+  background: var(--forest);
+  color: var(--surface);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.clothing-actions button:hover {
+  background: var(--forest-light);
+}
+
+.clothing-actions .delete-button {
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid var(--danger);
+}
+
+.clothing-actions .delete-button:hover {
+  background: var(--danger);
+  color: #f6ebe8;
+}
+
+/* UPLOAD FORM */
+
+.clothing-form-section {
+  max-width: 700px;
+  margin: 25px auto;
+  padding: 48px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: 0 24px 60px rgba(29, 54, 41, .12);
+}
+
+.clothing-form-section h2 {
+  text-align: center;
+  margin-bottom: 34px;
+}
+
+.clothing-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.clothing-form input,
+.clothing-form select {
+  width: 100%;
+  min-height: 50px;
+}
+
+.clothing-form button {
+  min-height: 50px;
+  margin-top: 6px;
+}
+
+.clothing-form button[type="button"] {
+  background: transparent;
+  color: var(--forest);
+  border: 1px solid var(--line);
+}
+
+.clothing-form button[type="button"]:hover {
+  background: var(--surface-2);
+  border-color: var(--forest-light);
+}
+
+/* NOTIFICATIONS */
+
+.clothing-message {
+  text-align: center;
+  padding: 15px 20px;
+  background: var(--rose-soft);
+  color: #5e2133;
+  border: 1px solid #d3a3ae;
+  border-radius: var(--r-md);
+  font-size: 15px;
+  font-weight: 500;
+  margin: 20px 0 35px;
+}
+
+/* LOGIN AND REGISTER */
+
+.auth-container,
+.profile-container {
+  max-width: 520px;
+  margin: 65px auto;
+  padding: 44px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: 0 24px 60px rgba(29, 54, 41, .12);
+}
+
+.auth-container h1,
+.profile-container h1 {
+  font-family: var(--display);
+  color: var(--forest);
+  font-size: 38px;
+  font-weight: 500;
+  letter-spacing: -1px;
+  margin-top: 0;
+}
+
+.auth-container h2 {
+  font-family: var(--display);
+  color: var(--forest);
+}
+
+.auth-container input,
+.profile-container input {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  margin: 12px 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: #eef3eb;
+  color: var(--ink);
+  outline: none;
+  transition: border-color .2s, box-shadow .2s, background-color .2s;
+}
+
+.auth-container button,
+.profile-container button {
+  width: 100%;
+  padding: 16px;
+  margin-top: 14px;
+  border: none;
+  border-radius: var(--r-sm);
+  background: var(--forest);
+  color: var(--surface);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.auth-container button:hover,
+.profile-container button:hover {
+  background: var(--forest-light);
+}
+
+.auth-container a,
+.profile-container a {
+  color: var(--rose);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+.auth-container a:hover,
+.profile-container a:hover {
+  color: #8c3249;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+  .rewear-header {
+    padding: 14px 5%;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .rewear-header nav {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  .clothing-page {
+    padding: 20px 5% 60px;
+  }
+
+  .clothing-heading {
+    padding: 50px 10px 40px;
+  }
+
+  .clothing-heading h1 {
+    font-size: 44px;
+    letter-spacing: -1.5px;
+  }
+
+  .clothing-page h2 {
+    font-size: 30px;
+  }
+
+  .clothing-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .clothing-card {
+    border-radius: 100px 100px var(--r-md) var(--r-md);
+  }
+
+  .clothing-image {
+    height: 230px;
+  }
+
+  .clothing-info {
+    padding: 14px;
+  }
+
+  .clothing-info h3 {
+    font-size: 17px;
+  }
+
+  .clothing-form-section {
+    padding: 26px;
+  }
+
+  .auth-container,
+  .profile-container {
+    margin: 30px 15px;
+    padding: 28px;
+  }
+}
+
+@media (max-width: 390px) {
+  .clothing-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .clothing-card {
+    border-radius: 150px 150px var(--r-md) var(--r-md);
+  }
+
+  .clothing-image {
+    height: 300px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }
