@@ -1,0 +1,407 @@
+
+/* Rewear - shared website styling */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f7f5f0;
+  color: #26352d;
+}
+
+h1,
+h2 {
+  color: #26352d;
+}
+
+button {
+  background-color: #385943;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+button:hover {
+  background-color: #294331;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0 18px;
+  border: 1px solid #d5d9d2;
+  border-radius: 8px;
+  font-size: 15px;
+  background-color: white;
+}
+
+input:focus,
+textarea:focus {
+  outline: 2px solid #8da894;
+  border-color: #385943;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  color: #45554a;
+}
+
+a {
+  color: #385943;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.auth-container {
+  max-width: 420px;
+  margin: 60px auto;
+  padding: 35px;
+  background-color: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.auth-container h1 {
+  text-align: center;
+  font-size: 32px;
+  line-height: 1.2;
+  margin: 20px 0 12px;
+  font-weight: 600;
+}
+
+.auth-container p {
+  text-align: center;
+  line-height: 1.6;
+}
+
+.auth-container button {
+  width: 100%;
+}
+
+.profile-container {
+  max-width: 600px;
+  margin: 60px auto;
+  padding: 35px;
+  background-color: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.profile-container h1 {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.profile-container h2 {
+  text-align: center;
+  font-size: 28px;
+}
+
+.profile-container p {
+  line-height: 1.7;
+  color: #536157;
+}
+
+.profile-container img {
+  display: block;
+  margin: 20px auto;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile-container a {
+  font-weight: 600;
+}
+
+.rewear-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 50px;
+  background-color: white;
+  border-bottom: 1px solid #e5e7e2;
+}
+
+.rewear-logo {
+  font-size: 28px;
+  font-weight: bold;
+  color: #385943;
+  letter-spacing: 1px;
+}
+
+.rewear-header nav {
+  display: flex;
+  gap: 25px;
+}
+
+.rewear-header nav a {
+  color: #45554a;
+  font-weight: 600;
+}
+
+.rewear-header nav a:hover {
+  color: #385943;
+}
+
+@media (max-width: 600px) {
+  .rewear-header {
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px;
+  }
+
+  .rewear-header nav {
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .auth-container,
+  .profile-container {
+    margin: 25px 15px;
+    padding: 25px;
+  }
+}
+
+.welcome-section {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.welcome-tagline {
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #7b927e;
+  margin-bottom: 12px;
+}
+
+.welcome-section h2 {
+  font-size: 26px;
+  margin: 0 0 12px;
+  color: #26352d;
+}
+
+.welcome-section p {
+  line-height: 1.6;
+  color: #68766b;
+}
+
+
+/* REWEAR — Quiet Luxury Design */
+
+:root {
+  --color-ivory: #f8f5ef;
+  --color-white: #fffdf9;
+  --color-espresso: #30251f;
+  --color-taupe: #8d7c6f;
+  --color-olive: #6b7157;
+  --color-border: #e6dfd6;
+}
+
+/* Elegant page background and typography */
+body {
+  background-color: var(--color-ivory);
+  color: var(--color-espresso);
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0.2px;
+}
+
+/* Elegant headings */
+h1,
+h2,
+h3 {
+  color: var(--color-espresso);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.5px;
+}
+
+/* Refined buttons */
+button {
+  background-color: var(--color-espresso);
+  color: var(--color-white);
+  border: 1px solid var(--color-espresso);
+  border-radius: 2px;
+  padding: 14px 24px;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: all 0.25s ease;
+}
+
+button:hover {
+  background-color: var(--color-olive);
+  border-color: var(--color-olive);
+}
+
+/* Minimal form fields */
+input,
+textarea {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 2px;
+  color: var(--color-espresso);
+  padding: 14px;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--color-taupe);
+}
+
+/* Refined navigation */
+.rewear-header {
+  background-color: var(--color-ivory);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.rewear-logo {
+  color: var(--color-espresso);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: 1px;
+}
+
+.rewear-header nav a {
+  color: var(--color-espresso);
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Elegant cards */
+.auth-container,
+.profile-container {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  box-shadow: 0 12px 40px rgba(48, 37, 31, 0.06);
+}
+
+/* Luxury registration page */
+
+.auth-container {
+  max-width: 480px;
+  margin: 70px auto;
+  padding: 45px 40px;
+  background-color: #fffdf9;
+  border: 1px solid #e6dfd6;
+  border-radius: 3px;
+  box-shadow: 0 15px 50px rgba(48, 37, 31, 0.05);
+}
+
+.auth-container h1 {
+  font-size: 38px;
+  line-height: 1.15;
+  text-align: center;
+  margin: 25px 0 12px;
+}
+
+.auth-container > p {
+  text-align: center;
+  font-size: 14px;
+  color: #8d7c6f;
+  line-height: 1.7;
+}
+
+.auth-container input {
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+.auth-container button {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.auth-container a {
+  color: #6b7157;
+  font-weight: 500;
+}
+
+
+/* Premium boutique navigation */
+
+.rewear-header {
+  padding: 24px 60px;
+}
+
+.rewear-logo {
+  font-size: 36px;
+  letter-spacing: 2px;
+}
+
+.rewear-header nav {
+  gap: 30px;
+}
+
+.rewear-header nav a {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  transition: color 0.2s ease;
+}
+
+.rewear-header nav a:hover {
+  color: #8d7c6f;
+  text-decoration: none;
+}
+
+/* Elegant editorial welcome section */
+
+.welcome-section {
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+.welcome-tagline {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  color: #8d7c6f;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.welcome-section h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  color: #30251f;
+  margin: 0 0 16px;
+}
+
+.welcome-section p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: #8d7c6f;
+}
+
+
+/* Editorial fashion image */
+
+.welcome-image {
+  display: block;
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  object-position: center;
+  margin: 24px 0;
+  filter: saturate(0.75);
+}
