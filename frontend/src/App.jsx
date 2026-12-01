@@ -1,7 +1,17 @@
+
 import React from "react";
-import { BrowserRouter, Routes, Route, Link, useNavigate } from "react-router-dom";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Link,
+  useNavigate
+} from "react-router-dom";
+
 import Profile from "./Profile";
 import EditProfile from "./EditProfile";
+import Clothing from "./Clothing";
+
 import "./App.css";
 
 function Register() {
@@ -14,13 +24,16 @@ function Register() {
     event.preventDefault();
 
     try {
-      const response = await fetch("http://localhost:3000/api/auth/register", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({ name, email, password })
-      });
+      const response = await fetch(
+        "http://localhost:3000/api/auth/register",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ name, email, password })
+        }
+      );
 
       const data = await response.json();
 
@@ -37,12 +50,15 @@ function Register() {
   return (
     <div className="auth-container">
       <div className="welcome-section">
-  <p className="welcome-tagline">SECOND-HAND. FIRST CHOICE.</p>
-  <h2>Find your next favorite.</h2>
-  <p>
-    Discover pre-loved fashion and give clothes a new life with Rewear.
-  </p>
-</div>
+        <p className="welcome-tagline">
+          SECOND-HAND. FIRST CHOICE.
+        </p>
+        <h2>Find your next favorite.</h2>
+        <p>
+          Discover pre-loved fashion and give clothes a new life with Rewear.
+        </p>
+      </div>
+
       <h1>Create an Account</h1>
       <p>Join Rewear and give clothes a second life.</p>
 
@@ -87,26 +103,29 @@ function Login() {
   const [email, setEmail] = React.useState("");
   const [password, setPassword] = React.useState("");
   const [message, setMessage] = React.useState("");
+
   const navigate = useNavigate();
 
   const handleLogin = async (event) => {
     event.preventDefault();
 
     try {
-      const response = await fetch("http://localhost:3000/api/auth/login", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({ email, password })
-      });
+      const response = await fetch(
+        "http://localhost:3000/api/auth/login",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ email, password })
+        }
+      );
 
       const data = await response.json();
 
       if (response.ok) {
         localStorage.setItem("token", data.token);
         localStorage.setItem("user", JSON.stringify(data.user));
-
         navigate("/profile");
       } else {
         setMessage(data.message || "Login failed.");
@@ -153,15 +172,18 @@ function Login() {
 function App() {
   return (
     <BrowserRouter>
-    <header className="rewear-header">
-  <Link to="/" className="rewear-logo">Rewear</Link>
+      <header className="rewear-header">
+        <Link to="/" className="rewear-logo">
+          Rewear
+        </Link>
 
-  <nav>
-    <Link to="/">Register</Link>
-    <Link to="/login">Login</Link>
-    <Link to="/profile">My Profile</Link>
-  </nav>
-</header>
+        <nav>
+          <Link to="/">Register</Link>
+          <Link to="/login">Login</Link>
+          <Link to="/profile">My Profile</Link>
+          <Link to="/clothing">Clothing</Link>
+        </nav>
+      </header>
 
       <Routes>
         <Route path="/" element={<Register />} />
@@ -169,6 +191,7 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/edit-profile" element={<EditProfile />} />
+        <Route path="/clothing" element={<Clothing />} />
       </Routes>
     </BrowserRouter>
   );

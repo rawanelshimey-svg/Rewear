@@ -1,18 +1,25 @@
+
 require("dotenv").config();
 
 const express = require("express");
 const cors = require("cors");
+
 const connectDB = require("./db");
+
 const authRoutes = require("./routes/auth");
 const profileRoutes = require("./routes/profile");
+const clothingRoutes = require("./routes/clothingRoutes");
 
 const app = express();
 
 // Middleware
 app.use(cors());
 app.use(express.json());
+
+// API Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/profile", profileRoutes);
+app.use("/api/clothing", clothingRoutes);
 
 // Health check
 app.get("/api/health", (req, res) => {
