@@ -10,11 +10,25 @@ router.post("/register", async (req, res) => {
   try {
     const { name, email, password } = req.body;
 
-    if (!name || !email || !password) {
-      return res.status(400).json({
-        message: "Please provide name, email, and password"
-      });
-    }
+    if (!name.trim() || !email.trim() || !password) {
+  return res.status(400).json({
+    message: "Please provide name, email, and password"
+  });
+}
+
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+if (!emailRegex.test(email.trim())) {
+  return res.status(400).json({
+    message: "Please enter a valid email address"
+  });
+}
+
+if (password.length < 8) {
+  return res.status(400).json({
+    message: "Password must be at least 8 characters long"
+  });
+}
 
     const existingUser = await User.findOne({
       email: email.toLowerCase()
@@ -61,10 +75,18 @@ router.post("/login", async (req, res) => {
     const { email, password } = req.body;
 
     if (!email || !password) {
-      return res.status(400).json({
-        message: "Please provide email and password"
-      });
-    }
+  return res.status(400).json({
+    message: "Please provide email and password"
+  });
+}
+
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+if (!emailRegex.test(email.trim())) {
+  return res.status(400).json({
+    message: "Please enter a valid email address"
+  });
+}
 
     const user = await User.findOne({
       email: email.toLowerCase()
