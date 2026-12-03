@@ -10,7 +10,14 @@ router.post("/register", async (req, res) => {
   try {
     const { name, email, password } = req.body;
 
-    if (!name.trim() || !email.trim() || !password) {
+   if (
+  typeof name !== "string" ||
+  typeof email !== "string" ||
+  typeof password !== "string" ||
+  !name.trim() ||
+  !email.trim() ||
+  !password
+)  {
   return res.status(400).json({
     message: "Please provide name, email, and password"
   });
