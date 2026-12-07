@@ -1,8 +1,13 @@
 
-import React, { useState, useEffect } from "react";
+import React, {
+  useState,
+  useEffect,
+  useRef
+} from "react";
 
 import ReWearLogo from "./ReWearLogo";
 import PassportPageFlip from "./PassportPageFlip";
+
 import { useLanguage } from "./LanguageContext";
 
 import {
@@ -10,11 +15,18 @@ import {
   SPECIAL_STAMPS
 } from "./cityStamps";
 
+import {
+  getMyPassport,
+  savePassportPhoto,
+  deletePassportPhoto
+} from "./passportApi";
+
 import "./PassportBook.css";
 import "./PassportOpening.css";
 import "./PassportMobile.css";
 import "./PassportMotion.css";
 import "./PassportPageFlip.css";
+import EgyptJourneyMap from "./EgyptJourneyMap";
 
 
 // ==========================================
@@ -59,7 +71,7 @@ const passportSpreads = [
 
 
 // ==========================================
-// USER INFORMATION
+// GET CURRENT USER
 // ==========================================
 
 function getStoredUser() {
@@ -74,7 +86,7 @@ function getStoredUser() {
 
 
 // ==========================================
-// PHOTO PLACEHOLDER
+// PERSONAL PHOTO PLACEHOLDER
 // ==========================================
 
 function PhotoIcon() {
@@ -95,18 +107,37 @@ function PhotoIcon() {
 
 
 // ==========================================
-// DESTINATION STAMP
+// LOCKED AND UNLOCKED DESTINATION STAMPS
 // ==========================================
 
-function DestinationStamp({ name, stamp }) {
+function DestinationStamp({
+  name,
+  stamp,
+  unlocked,
+  dataAvailable
+}) {
+
   const { language } = useLanguage();
   const isArabic = language === "ar";
 
   return (
+
     <div
       className="passport-destination-slot"
       style={{
-        "--destination-color": stamp.color
+        "--destination-color": stamp.color,
+
+        borderStyle: unlocked
+          ? "solid"
+          : "dashed",
+
+        borderColor: unlocked
+          ? stamp.color
+          : undefined,
+
+        background: unlocked
+          ? "#FFF9EE"
+          : undefined
       }}
     >
 
@@ -115,6 +146,13 @@ function DestinationStamp({ name, stamp }) {
         className="passport-mini-stamp"
         role="img"
         aria-label={isArabic ? stamp.arabic : name}
+        style={{
+          opacity: unlocked ? 1 : undefined,
+
+          filter: unlocked
+            ? "none"
+            : undefined
+        }}
       >
 
         <g
@@ -179,36 +217,81 @@ function DestinationStamp({ name, stamp }) {
 
       </svg>
 
-      <span className="passport-stamp-lock">
 
-        <svg
-          viewBox="0 0 24 24"
-          width="14"
-          height="14"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.7"
-          aria-hidden="true"
-        >
+      <span
+        className="passport-stamp-lock"
+        style={{
+          color: unlocked
+            ? stamp.color
+            : undefined,
 
-          <rect
-            x="5"
-            y="10"
-            width="14"
-            height="11"
-            rx="2"
-          />
+          fontWeight: unlocked
+            ? 600
+            : undefined
+        }}
+      >
 
-          <path d="M8 10V6a4 4 0 0 1 8 0v4" />
+        {unlocked ? (
 
-        </svg>
+          <>
 
-        {isArabic ? "مغلق" : "Locked"}
+            <svg
+              viewBox="0 0 24 24"
+              width="14"
+              height="14"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              aria-hidden="true"
+            >
+              <path d="m5 12 4 4L19 6" />
+            </svg>
+
+            {isArabic ? "تم الجمع" : "Collected"}
+
+          </>
+
+        ) : dataAvailable ? (
+
+          <>
+
+            <svg
+              viewBox="0 0 24 24"
+              width="14"
+              height="14"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              aria-hidden="true"
+            >
+              <rect
+                x="5"
+                y="10"
+                width="14"
+                height="11"
+                rx="2"
+              />
+
+              <path d="M8 10V6a4 4 0 0 1 8 0v4" />
+
+            </svg>
+
+            {isArabic ? "مغلق" : "Locked"}
+
+          </>
+
+        ) : (
+
+          isArabic ? "غير متاح" : "Unavailable"
+
+        )}
 
       </span>
 
     </div>
+
   );
+
 }
 
 
@@ -217,7 +300,9 @@ function DestinationStamp({ name, stamp }) {
 // ==========================================
 
 function PageHeader({ title }) {
+
   return (
+
     <div className="passport-page-header">
 
       <span dir="ltr">
@@ -227,48 +312,92 @@ function PageHeader({ title }) {
       <span>{title}</span>
 
     </div>
+
   );
+
 }
 
+
 function PageNumber({ number }) {
+
   return (
+
     <span
       className="passport-page-number"
       dir="ltr"
     >
       {String(number).padStart(2, "0")}
     </span>
+
   );
+
 }
 
 
 // ==========================================
-// MAIN PASSPORT BOOK
+// MAIN PASSPORT
 // ==========================================
 
 function PassportBook({ onClose }) {
+
   const { language } = useLanguage();
   const isArabic = language === "ar";
 
-  const user = getStoredUser();
+  const token = localStorage.getItem("token");
 
-  const [spread, setSpread] = useState(0);
+  const user = token
+    ? getStoredUser()
+    : null;
+
+  const isGuest = !token;
+
+
+  // ========================================
+  // PASSPORT DATA
+  // ========================================
+
+  const [passport, setPassport] = useState(null);
+
+  const [loading, setLoading] = useState(!isGuest);
+
+  const [loadError, setLoadError] = useState("");
+
+  const [reloadCount, setReloadCount] = useState(0);
 
   const [photo, setPhoto] = useState("");
+
   const [photoError, setPhotoError] = useState("");
+
+  const [photoMessage, setPhotoMessage] = useState("");
+
+  const [savingPhoto, setSavingPhoto] = useState(false);
+
+  const photoBusy = useRef(false);
+
+  const photoRequest = useRef(null);
+
+
+  // ========================================
+  // BOOK INTERACTION
+  // ========================================
+
+  const [spread, setSpread] = useState(0);
 
   const [turnDirection, setTurnDirection] =
     useState("none");
 
   const [isOpening, setIsOpening] = useState(() => {
+
     return !window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
+
   });
 
   const totalSpreads = passportSpreads.length;
 
   const leftPage = spread * 2 + 1;
+
   const rightPage = spread * 2 + 2;
 
   const userName =
@@ -279,16 +408,139 @@ function PassportBook({ onClose }) {
       : "ReWear Explorer");
 
 
-// ==========================================
-// PRESERVE THE APPROVED OPENING ANIMATION
-// ==========================================
+  // ========================================
+  // ACTUAL COLLECTION PROGRESS
+  // ========================================
+
+  const collectedDestinations = new Set(
+    (passport?.stamps || []).map(
+      (stamp) => stamp.destination
+    )
+  );
+
+  const dataAvailable =
+    isGuest || Boolean(passport);
+
+  const collectedCount =
+    passport?.progress?.collectedStamps ??
+    (isGuest ? 0 : null);
+
+  const governorateCount =
+    passport?.progress?.governorateCount ??
+    (isGuest ? 0 : null);
+
+  const goldenUnlocked =
+    passport?.progress?.goldenPassportUnlocked
+    === true;
+
+
+  // ========================================
+  // RETRIEVE PERSONAL PASSPORT
+  // ========================================
+
+  useEffect(() => {
+
+    setPassport(null);
+    setPhoto("");
+    setLoadError("");
+    setPhotoError("");
+    setPhotoMessage("");
+
+    if (!token) {
+
+      setLoading(false);
+
+      return;
+
+    }
+
+    const controller = new AbortController();
+
+    setLoading(true);
+
+    getMyPassport(controller.signal)
+
+      .then((data) => {
+
+        if (controller.signal.aborted) return;
+
+        if (
+          !Array.isArray(data.stamps) ||
+          !data.progress
+        ) {
+
+          throw new Error(
+            "Invalid passport data."
+          );
+
+        }
+
+        setPassport(data);
+
+        setPhoto(data.photo || "");
+
+      })
+
+      .catch((error) => {
+
+        if (controller.signal.aborted) return;
+
+        setLoadError(
+          error.status === 401
+            ? "unauthorized"
+            : "connection"
+        );
+
+      })
+
+      .finally(() => {
+
+        if (!controller.signal.aborted) {
+
+          setLoading(false);
+
+        }
+
+      });
+
+
+    return () => {
+
+      controller.abort();
+
+    };
+
+  }, [token, reloadCount]);
+
+
+  // Cancel photograph requests when leaving
+  // the passport or changing accounts.
+
+  useEffect(() => {
+
+    return () => {
+
+      photoRequest.current?.abort();
+
+      photoBusy.current = false;
+
+    };
+
+  }, [token]);
+
+
+  // ========================================
+  // PRESERVE APPROVED OPENING ANIMATION
+  // ========================================
 
   useEffect(() => {
 
     if (!isOpening) return;
 
     const timer = window.setTimeout(() => {
+
       setIsOpening(false);
+
     }, 1700);
 
     const motionPreference = window.matchMedia(
@@ -296,9 +548,13 @@ function PassportBook({ onClose }) {
     );
 
     const handleMotionChange = (event) => {
+
       if (event.matches) {
+
         setIsOpening(false);
+
       }
+
     };
 
     motionPreference.addEventListener(
@@ -323,7 +579,9 @@ function PassportBook({ onClose }) {
   const finishOpening = (event) => {
 
     if (event.target !== event.currentTarget) {
+
       return;
+
     }
 
     setIsOpening(false);
@@ -331,9 +589,9 @@ function PassportBook({ onClose }) {
   };
 
 
-// ==========================================
-// PAGE TURNING — BUTTONS AND DRAGGING
-// ==========================================
+  // ========================================
+  // BUTTON AND FINGER-CONTROLLED PAGE TURNING
+  // ========================================
 
   const turnPage = (
     direction,
@@ -352,39 +610,37 @@ function PassportBook({ onClose }) {
 
     if (nextSpread === spread) return;
 
-    // Dragging already has its own animation.
-    // Avoid playing a second page animation.
+    setTurnDirection(
 
-    if (method === "drag") {
+      method === "drag"
+        ? "none"
+        : direction > 0
+          ? "next"
+          : "previous"
 
-      setTurnDirection("none");
-
-    } else {
-
-      setTurnDirection(
-        direction > 0 ? "next" : "previous"
-      );
-
-    }
+    );
 
     setSpread(nextSpread);
 
   };
 
 
-// ==========================================
-// PERSONAL PHOTOGRAPH
-// ==========================================
+  // ========================================
+  // SAVE PHOTOGRAPH
+  // ========================================
 
-  const handlePhotoUpload = (event) => {
+  const handlePhotoUpload = async (event) => {
 
     const file = event.target.files?.[0];
 
-    if (!file) return;
-
     event.target.value = "";
 
+    if (!file || photoBusy.current) return;
+
+    if (!isGuest && (!passport || loading)) return;
+
     setPhotoError("");
+    setPhotoMessage("");
 
     const acceptedTypes = [
       "image/jpeg",
@@ -395,9 +651,11 @@ function PassportBook({ onClose }) {
     if (!acceptedTypes.includes(file.type)) {
 
       setPhotoError(
+
         isArabic
           ? "يرجى اختيار صورة JPG أو PNG أو WEBP."
           : "Please select a JPG, PNG or WEBP image."
+
       );
 
       return;
@@ -407,37 +665,218 @@ function PassportBook({ onClose }) {
     if (file.size > 5 * 1024 * 1024) {
 
       setPhotoError(
+
         isArabic
           ? "يجب ألا يتجاوز حجم الصورة ٥ ميجابايت."
           : "Please choose an image smaller than 5 MB."
+
       );
 
       return;
 
     }
 
-    const reader = new FileReader();
+    photoBusy.current = true;
 
-    reader.onload = () => {
-      setPhoto(reader.result);
-    };
+    setSavingPhoto(true);
 
-    reader.onerror = () => {
-      setPhotoError(
-        isArabic
-          ? "تعذر فتح الصورة."
-          : "Could not open the image."
+    const controller = new AbortController();
+
+    photoRequest.current = controller;
+
+    try {
+
+      const imageData = await new Promise(
+        (resolve, reject) => {
+
+          const reader = new FileReader();
+
+          reader.onload = () => {
+            resolve(reader.result);
+          };
+
+          reader.onerror = reject;
+
+          reader.readAsDataURL(file);
+
+        }
       );
-    };
 
-    reader.readAsDataURL(file);
+      if (controller.signal.aborted) return;
+
+
+      // Guests can preview their photograph,
+      // but it is not saved to the database.
+
+      if (isGuest) {
+
+        setPhoto(imageData);
+
+        setPhotoMessage(
+
+          isArabic
+            ? "معاينة مؤقتة. سجل الدخول لحفظ صورتك."
+            : "Temporary preview. Log in to save your photograph."
+
+        );
+
+        return;
+
+      }
+
+
+      // Registered users save to MongoDB.
+
+      const updatedPassport =
+        await savePassportPhoto(
+
+          imageData,
+
+          controller.signal
+
+        );
+
+      if (controller.signal.aborted) return;
+
+      setPassport(updatedPassport);
+
+      setPhoto(updatedPassport.photo || "");
+
+      setPhotoMessage(
+
+        isArabic
+          ? "تم حفظ صورتك بنجاح."
+          : "Your photograph has been saved."
+
+      );
+
+    } catch (error) {
+
+      if (controller.signal.aborted) return;
+
+      setPhotoError(
+
+        error.status === 401
+
+          ? isArabic
+            ? "يرجى تسجيل الدخول مرة أخرى."
+            : "Please log in again."
+
+          : isArabic
+            ? "تعذر حفظ الصورة."
+            : error.message ||
+              "Could not save your photograph."
+
+      );
+
+    } finally {
+
+      if (photoRequest.current === controller) {
+
+        photoRequest.current = null;
+
+        photoBusy.current = false;
+
+        if (!controller.signal.aborted) {
+
+          setSavingPhoto(false);
+
+        }
+
+      }
+
+    }
 
   };
 
 
-// ==========================================
-// FIRST TWO PAGES — PERSONAL IDENTITY
-// ==========================================
+  // ========================================
+  // REMOVE PHOTOGRAPH
+  // ========================================
+
+  const handleRemovePhoto = async () => {
+
+    if (photoBusy.current) return;
+
+    setPhotoError("");
+    setPhotoMessage("");
+
+    if (isGuest) {
+
+      setPhoto("");
+
+      return;
+
+    }
+
+    if (!passport || loading) return;
+
+    photoBusy.current = true;
+
+    setSavingPhoto(true);
+
+    const controller = new AbortController();
+
+    photoRequest.current = controller;
+
+    try {
+
+      const updatedPassport =
+        await deletePassportPhoto(
+          controller.signal
+        );
+
+      if (controller.signal.aborted) return;
+
+      setPassport(updatedPassport);
+
+      setPhoto(updatedPassport.photo || "");
+
+      setPhotoMessage(
+
+        isArabic
+          ? "تم حذف الصورة."
+          : "Your photograph has been removed."
+
+      );
+
+    } catch (error) {
+
+      if (controller.signal.aborted) return;
+
+      setPhotoError(
+
+        isArabic
+          ? "تعذر حذف الصورة."
+          : error.message ||
+            "Could not remove your photograph."
+
+      );
+
+    } finally {
+
+      if (photoRequest.current === controller) {
+
+        photoRequest.current = null;
+
+        photoBusy.current = false;
+
+        if (!controller.signal.aborted) {
+
+          setSavingPhoto(false);
+
+        }
+
+      }
+
+    }
+
+  };
+
+
+  // ========================================
+  // FIRST TWO PAGES — PERSONAL IDENTITY
+  // ========================================
 
   const renderIdentity = (
     firstPage,
@@ -483,20 +922,41 @@ function PassportBook({ onClose }) {
 
         </div>
 
-        <label className="passport-photo-upload">
+        <label
+          className="passport-photo-upload"
+          style={{
+            opacity:
+              savingPhoto ||
+              (!isGuest && !passport)
+                ? 0.5
+                : 1
+          }}
+        >
 
-          {photo
+          {savingPhoto
+
             ? isArabic
-              ? "تغيير الصورة"
-              : "Change photograph"
-            : isArabic
-              ? "+ أضف صورتك"
-              : "+ Add your photograph"}
+              ? "جارٍ الحفظ..."
+              : "Saving..."
+
+            : photo
+              ? isArabic
+                ? "تغيير الصورة"
+                : "Change photograph"
+
+              : isArabic
+                ? "+ أضف صورتك"
+                : "+ Add your photograph"}
 
           <input
             type="file"
             accept="image/jpeg,image/png,image/webp"
             onChange={handlePhotoUpload}
+            disabled={
+              savingPhoto ||
+              loading ||
+              (!isGuest && !passport)
+            }
           />
 
         </label>
@@ -506,14 +966,14 @@ function PassportBook({ onClose }) {
           <button
             type="button"
             className="passport-remove-photo"
-            onClick={() => {
-              setPhoto("");
-              setPhotoError("");
-            }}
+            onClick={handleRemovePhoto}
+            disabled={savingPhoto || loading}
           >
+
             {isArabic
               ? "إزالة الصورة"
               : "Remove photograph"}
+
           </button>
 
         )}
@@ -525,6 +985,22 @@ function PassportBook({ onClose }) {
             role="alert"
           >
             {photoError}
+          </p>
+
+        )}
+
+        {photoMessage && (
+
+          <p
+            role="status"
+            style={{
+              color: "#647080",
+              fontSize: "11px",
+              textAlign: "center",
+              lineHeight: 1.4
+            }}
+          >
+            {photoMessage}
           </p>
 
         )}
@@ -550,9 +1026,17 @@ function PassportBook({ onClose }) {
           </span>
 
           <strong>
-            {isArabic
-              ? "النسخة المصرية"
-              : "Egyptian Edition"}
+
+            {goldenUnlocked
+
+              ? isArabic
+                ? "الإصدار الذهبي"
+                : "Golden Edition"
+
+              : isArabic
+                ? "النسخة المصرية"
+                : "Egyptian Edition"}
+
           </strong>
 
         </div>
@@ -573,15 +1057,27 @@ function PassportBook({ onClose }) {
         />
 
         <h2>
-          {isArabic
-            ? "هنا تبدأ رحلتك."
-            : "Your journey begins."}
+
+          {collectedCount > 0
+
+            ? isArabic
+              ? "رحلتك مستمرة."
+              : "Your journey continues."
+
+            : isArabic
+              ? "هنا تبدأ رحلتك."
+              : "Your journey begins."}
+
         </h2>
 
         <div className="passport-interior-logo">
 
           <ReWearLogo
-            variant="original"
+            variant={
+              goldenUnlocked
+                ? "gold"
+                : "original"
+            }
             showWordmark={false}
           />
 
@@ -596,9 +1092,17 @@ function PassportBook({ onClose }) {
           </span>
 
           <strong>
-            {isArabic
-              ? "مستكشف مصر"
-              : "Egyptian Explorer"}
+
+            {goldenUnlocked
+
+              ? isArabic
+                ? "المستكشف الذهبي"
+                : "Golden Explorer"
+
+              : isArabic
+                ? "مستكشف مصر"
+                : "Egyptian Explorer"}
+
           </strong>
 
         </div>
@@ -606,15 +1110,21 @@ function PassportBook({ onClose }) {
         <div className="passport-collection-progress">
 
           <span>
+
             {isArabic
               ? "الأختام المكتسبة"
               : "STAMPS COLLECTED"}
+
           </span>
 
-          <strong dir="ltr">0 / 35</strong>
+          <strong dir="ltr">
+
+            {collectedCount ?? "—"} / 35
+
+          </strong>
 
           <progress
-            value={0}
+            value={collectedCount ?? undefined}
             max={35}
             aria-label={
               isArabic
@@ -626,9 +1136,11 @@ function PassportBook({ onClose }) {
         </div>
 
         <p className="passport-interior-slogan">
+
           {isArabic
             ? "لكل قطعة رحلة."
             : "Every Piece Has a Journey."}
+
         </p>
 
         <PageNumber number={secondPage} />
@@ -640,9 +1152,9 @@ function PassportBook({ onClose }) {
   );
 
 
-// ==========================================
-// DESTINATION COLLECTION PAGES
-// ==========================================
+  // ========================================
+  // DESTINATION COLLECTION PAGES
+  // ========================================
 
   const renderDestinations = (
     selectedSpread,
@@ -661,12 +1173,15 @@ function PassportBook({ onClose }) {
 
     const sectionTitle =
       selectedSpread.type === "special"
+
         ? isArabic
           ? "الإصدارات الخاصة"
           : "SPECIAL EDITIONS"
+
         : isArabic
           ? "محافظات مصر"
           : "EGYPTIAN GOVERNORATES";
+
 
     return (
 
@@ -677,9 +1192,11 @@ function PassportBook({ onClose }) {
           <PageHeader title={sectionTitle} />
 
           <h2>
+
             {isArabic
               ? "اكتشف وجهاتك."
               : "Discover your destinations."}
+
           </h2>
 
           <div className="passport-stamp-grid">
@@ -690,6 +1207,10 @@ function PassportBook({ onClose }) {
                 key={name}
                 name={name}
                 stamp={stamp}
+                unlocked={
+                  collectedDestinations.has(name)
+                }
+                dataAvailable={dataAvailable}
               />
 
             ))}
@@ -706,9 +1227,11 @@ function PassportBook({ onClose }) {
           <PageHeader title={sectionTitle} />
 
           <h2>
+
             {isArabic
               ? "الرحلة مستمرة."
               : "The journey continues."}
+
           </h2>
 
           {secondGroup.length > 0 ? (
@@ -721,6 +1244,10 @@ function PassportBook({ onClose }) {
                   key={name}
                   name={name}
                   stamp={stamp}
+                  unlocked={
+                    collectedDestinations.has(name)
+                  }
+                  dataAvailable={dataAvailable}
                 />
 
               ))}
@@ -734,9 +1261,11 @@ function PassportBook({ onClose }) {
               <ReWearLogo showWordmark={false} />
 
               <p>
+
                 {isArabic
                   ? "قصص جديدة تنتظر اكتشافها."
                   : "New stories are waiting to be discovered."}
+
               </p>
 
             </div>
@@ -754,9 +1283,9 @@ function PassportBook({ onClose }) {
   };
 
 
-// ==========================================
-// GOLDEN PASSPORT
-// ==========================================
+  // ========================================
+  // GOLDEN PASSPORT
+  // ========================================
 
   const renderGolden = (
     firstPage,
@@ -777,7 +1306,14 @@ function PassportBook({ onClose }) {
 
         <div className="passport-golden-achievement">
 
-          <div className="passport-golden-emblem">
+          <div
+            className="passport-golden-emblem"
+            style={{
+              boxShadow: goldenUnlocked
+                ? "0 0 25px rgba(213, 163, 76, 0.65)"
+                : undefined
+            }}
+          >
 
             <ReWearLogo
               variant="gold"
@@ -787,21 +1323,35 @@ function PassportBook({ onClose }) {
           </div>
 
           <h2>
+
             {isArabic
               ? "جواز السفر الذهبي"
               : "The Golden Passport"}
+
           </h2>
 
           <p>
-            {isArabic
-              ? "اجمع أختام محافظات مصر الـ٢٧ لفتح الإصدار الذهبي."
-              : "Collect all 27 Egyptian governorate stamps to unlock the Golden Passport."}
+
+            {goldenUnlocked
+
+              ? isArabic
+                ? "تهانينا! لقد جمعت أختام جميع محافظات مصر."
+                : "Congratulations! You have collected every Egyptian governorate stamp."
+
+              : isArabic
+                ? "اجمع أختام محافظات مصر الـ٢٧ لفتح الإصدار الذهبي."
+                : "Collect all 27 Egyptian governorate stamps to unlock the Golden Passport."}
+
           </p>
 
-          <strong dir="ltr">0 / 27</strong>
+          <strong dir="ltr">
+
+            {governorateCount ?? "—"} / 27
+
+          </strong>
 
           <progress
-            value={0}
+            value={governorateCount ?? undefined}
             max={27}
             aria-label={
               isArabic
@@ -810,10 +1360,34 @@ function PassportBook({ onClose }) {
             }
           />
 
-          <span className="golden-locked-label">
-            {isArabic
-              ? "لم يتم فتحه بعد"
-              : "NOT YET UNLOCKED"}
+          <span
+            className="golden-locked-label"
+            style={{
+              color: goldenUnlocked
+                ? "#9C7435"
+                : undefined,
+
+              fontWeight: goldenUnlocked
+                ? 700
+                : undefined
+            }}
+          >
+
+            {goldenUnlocked
+
+              ? isArabic
+                ? "تم فتح الإصدار الذهبي"
+                : "GOLDEN PASSPORT UNLOCKED"
+
+              : dataAvailable
+                ? isArabic
+                  ? "لم يتم فتحه بعد"
+                  : "NOT YET UNLOCKED"
+
+                : isArabic
+                  ? "غير متاح"
+                  : "STATUS UNAVAILABLE"}
+
           </span>
 
         </div>
@@ -836,9 +1410,11 @@ function PassportBook({ onClose }) {
         <div className="passport-future-editions">
 
           <h2>
+
             {isArabic
               ? "رحلة بلا حدود."
               : "A journey without borders."}
+
           </h2>
 
           <div className="passport-future-destination">
@@ -846,15 +1422,19 @@ function PassportBook({ onClose }) {
             <span>02</span>
 
             <h3>
+
               {isArabic
                 ? "الشرق الأوسط"
                 : "Middle Eastern Edition"}
+
             </h3>
 
             <small>
+
               {isArabic
                 ? "قريباً"
                 : "COMING SOON"}
+
             </small>
 
           </div>
@@ -864,15 +1444,19 @@ function PassportBook({ onClose }) {
             <span>03</span>
 
             <h3>
+
               {isArabic
                 ? "الإصدار العالمي"
                 : "Global Edition"}
+
             </h3>
 
             <small>
+
               {isArabic
                 ? "قريباً"
                 : "COMING SOON"}
+
             </small>
 
           </div>
@@ -888,9 +1472,9 @@ function PassportBook({ onClose }) {
   );
 
 
-// ==========================================
-// RENDER ANY PASSPORT SPREAD
-// ==========================================
+  // ========================================
+  // RENDER ANY PASSPORT SPREAD
+  // ========================================
 
   const renderSpread = (index) => {
 
@@ -900,6 +1484,7 @@ function PassportBook({ onClose }) {
     if (!selectedSpread) return null;
 
     const firstPage = index * 2 + 1;
+
     const secondPage = index * 2 + 2;
 
     if (selectedSpread.type === "identity") {
@@ -921,17 +1506,21 @@ function PassportBook({ onClose }) {
     }
 
     return renderDestinations(
+
       selectedSpread,
+
       firstPage,
+
       secondPage
+
     );
 
   };
 
 
-// ==========================================
-// FINAL PASSPORT DISPLAY
-// ==========================================
+  // ========================================
+  // FINAL PASSPORT DISPLAY
+  // ========================================
 
   return (
 
@@ -940,21 +1529,27 @@ function PassportBook({ onClose }) {
       <div className="personal-passport-heading">
 
         <p className="editorial-eyebrow">
+
           {isArabic
             ? "رحلتك الخاصة"
             : "YOUR PERSONAL JOURNEY"}
+
         </p>
 
         <h1>
+
           {isArabic
             ? "جواز سفر الموضة الخاص بي"
             : "My Fashion Passport"}
+
         </h1>
 
         <p>
+
           {isArabic
             ? "لكل قطعة رحلة. ولكل رحلة قصة."
             : "Every piece has a journey. Every journey has a story."}
+
         </p>
 
       </div>
@@ -966,6 +1561,7 @@ function PassportBook({ onClose }) {
           className="passport-open-book"
           aria-busy={isOpening}
           style={{
+
             visibility: "visible",
 
             animation: isOpening
@@ -987,13 +1583,12 @@ function PassportBook({ onClose }) {
             boxShadow: isOpening
               ? "none"
               : undefined
+
           }}
         >
 
 
-          {/* ==============================
-              INTERACTIVE DRAGGABLE PAGES
-              ============================== */}
+          {/* INTERACTIVE DRAGGABLE PAGES */}
 
           <PassportPageFlip
             spreadIndex={spread}
@@ -1011,11 +1606,16 @@ function PassportBook({ onClose }) {
               }
               aria-hidden={isOpening}
               ref={(element) => {
+
                 if (element) {
+
                   element.inert = isOpening;
+
                 }
+
               }}
               style={{
+
                 visibility: isOpening
                   ? "hidden"
                   : "visible",
@@ -1025,6 +1625,7 @@ function PassportBook({ onClose }) {
                 pointerEvents: isOpening
                   ? "none"
                   : "auto"
+
               }}
             >
 
@@ -1035,9 +1636,7 @@ function PassportBook({ onClose }) {
           </PassportPageFlip>
 
 
-          {/* ==============================
-              ORIGINAL OPENING ANIMATION
-              ============================== */}
+          {/* ORIGINAL APPROVED OPENING ANIMATION */}
 
           {isOpening && (
 
@@ -1046,6 +1645,7 @@ function PassportBook({ onClose }) {
               <div
                 aria-hidden="true"
                 style={{
+
                   position: "absolute",
 
                   top: "var(--opening-inset, 10px)",
@@ -1067,6 +1667,7 @@ function PassportBook({ onClose }) {
                     "4px 4px 0 #D8C6A8, 7px 7px 0 #142D46",
 
                   pointerEvents: "none"
+
                 }}
               />
 
@@ -1080,9 +1681,11 @@ function PassportBook({ onClose }) {
                 <div className="passport-opening-front">
 
                   <span>
+
                     {isArabic
                       ? "جواز سفر الموضة"
                       : "FASHION PASSPORT"}
+
                   </span>
 
                   <ReWearLogo
@@ -1092,9 +1695,11 @@ function PassportBook({ onClose }) {
                   />
 
                   <span>
+
                     {isArabic
                       ? "النسخة المصرية"
                       : "EGYPTIAN EDITION"}
+
                   </span>
 
                 </div>
@@ -1112,9 +1717,7 @@ function PassportBook({ onClose }) {
       </div>
 
 
-      {/* ==============================
-          PAGE NAVIGATION CONTROLS
-          ============================== */}
+      {/* PAGE NAVIGATION CONTROLS */}
 
       {!isOpening && (
 
@@ -1139,7 +1742,9 @@ function PassportBook({ onClose }) {
                   : "Previous pages"
               }
             >
+
               {isArabic ? "→" : "←"}
+
             </button>
 
 
@@ -1149,17 +1754,23 @@ function PassportBook({ onClose }) {
             >
 
               <span>
+
                 {isArabic ? "الصفحات" : "PAGES"}
+
               </span>
 
               <strong dir="ltr">
+
                 {String(leftPage).padStart(2, "0")}
                 {" — "}
                 {String(rightPage).padStart(2, "0")}
+
               </strong>
 
               <small dir="ltr">
+
                 {spread + 1} / {totalSpreads}
+
               </small>
 
             </div>
@@ -1178,7 +1789,9 @@ function PassportBook({ onClose }) {
                   : "Next pages"
               }
             >
+
               {isArabic ? "←" : "→"}
+
             </button>
 
           </div>
@@ -1188,10 +1801,99 @@ function PassportBook({ onClose }) {
             className="passport-swipe-hint"
             style={{ animation: "none" }}
           >
+
             {isArabic
               ? "اسحب الصفحة بإصبعك لتقليبها"
               : "Drag a page with your finger to turn it"}
+
           </p>
+
+
+          {/* PASSPORT DATA STATUS */}
+
+          <div
+            style={{
+              textAlign: "center",
+              fontSize: "12px",
+              color: "#647080",
+              margin: "15px auto",
+              maxWidth: "400px",
+              lineHeight: 1.6
+            }}
+          >
+
+            {isGuest && (
+
+              <p>
+
+                {isArabic
+                  ? "معاينة للزوار. سجل الدخول لحفظ جواز سفرك وأختامك."
+                  : "Guest preview. Log in to save your passport and collect stamps."}
+
+              </p>
+
+            )}
+
+            {loading && (
+
+              <p role="status">
+
+                {isArabic
+                  ? "جارٍ تحميل جواز سفرك..."
+                  : "Loading your personal passport..."}
+
+              </p>
+
+            )}
+
+            {loadError && (
+
+              <div role="alert">
+
+                <p>
+
+                  {loadError === "unauthorized"
+
+                    ? isArabic
+                      ? "يرجى تسجيل الدخول مرة أخرى."
+                      : "Please log in again."
+
+                    : isArabic
+                      ? "تعذر الاتصال بجواز سفرك حالياً."
+                      : "Your passport is temporarily unavailable."}
+
+                </p>
+
+                <button
+                  type="button"
+                  disabled={savingPhoto || loading}
+                  onClick={() => {
+
+                    setReloadCount(
+                      (previous) => previous + 1
+                    );
+
+                  }}
+                  style={{
+                    background: "transparent",
+                    color: "#A82D38",
+                    border: "1px solid #A82D38",
+                    borderRadius: "4px",
+                    padding: "8px 15px"
+                  }}
+                >
+
+                  {isArabic
+                    ? "حاول مرة أخرى"
+                    : "Try again"}
+
+                </button>
+
+              </div>
+
+            )}
+
+          </div>
 
 
           <button
@@ -1203,13 +1905,23 @@ function PassportBook({ onClose }) {
                 "revealPassportControls 0.3s ease both"
             }}
           >
+
             {isArabic
               ? "إغلاق جواز السفر"
               : "Close passport"}
+
           </button>
 
         </>
 
+      )}
+
+    
+      {!isOpening && (
+        <EgyptJourneyMap
+          collectedDestinations={Array.from(collectedDestinations)}
+          dataAvailable={dataAvailable}
+        />
       )}
 
     </main>
