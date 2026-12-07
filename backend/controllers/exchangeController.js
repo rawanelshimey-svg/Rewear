@@ -171,10 +171,35 @@ const getExchangeHistory = async (req, res) => {
   }
 };
 
+const getActiveExchanges = async (req, res) => {
+  try {
+    const exchanges = await SwapRequest.find({
+      status: "accepted",
+      $or: [
+        { requester: req.userId },
+        { receiver: req.userId }
+      ]
+    })
+      .populate("requester", "name")
+      .populate("receiver", "name")
+      .populate("offeredClothing")
+      .populate("requestedClothing")
+      .sort({ updatedAt: -1 });
+
+    res.status(200).json(exchanges);
+
+  } catch (error) {
+    res.status(500).json({
+      message: "Failed to get active exchanges"
+    });
+  }
+};
+
 module.exports = {
   getIncomingRequests,
   acceptSwapRequest,
   rejectSwapRequest,
   completeExchange,
-  getExchangeHistory
+  getExchangeHistory,
+  getActiveExchanges
 };

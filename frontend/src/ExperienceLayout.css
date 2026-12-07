@@ -1,0 +1,328 @@
+
+/* =========================================
+   REWEAR — THE EXPERIENCE
+   ========================================= */
+
+.home-experiences {
+  max-width: 1350px;
+  margin: 0 auto;
+  padding: 65px 6%;
+}
+
+
+/* MAIN EXPERIENCE LAYOUT */
+
+.experience-grid.experience-layout {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 0.9fr)
+    minmax(0, 1.1fr);
+
+  gap: 35px;
+  align-items: stretch;
+}
+
+
+/* SMALLER WARDROBE AND EXCHANGE CARDS */
+
+.experience-card-stack {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 18px;
+  min-width: 0;
+}
+
+.experience-card-stack .experience-card {
+  min-height: 210px;
+  padding: 25px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.experience-card-stack .experience-number {
+  top: 16px;
+  inset-inline-end: 20px;
+  font-size: 30px;
+}
+
+.experience-card-stack .experience-card > svg {
+  width: 38px;
+  height: 38px;
+  margin: 0 0 18px;
+}
+
+.experience-card-stack .experience-card h3 {
+  font-size: clamp(24px, 2.5vw, 32px);
+  margin: 0 0 8px;
+}
+
+.experience-card-stack .experience-card p {
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0 0 18px;
+}
+
+.experience-card-stack .experience-link {
+  margin-top: auto;
+  font-size: 14px;
+}
+
+
+/* FEATURE 03 — FASHION PASSPORT */
+
+.experience-passport-feature {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+  padding: 20px;
+
+  background: transparent;
+  text-align: center;
+}
+
+.experience-passport-number {
+  position: absolute;
+  top: 10px;
+  inset-inline-end: 15px;
+
+  font-family: var(--display);
+  font-size: 36px;
+  color: var(--navy);
+  opacity: 0.4;
+}
+
+
+/* FLOATING PASSPORT */
+
+.experience-passport-feature .passport-cover-stage {
+  min-height: 0;
+  padding: 35px 20px 20px;
+}
+
+.experience-passport-feature .passport-floating-book {
+  width: min(80%, 245px);
+}
+
+.experience-passport-feature .passport-open-hint {
+  display: none;
+}
+
+.experience-passport-feature .passport-floating-shadow {
+  bottom: 10px;
+  width: 70%;
+  max-width: 300px;
+}
+
+
+/* PASSPORT DESCRIPTION */
+
+.experience-passport-caption {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.experience-passport-caption h3 {
+  font-family: var(--display);
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 500;
+  color: var(--navy);
+  margin: 0 0 8px;
+}
+
+.experience-passport-caption p {
+  color: var(--muted);
+  font-size: 15px;
+  margin: 0 0 12px;
+}
+
+.experience-passport-caption .passport-action-hint {
+  color: var(--navy);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+
+/* ARABIC SUPPORT */
+
+html[lang="ar"] .experience-passport-caption h3 {
+  font-family: var(--arabic);
+}
+
+html[lang="ar"] .passport-action-hint {
+  letter-spacing: normal;
+}
+
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+
+  .home-experiences {
+    padding: 50px 5%;
+  }
+
+  .experience-grid.experience-layout {
+    gap: 22px;
+  }
+
+  .experience-card-stack .experience-card {
+    padding: 20px;
+    min-height: 190px;
+  }
+
+  .experience-passport-feature {
+    padding: 10px;
+  }
+
+  .experience-passport-feature .passport-floating-book {
+    width: min(80%, 220px);
+  }
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+  .home-experiences {
+    padding: 35px 5%;
+  }
+
+  .home-experiences > h2 {
+    font-size: 32px;
+    margin-bottom: 25px;
+  }
+
+  .experience-grid.experience-layout {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  /* Two compact cards side by side */
+
+  .experience-card-stack {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+    gap: 12px;
+  }
+
+  .experience-card-stack .experience-card {
+    min-height: 185px;
+    padding: 15px;
+  }
+
+  .experience-card-stack .experience-number {
+    font-size: 23px;
+    top: 10px;
+    inset-inline-end: 12px;
+  }
+
+  .experience-card-stack .experience-card > svg {
+    width: 29px;
+    height: 29px;
+    margin-bottom: 14px;
+  }
+
+  .experience-card-stack .experience-card h3 {
+    font-size: 21px;
+    overflow-wrap: anywhere;
+  }
+
+  .experience-card-stack .experience-card p {
+    font-size: 12px;
+    margin-bottom: 15px;
+  }
+
+  .experience-card-stack .experience-link {
+    font-size: 12px;
+    gap: 5px;
+  }
+
+  .experience-card-stack .experience-link svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  /* Passport immediately below both cards */
+
+  .experience-passport-feature {
+    padding: 10px 0;
+  }
+
+  .experience-passport-number {
+    font-size: 28px;
+    top: 5px;
+    inset-inline-end: 10px;
+  }
+
+  .experience-passport-feature .passport-cover-stage {
+    padding: 25px 20px 15px;
+  }
+
+  .experience-passport-feature .passport-floating-book {
+    width: min(75%, 200px);
+  }
+
+  .experience-passport-caption {
+    margin-top: 15px;
+  }
+
+  .experience-passport-caption h3 {
+    font-size: 29px;
+  }
+
+  .experience-passport-caption p {
+    font-size: 13px;
+  }
+
+  .experience-passport-caption .passport-action-hint {
+    font-size: 10px;
+  }
+
+}
+
+
+/* VERY SMALL MOBILE SCREENS */
+
+@media (max-width: 350px) {
+
+  .experience-card-stack {
+    grid-template-columns: 1fr;
+  }
+
+  .experience-card-stack .experience-card {
+    min-height: 155px;
+  }
+
+  .experience-passport-feature .passport-floating-book {
+    width: min(75%, 180px);
+  }
+
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .experience-card-stack .experience-card {
+    transition: none;
+  }
+
+}

@@ -1,0 +1,309 @@
+
+/* =========================================
+   REWEAR — COMPACT MOBILE PASSPORT
+   ========================================= */
+
+@media (max-width: 700px) {
+
+  /* FULL AVAILABLE SCREEN WIDTH */
+
+  .personal-passport-page {
+    width: 100%;
+    max-width: 100%;
+    padding: 18px 6px 25px;
+  }
+
+  .personal-passport-page
+  .personal-passport-heading {
+    margin-bottom: 12px;
+    padding-inline: 8px;
+  }
+
+  .personal-passport-page
+  .personal-passport-heading h1 {
+    font-size: clamp(24px, 6vw, 30px);
+    margin: 0 0 8px;
+  }
+
+  .personal-passport-page
+  .personal-passport-heading > p:last-child {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .personal-passport-page
+  .passport-book-stage {
+    width: 100%;
+    max-width: 100%;
+    padding: 8px 0 18px;
+  }
+
+  .personal-passport-page
+  .passport-open-book {
+    width: 100%;
+    padding: 5px;
+  }
+
+
+  /* REALISTIC OPEN PASSPORT PROPORTIONS */
+
+  .personal-passport-page
+  .passport-book-spread {
+    aspect-ratio: 1.35 / 1;
+    min-height: 0;
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .personal-passport-page
+  .passport-page {
+    min-height: 0;
+    min-width: 0;
+    padding: 9px 8px 23px;
+  }
+
+
+  /* REMOVE EXCESS HEADING SPACING */
+
+  .personal-passport-page
+  .passport-page-header {
+    font-size: 8px;
+    line-height: 1.3;
+    gap: 3px;
+    padding-bottom: 6px;
+  }
+
+  .personal-passport-page
+  .passport-page h2 {
+    font-size: clamp(14px, 3.8vw, 19px);
+    line-height: 1.2;
+    margin: 10px 0 8px;
+  }
+
+
+  /* SMALLER PERSONAL PHOTOGRAPH */
+
+  .personal-passport-page
+  .passport-photo {
+    width: 51px;
+    height: 66px;
+    aspect-ratio: 3 / 4;
+    margin: 5px auto;
+  }
+
+  .personal-passport-page
+  .passport-photo-upload {
+    font-size: 10px;
+    line-height: 1.3;
+    min-height: 26px;
+    margin: 2px auto;
+    padding: 5px 2px;
+  }
+
+  .personal-passport-page
+  .passport-remove-photo {
+    font-size: 10px;
+    padding: 4px;
+    margin: 2px auto;
+  }
+
+
+  /* COMPACT PERSONAL DETAILS */
+
+  .personal-passport-page
+  .passport-identity-field {
+    margin-top: 7px;
+    padding-bottom: 5px;
+    gap: 3px;
+  }
+
+  .personal-passport-page
+  .passport-identity-field > span {
+    font-size: 8px;
+    line-height: 1.2;
+    letter-spacing: 0.3px;
+  }
+
+  .personal-passport-page
+  .passport-identity-field > strong {
+    font-size: 13px;
+    line-height: 1.3;
+  }
+
+
+  /* SMALLER INTERIOR LOGO */
+
+  .personal-passport-page
+  .passport-interior-logo {
+    width: 52px;
+    max-width: 60%;
+    margin: 5px auto 8px;
+  }
+
+
+  /* COMPACT PROGRESS SECTION */
+
+  .personal-passport-page
+  .passport-collection-progress {
+    gap: 4px;
+    margin: 9px 0 6px;
+  }
+
+  .personal-passport-page
+  .passport-collection-progress > span {
+    font-size: 8px;
+    line-height: 1.3;
+  }
+
+  .personal-passport-page
+  .passport-collection-progress > strong {
+    font-size: 22px;
+    line-height: 1.2;
+  }
+
+  .personal-passport-page progress {
+    height: 5px;
+    margin: 0;
+  }
+
+  .personal-passport-page
+  .passport-interior-slogan {
+    font-size: 12px;
+    line-height: 1.4;
+    margin: 8px 0 3px;
+  }
+
+
+  /* PAGE NUMBERS */
+
+  .personal-passport-page
+  .passport-page-number {
+    font-size: 9px;
+    bottom: 6px;
+  }
+
+
+  /* DESTINATION COLLECTION */
+
+  .personal-passport-page
+  .passport-stamp-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 5px;
+    margin-top: 6px;
+  }
+
+  .personal-passport-page
+  .passport-destination-slot {
+    padding: 3px 1px;
+  }
+
+  .personal-passport-page
+  .passport-mini-stamp {
+    width: 100%;
+    max-width: 85px;
+  }
+
+  .personal-passport-page
+  .passport-stamp-lock {
+    margin-top: 2px;
+    font-size: 8px;
+  }
+
+  .personal-passport-page
+  .passport-empty-page {
+    min-height: 130px;
+    gap: 10px;
+  }
+
+
+  /* GOLDEN PASSPORT */
+
+  .personal-passport-page
+  .passport-golden-achievement {
+    padding: 5px 0;
+  }
+
+  .personal-passport-page
+  .passport-golden-emblem {
+    width: 55px;
+    padding: 9px;
+    margin: 6px 0;
+  }
+
+  .personal-passport-page
+  .passport-golden-achievement h2 {
+    margin: 8px 0 4px;
+  }
+
+  .personal-passport-page
+  .passport-golden-achievement p {
+    font-size: 11px;
+    line-height: 1.4;
+    margin: 5px 0;
+  }
+
+  .personal-passport-page
+  .passport-golden-achievement strong {
+    font-size: 22px;
+    margin: 5px 0;
+    line-height: 1.2;
+  }
+
+  .personal-passport-page
+  .golden-locked-label {
+    font-size: 8px;
+    margin-top: 8px;
+  }
+
+
+  /* FUTURE EDITIONS */
+
+  .personal-passport-page
+  .passport-future-destination {
+    margin-top: 8px;
+    padding: 14px 5px 8px;
+  }
+
+  .personal-passport-page
+  .passport-future-destination h3 {
+    font-size: 13px;
+    line-height: 1.3;
+    margin: 5px 0;
+  }
+
+  .personal-passport-page
+  .passport-future-destination small {
+    font-size: 8px;
+    letter-spacing: 0.5px;
+  }
+
+
+  /* CONTROLS CLOSER TO THE BOOK */
+
+  .personal-passport-page
+  .passport-book-controls {
+    margin: 10px auto 5px;
+    gap: 20px;
+  }
+
+  .personal-passport-page
+  .passport-turn-button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .personal-passport-page
+  .passport-swipe-hint {
+    margin: 6px 0;
+    font-size: 11px;
+  }
+
+  .personal-passport-page
+  .passport-close-button {
+    margin-top: 12px;
+  }
+
+}

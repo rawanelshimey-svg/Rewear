@@ -1,0 +1,188 @@
+
+/* =========================================
+   REWEAR — FINAL PASSPORT MOTION
+   ========================================= */
+
+
+/* SYNCHRONIZED OPENING MOVEMENT */
+
+.personal-passport-page
+.passport-open-book[aria-busy="true"] {
+
+  animation-duration: 0.65s !important;
+
+  animation-timing-function:
+    cubic-bezier(0.3, 0.15, 0.7, 0.85)
+    !important;
+
+  will-change: transform;
+
+}
+
+
+.personal-passport-page
+.passport-opening-leaf {
+
+  animation-duration: 0.65s !important;
+
+  animation-timing-function:
+    cubic-bezier(0.3, 0.15, 0.7, 0.85)
+    !important;
+
+  animation-delay: 0s !important;
+
+  will-change: transform;
+
+}
+
+
+/* ENGLISH OPENING */
+
+@keyframes correctedPassportOpening {
+
+  from {
+    transform: rotateY(0deg);
+  }
+
+  to {
+    transform: rotateY(-180deg);
+  }
+
+}
+
+
+/* ARABIC OPENING */
+
+@keyframes correctedPassportOpeningRTL {
+
+  from {
+    transform: rotateY(0deg);
+  }
+
+  to {
+    transform: rotateY(180deg);
+  }
+
+}
+
+
+/* PREPARE THE PAGES WITHOUT DISPLAYING THEM */
+
+.personal-passport-page
+.passport-book-spread.turn-none {
+
+  will-change: opacity;
+
+}
+
+
+.personal-passport-page
+.passport-open-book[aria-busy="true"]
+.passport-book-spread {
+
+  visibility: visible !important;
+
+  opacity: 0 !important;
+
+  pointer-events: none;
+
+}
+
+
+/* KEEP PAPER BEHIND THE FIRST TWO PAGES */
+
+.personal-passport-page
+.passport-open-book[aria-busy="false"]::before {
+
+  content: "";
+
+  position: absolute;
+
+  inset: var(--opening-inset, 10px);
+
+  border-radius: 4px;
+
+  background: linear-gradient(
+    90deg,
+    #fff9ee 0%,
+    #fff9ee 46%,
+    #d8cbb1 50%,
+    #fff9ee 54%,
+    #fff9ee 100%
+  );
+
+  pointer-events: none;
+
+}
+
+
+/* SEAMLESS REVEAL AFTER OPENING */
+
+.personal-passport-page
+.passport-open-book[aria-busy="false"]
+.passport-book-spread.turn-none {
+
+  visibility: visible !important;
+
+  opacity: 1 !important;
+
+  transition: opacity 90ms linear;
+
+}
+
+
+/* MATCH THE INSIDE OF THE COVER TO THE PAPER */
+
+.personal-passport-page
+.passport-opening-back {
+
+  background-color: #fff9ee;
+
+  background-image: linear-gradient(
+    90deg,
+    #fff9ee 88%,
+    #eaddc6 100%
+  );
+
+}
+
+
+html[dir="rtl"]
+.personal-passport-page
+.passport-opening-back {
+
+  background-image: linear-gradient(
+    270deg,
+    #fff9ee 88%,
+    #eaddc6 100%
+  );
+
+}
+
+
+/* ACCESSIBILITY — REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .personal-passport-page
+  .passport-open-book[aria-busy="true"],
+
+  .personal-passport-page
+  .passport-opening-leaf {
+
+    animation: none !important;
+
+    will-change: auto;
+
+  }
+
+  .personal-passport-page
+  .passport-book-spread {
+
+    transition: none !important;
+
+    will-change: auto;
+
+  }
+
+}

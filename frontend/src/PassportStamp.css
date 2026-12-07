@@ -1,0 +1,293 @@
+/* Egyptian Fashion Passport */
+
+.passport-stamp-scene {
+  --stamp-color: #a83e35;
+
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  box-sizing: border-box;
+  margin: 30px auto;
+  padding: 24px;
+
+  background-color: #f0ebdf;
+
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 4px,
+      rgba(150, 125, 85, 0.035) 5px
+    );
+
+  border: 1px solid #c7ba91;
+  border-radius: 6px;
+
+  box-shadow:
+    0 10px 30px rgba(32, 61, 84, 0.09);
+
+  color: #203d54;
+  text-align: center;
+}
+
+
+/* Passport heading */
+
+.passport-stamp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  border-bottom: 1px solid #203d54;
+  padding-bottom: 15px;
+  margin-bottom: 22px;
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+
+.passport-stamp-scene h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 12px 0;
+  color: #203d54;
+}
+
+
+.passport-stamp-scene[lang="ar"] h2 {
+  font-family: "Reem Kufi", Tahoma, Arial, sans-serif;
+  direction: rtl;
+  letter-spacing: normal;
+}
+
+
+.passport-arabic-heading {
+  font-family: "Reem Kufi", Tahoma, Arial, sans-serif;
+  font-size: 23px;
+  font-weight: 600;
+  direction: rtl;
+  margin: 8px 0 0;
+}
+
+
+/* Stamp illustration */
+
+.passport-stamp-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+
+/* Hide the ink before stamping */
+
+.passport-ink {
+  opacity: 0;
+}
+
+
+.stamp-arabic {
+  font-family: "Reem Kufi", Tahoma, Arial, sans-serif;
+}
+
+
+/* Animated stamp impression */
+
+.passport-ink.ink-animated {
+  animation: passportInkReveal 1.6s linear both;
+}
+
+
+@keyframes passportInkReveal {
+  0%, 62% {
+    opacity: 0;
+  }
+
+  63% {
+    opacity: 0.93;
+  }
+
+  100% {
+    opacity: 0.93;
+  }
+}
+
+
+/* Wooden stamper movement */
+
+.passport-stamper {
+  transform-box: view-box;
+  transform-origin: 0 0;
+
+  animation:
+    passportStampPress 1.6s ease-in-out both;
+}
+
+
+@keyframes passportStampPress {
+  0% {
+    transform: translateY(-115px) rotate(-8deg);
+    opacity: 1;
+  }
+
+  25% {
+    transform: translateY(-130px) rotate(-3deg);
+    opacity: 1;
+  }
+
+  58% {
+    transform: translateY(0px) rotate(0deg);
+    opacity: 1;
+  }
+
+  70% {
+    transform: translateY(0px) scaleY(0.98);
+    opacity: 1;
+  }
+
+  88% {
+    transform: translateY(-115px) rotate(-8deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-130px) rotate(-8deg);
+    opacity: 0;
+  }
+}
+
+
+/* Stamper shadow */
+
+.passport-stamp-shadow {
+  filter: blur(7px);
+
+  animation:
+    passportShadowPress 1.6s ease-in-out both;
+}
+
+
+@keyframes passportShadowPress {
+  0% {
+    opacity: 0.06;
+  }
+
+  60%, 70% {
+    opacity: 0.30;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+
+/* Destination information */
+
+.passport-destination {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+
+  margin-top: 15px;
+  padding: 18px 10px;
+
+  border-top: 1px dashed #c7ba91;
+  border-bottom: 1px dashed #c7ba91;
+
+  color: var(--stamp-color);
+}
+
+
+.passport-destination span {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+
+.passport-destination strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 30px;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+
+.passport-destination strong[lang="ar"] {
+  font-family: "Reem Kufi", Tahoma, Arial, sans-serif;
+  letter-spacing: normal;
+  direction: rtl;
+}
+
+
+.passport-stamp-scene[lang="ar"] .passport-destination span {
+  letter-spacing: normal;
+}
+
+
+/* Footer */
+
+.passport-stamp-footer {
+  font-size: 11px;
+  margin: 15px 0 5px;
+  color: #203d54;
+}
+
+
+.passport-stamp-footer[lang="ar"] {
+  font-family: "Reem Kufi", Tahoma, Arial, sans-serif;
+  font-size: 15px;
+  direction: rtl;
+  margin-top: 5px;
+}
+
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+  .passport-stamp-scene {
+    padding: 15px;
+    margin: 20px auto;
+  }
+
+  .passport-stamp-scene h2 {
+    font-size: 26px;
+  }
+
+  .passport-arabic-heading {
+    font-size: 20px;
+  }
+
+  .passport-destination strong {
+    font-size: 25px;
+  }
+
+  .passport-stamp-header {
+    font-size: 9px;
+  }
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .passport-ink.ink-animated {
+    animation: none;
+    opacity: 0.93;
+  }
+
+  .passport-stamper,
+  .passport-stamp-shadow {
+    animation: none;
+    display: none;
+  }
+}

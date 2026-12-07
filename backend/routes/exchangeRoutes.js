@@ -8,10 +8,13 @@ const {
   acceptSwapRequest,
   rejectSwapRequest,
   completeExchange,
-  getExchangeHistory
+  getExchangeHistory,
+  getActiveExchanges
 } = require("../controllers/exchangeController");
 
 router.get("/received", protect, getIncomingRequests);
+
+router.get("/active", protect, getActiveExchanges);
 
 router.get("/history", protect, getExchangeHistory);
 
