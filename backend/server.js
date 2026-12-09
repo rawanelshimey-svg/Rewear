@@ -10,6 +10,10 @@ const authRoutes = require("./routes/auth");
 const profileRoutes = require("./routes/profile");
 const clothingRoutes = require("./routes/clothingRoutes");
 
+const wishlistRoutes = require("./routes/wishlistRoutes");
+const collectionRoutes = require("./routes/collectionRoutes");
+const preferenceRoutes = require("./routes/preferenceRoutes");
+
 const app = express();
 
 // Middleware
@@ -20,6 +24,10 @@ app.use(express.json());
 app.use("/api/auth", authRoutes);
 app.use("/api/profile", profileRoutes);
 app.use("/api/clothing", clothingRoutes);
+
+app.use("/api/wishlist", wishlistRoutes);
+app.use("/api/collections", collectionRoutes);
+app.use("/api/preferences", preferenceRoutes);
 
 // Health check
 app.get("/api/health", (req, res) => {

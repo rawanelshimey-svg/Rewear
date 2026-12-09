@@ -11,6 +11,7 @@ import {
 import Profile from "./Profile";
 import EditProfile from "./EditProfile";
 import Clothing from "./Clothing";
+import Wishlist from "./Wishlist";
 
 import "./App.css";
 
@@ -182,6 +183,7 @@ function App() {
           <Link to="/login">Login</Link>
           <Link to="/profile">My Profile</Link>
           <Link to="/clothing">Clothing</Link>
+          <Link to="/wishlist">My Wishlist</Link>
         </nav>
       </header>
 
@@ -192,6 +194,7 @@ function App() {
         <Route path="/profile" element={<Profile />} />
         <Route path="/edit-profile" element={<EditProfile />} />
         <Route path="/clothing" element={<Clothing />} />
+        <Route path="/wishlist" element={<Wishlist />} />
       </Routes>
     </BrowserRouter>
   );
