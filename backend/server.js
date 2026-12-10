@@ -1,4 +1,3 @@
-
 require("dotenv").config();
 
 const express = require("express");
@@ -9,6 +8,7 @@ const connectDB = require("./db");
 const authRoutes = require("./routes/auth");
 const profileRoutes = require("./routes/profile");
 const clothingRoutes = require("./routes/clothingRoutes");
+const swapRequestRoutes = require("./routes/swapRequestRoutes");
 
 const app = express();
 
@@ -20,6 +20,7 @@ app.use(express.json());
 app.use("/api/auth", authRoutes);
 app.use("/api/profile", profileRoutes);
 app.use("/api/clothing", clothingRoutes);
+app.use("/api/swaps", swapRequestRoutes);
 
 // Health check
 app.get("/api/health", (req, res) => {

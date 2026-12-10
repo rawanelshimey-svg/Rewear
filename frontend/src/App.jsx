@@ -1,16 +1,18 @@
-
 import React from "react";
 import {
   BrowserRouter,
   Routes,
   Route,
   Link,
-  useNavigate
+  useNavigate,
+  Navigate
 } from "react-router-dom";
 
 import Profile from "./Profile";
 import EditProfile from "./EditProfile";
 import Clothing from "./Clothing";
+import SendSwapRequest from "./SendSwapRequest";
+import SentRequests from "./SentRequests";
 
 import "./App.css";
 
@@ -169,6 +171,17 @@ function Login() {
   );
 }
 
+// Protect swap request pages
+function ProtectedRoute({ children }) {
+  const token = localStorage.getItem("token");
+
+  if (!token) {
+    return <Navigate to="/login" replace />;
+  }
+
+  return children;
+}
+
 function App() {
   return (
     <BrowserRouter>
@@ -182,6 +195,7 @@ function App() {
           <Link to="/login">Login</Link>
           <Link to="/profile">My Profile</Link>
           <Link to="/clothing">Clothing</Link>
+          <Link to="/sent-requests">My Sent Requests</Link>
         </nav>
       </header>
 
@@ -192,6 +206,27 @@ function App() {
         <Route path="/profile" element={<Profile />} />
         <Route path="/edit-profile" element={<EditProfile />} />
         <Route path="/clothing" element={<Clothing />} />
+
+        {/* Case 4 — Send Swap Request */}
+        <Route
+          path="/swap-request/:id"
+          element={
+            <ProtectedRoute>
+              <SendSwapRequest />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Case 4 — View and Manage Sent Requests */}
+        <Route
+          path="/sent-requests"
+          element={
+            <ProtectedRoute>
+              <SentRequests />
+            </ProtectedRoute>
+          }
+        />
+
       </Routes>
     </BrowserRouter>
   );
