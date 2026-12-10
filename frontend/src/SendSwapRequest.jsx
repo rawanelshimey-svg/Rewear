@@ -1,210 +1,65 @@
-import "./SwapRequests.css";
-import { useEffect, useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
-import { createSwapRequest } from "./services/swapRequestService";
+import './SwapRequests.css';
+import { useLanguage } from './LanguageContext';
+import { useEffect, useState } from 'react';
+import { useParams, useNavigate } from 'react-router-dom';
+import { createSwapRequest } from './services/swapRequestService';
 
+const API = 'http://localhost:3000/api/clothing';
 export default function SendSwapRequest() {
-  const { id } = useParams();
+  const { language } = useLanguage();
+  const tr = (en, ar) => language === "ar" ? ar : en;
+  const {id} = useParams();
   const navigate = useNavigate();
-
   const [wardrobe, setWardrobe] = useState([]);
   const [requestedItem, setRequestedItem] = useState(null);
-  const [offeredClothing, setOfferedClothing] = useState("");
-  const [message, setMessage] = useState("");
-  const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
+  const [offeredClothing, setOfferedClothing] = useState('');
+  const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
+  const [success, setSuccess] = useState(false);
   const [loading, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
 
-  const API_URL = "http://localhost:3000/api/clothing";
-
   useEffect(() => {
-    const loadClothing = async () => {
+    let active = true;
+    setLoading(true); setError(''); setSuccess(false); setRequestedItem(null); setOfferedClothing(''); setMessage('');
+    async function load() {
       try {
-        const headers = {
-          Authorization: `Bearer ${localStorage.getItem("token")}`
-        };
-
-        const wardrobeResponse = await fetch(
-          `${API_URL}/my-wardrobe`,
-          { headers }
-        );
-
-        const itemResponse = await fetch(
-          `${API_URL}/${id}`,
-          { headers }
-        );
-
-        if (!wardrobeResponse.ok || !itemResponse.ok) {
-          throw new Error("Failed to load clothing");
-        }
-
-        const wardrobeData = await wardrobeResponse.json();
-        const itemData = await itemResponse.json();
-
-        setWardrobe(
-          wardrobeData.filter(
-            (item) => item.status === "available"
-          )
-        );
-
-        setRequestedItem(itemData);
-
-      } catch (err) {
-        setError(err.message);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    loadClothing();
-  }, [id]);
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    setError("");
-    setSuccess("");
-
-    if (!offeredClothing) {
-      setError("Please select an item to offer.");
-      return;
+        if (!localStorage.getItem('token')) { navigate('/login', {replace: true}); return; }
+        const headers = {Authorization: `Bearer ${localStorage.getItem('token')}`};
+        const [all, mine] = await Promise.all([fetch(API), fetch(`${API}/my-wardrobe`, {headers})]);
+        if (!all.ok || !mine.ok) throw new Error('Failed to load clothing. Please check your login.');
+        const [items, own] = await Promise.all([all.json(), mine.json()]);
+        const target = items.find(item => item._id === id);
+        if (!target || target.availability !== true) throw new Error('Requested clothing is unavailable.');
+        if (own.some(item => item._id === id)) throw new Error('You cannot request your own clothing.');
+        if (active) {setRequestedItem(target); setWardrobe(own.filter(item => item.availability === true));}
+      } catch (err) {if (active) setError(err.message);}
+      finally {if (active) setLoading(false);}
     }
+    load();
+    return () => {active = false;};
+  }, [id, navigate]);
 
-    try {
-      setSending(true);
-
-      await createSwapRequest({
-        offeredClothing,
-        requestedClothing: id,
-        message
-      });
-
-      setSuccess("Swap request sent successfully!");
-
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setSending(false);
-    }
-  };
-
-  if (loading) {
-    return <p>Loading clothing...</p>;
+  async function submit(e) {
+    e.preventDefault(); setError('');
+    if (!offeredClothing) {setError('Choose an item to offer.'); return;}
+    setSending(true);
+    try {await createSwapRequest({offeredClothing, requestedClothing: id, message}); setSuccess(true);}
+    catch (err) {setError(err.message);}
+    finally {setSending(false);}
   }
-
-  return (
-    <div className="swap-page">
-
-      <h1>Send a Swap Request</h1>
-
-      {error && (
-        <p className="swap-error">{error}</p>
-      )}
-
-      {success && (
-        <div>
-          <p className="swap-success">{success}</p>
-
-          <button onClick={() => navigate("/sent-requests")}>
-            View My Sent Requests
-          </button>
-        </div>
-      )}
-
-      {requestedItem && (
-        <div className="requested-item">
-
-          <h2>You want</h2>
-
-          <img
-            src={requestedItem.imageUrl}
-            alt={requestedItem.title}
-            width="200"
-          />
-
-          <h3>{requestedItem.title}</h3>
-          <p>Size: {requestedItem.size}</p>
-          <p>Condition: {requestedItem.condition}</p>
-          <p>Status: {requestedItem.status}</p>
-
-        </div>
-      )}
-
-      {!success && requestedItem && (
-        <form onSubmit={handleSubmit}>
-
-          <h2>Choose what you want to offer</h2>
-
-          {wardrobe.length === 0 ? (
-            <p>
-              You have no available clothing in your wardrobe.
-              Upload an item before sending a swap request.
-            </p>
-          ) : (
-            <div className="wardrobe-grid">
-
-              {wardrobe.map((item) => (
-                <label
-                  key={item._id}
-                  className="wardrobe-card"
-                >
-                  <input
-                    type="radio"
-                    name="offeredClothing"
-                    value={item._id}
-                    checked={offeredClothing === item._id}
-                    onChange={(e) =>
-                      setOfferedClothing(e.target.value)
-                    }
-                  />
-
-                  <img
-                    src={item.imageUrl}
-                    alt={item.title}
-                    width="150"
-                  />
-
-                  <h3>{item.title}</h3>
-                  <p>Size: {item.size}</p>
-                  <p>Condition: {item.condition}</p>
-
-                </label>
-              ))}
-
-            </div>
-          )}
-
-          <h2>Optional message</h2>
-
-          <textarea
-            value={message}
-            onChange={(e) => setMessage(e.target.value)}
-            placeholder="Hi! Would you like to swap clothes?"
-            rows={4}
-            maxLength={500}
-          />
-
-          <p>{message.length}/500 characters</p>
-
-          <button
-            type="submit"
-            disabled={
-              sending ||
-              !offeredClothing ||
-              requestedItem.status !== "available"
-            }
-          >
-            {sending ? "Sending..." : "Send Swap Request"}
-          </button>
-
-        </form>
-      )}
-
-      <button onClick={() => navigate(-1)}>
-        Go Back
-      </button>
-
-    </div>
-  );
+  if (loading) return <p>{tr("Loading clothing...", "جاري تحميل الملابس...")}</p>;
+  return <main className="swap-page" dir={language === "ar" ? "rtl" : "ltr"}>
+    <h1>{tr("Send a Swap Request", "إرسال طلب تبادل")}</h1>
+    {error && <p className="swap-error" role="alert">{error}</p>}
+    {success && <><p className="swap-success">{tr("Swap request sent successfully!", "تم إرسال طلب التبادل بنجاح!")}</p><button onClick={() => navigate('/exchanges?tab=sent')}>{tr("View My Sent Requests", "عرض طلباتي المرسلة")}</button></>}
+    {requestedItem && <div className="requested-item"><h2>{tr("You want", "القطعة المطلوبة")}</h2><img src={requestedItem.image} alt={requestedItem.description}/><h3>{requestedItem.description}</h3><p>{tr("Size", "المقاس")}: {requestedItem.size}</p><p>{tr("Condition", "الحالة")}: {requestedItem.condition}</p></div>}
+    {!success && requestedItem && <form onSubmit={submit}>
+      <h2>{tr("Choose what you want to offer", "اختر القطعة التي ترغب في تقديمها")}</h2>
+      {wardrobe.length === 0 ? <p>{tr("You have no available clothing. Upload an item first.", "لا توجد قطع متاحة في خزانتك. أضف قطعة أولاً.")}</p> : <div className="wardrobe-grid">{wardrobe.map(item => <label className="wardrobe-card" key={item._id}><input type="radio" name="offeredClothing" value={item._id} checked={offeredClothing === item._id} onChange={e => setOfferedClothing(e.target.value)}/><img src={item.image} alt={item.description}/><h3>{item.description}</h3><p>{tr("Size", "المقاس")}: {item.size}</p><p>{item.condition}</p></label>)}</div>}
+      <label htmlFor="swap-message">{tr("Optional message", "رسالة اختيارية")}</label><textarea id="swap-message" value={message} onChange={e => setMessage(e.target.value)} rows={4} maxLength={500} placeholder={tr("Hi! Would you like to swap clothes?", "مرحباً! هل ترغب في تبادل الملابس؟")}/><p>{message.length}/500</p>
+      <button type="submit" disabled={sending || !offeredClothing}>{sending ? tr("Sending...", "جاري الإرسال...") : tr("Send Swap Request", "إرسال الطلب")}</button>
+    </form>}
+    <button onClick={() => navigate('/clothing')}>{tr("Back to Clothing", "العودة إلى الملابس")}</button>
+  </main>;
 }

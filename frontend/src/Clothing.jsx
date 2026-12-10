@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from "react";
 
 import { Link } from "react-router-dom";
@@ -209,11 +208,16 @@ function Clothing() {
                 <p>Listed by {item.owner.name}</p>
               )}
 
-              {!ownerActions && (item.owner?._id || item.owner) !== currentUser?.id && (
+              {!ownerActions && String(item.owner?._id || item.owner) !== String(currentUser?._id || currentUser?.id) && (
                 <div className="clothing-actions">
                   {token ? <button disabled={saving} onClick={() => toggleSaved(item)}>
                     {savedItems.some(entry => entry.clothing?._id === item._id) ? "♥ Saved — remove" : "♡ Save to wishlist"}
                   </button> : <Link to="/login">Login to save</Link>}
+                  {item.availability === true && !myClothes.some(own => own._id === item._id) && (
+                    <Link to={token ? `/swap-request/${item._id}` : "/login"}>
+                      <span className="editorial-button primary">Request Swap</span>
+                    </Link>
+                  )}
                 </div>
               )}
 

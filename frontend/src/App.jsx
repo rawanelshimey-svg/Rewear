@@ -1,4 +1,4 @@
-
+import SendSwapRequest from "./SendSwapRequest";
 import React, { useState, useEffect } from "react";
 
 import {
@@ -1211,7 +1211,15 @@ function App() {
             path="/exchanges"
             element={<Exchanges />}
           />
+<Route
+  path="/swap-request/:id"
+  element={<SendSwapRequest />}
+/>
 
+<Route
+  path="/sent-requests"
+  element={<Exchanges />}
+/>
           {/* NEW INTERACTIVE FASHION PASSPORT */}
 
           <Route

@@ -1,6 +1,7 @@
-
 import React, { useEffect, useState } from "react";
 import ReviewForm from "./ReviewForm";
+import SentRequests from "./SentRequests";
+import { useLocation } from "react-router-dom";
 import { useLanguage } from "./LanguageContext";
 import { translations } from "./translations";
 
@@ -13,7 +14,14 @@ function Exchanges() {
   const [requests, setRequests] = useState([]);
   const [activeExchanges, setActiveExchanges] = useState([]);
   const [history, setHistory] = useState([]);
-  const [activeTab, setActiveTab] = useState("received");
+  const { search } = useLocation();
+  const [activeTab, setActiveTab] = useState(
+    new URLSearchParams(search).get("tab") === "sent" ? "sent" : "received"
+  );
+
+  useEffect(() => {
+    if (new URLSearchParams(search).get("tab") === "sent") setActiveTab("sent");
+  }, [search]);
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
@@ -182,6 +190,12 @@ function Exchanges() {
 
       <div className="exchange-tabs">
         <button
+          className={activeTab === "sent" ? "active" : ""}
+          onClick={() => setActiveTab("sent")}
+        >
+          {isArabic ? "الطلبات المرسلة" : "Sent Requests"}
+        </button>
+        <button
           className={activeTab === "received" ? "active" : ""}
           onClick={() => setActiveTab("received")}
         >
@@ -203,13 +217,15 @@ function Exchanges() {
         </button>
       </div>
 
-      {message && (
+      {activeTab !== "sent" && message && (
         <p className="exchange-message">
           {message}
         </p>
       )}
 
-      {loading ? (
+      {activeTab === "sent" ? (
+        <SentRequests />
+      ) : loading ? (
         <p>{t.loadingExchanges}</p>
       ) : displayedRequests.length === 0 ? (
         <div className="exchange-empty">
