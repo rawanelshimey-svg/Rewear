@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from "react";
 
 import {
@@ -14,7 +13,7 @@ import {
 import Profile from "./Profile";
 import EditProfile from "./EditProfile";
 import Clothing from "./Clothing";
-import StampPreview from "./StampPreview";
+import StampPreview from "./StampPreviewOriginal";
 import Exchanges from "./Exchanges";
 import LanguageSwitcher from "./LanguageSwitcher";
 import PassportCover from "./PassportCover";
@@ -22,6 +21,7 @@ import PassportBook from "./PassportBook";
 
 import { useLanguage } from "./LanguageContext";
 import { translations } from "./translations";
+import Wishlist from "./Wishlist";
 
 import "./App.css";
 import "./ExperienceLayout.css";
@@ -1096,6 +1096,13 @@ function App() {
           <Route
             path="/clothing"
             element={<Clothing />}
+          />
+
+          {/* CASE 3 - WISHLIST */}
+
+          <Route
+            path="/wishlist"
+            element={<Wishlist />}
           />
 
           <Route

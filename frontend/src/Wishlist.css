@@ -1,0 +1,11 @@
+.case3-page .clothing-nav { margin-bottom: 30px; }
+.case3-page .clothing-heading { padding-bottom: 30px; }
+.case3-page fieldset { border: 1px solid var(--line); padding: 14px; border-radius: var(--r-sm); }
+.case3-page .case3-check { display: flex; align-items: center; gap: 8px; padding: 5px 0; }
+.case3-page .case3-check input { width: auto; min-height: auto; min-width: 0; accent-color: var(--forest); }
+.case3-collections { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+.case3-panel { padding: 20px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); overflow-wrap: anywhere; }
+.case3-panel .clothing-actions { flex-wrap: wrap; }
+.case3-page .case3-status { font-weight: 700; }
+.case3-page button:disabled { opacity: .6; cursor: not-allowed; }
+@media (max-width: 550px) { .case3-page .clothing-grid { grid-template-columns: 1fr; } }
