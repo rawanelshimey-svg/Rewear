@@ -1,5 +1,7 @@
-
 import React, { useEffect, useState } from "react";
+
+import { Link } from "react-router-dom";
+import { case3Api } from "./case3Api";
 
 const API = "http://localhost:3000/api/clothing";
 
@@ -25,6 +27,27 @@ function Clothing() {
   const [message, setMessage] = useState("");
 
   const token = localStorage.getItem("token");
+  const [savedItems, setSavedItems] = useState([]);
+  const [saving, setSaving] = useState(false);
+  const currentUser = JSON.parse(localStorage.getItem("user") || "null");
+
+  const loadSaved = async () => {
+    if (!token) return;
+    try { setSavedItems(await case3Api("/wishlist")); }
+    catch (error) { setMessage(error.message); }
+  };
+
+  const toggleSaved = async (item) => {
+    setSaving(true);
+    try {
+      const existing = savedItems.find(entry => entry.clothing?._id === item._id);
+      if (existing) await case3Api(`/wishlist/${existing._id}`, "DELETE");
+      else await case3Api("/wishlist", "POST", { clothing: item._id });
+      await loadSaved();
+      setMessage(existing ? "Removed from wishlist." : "Saved to wishlist!");
+    } catch (error) { setMessage(error.message); }
+    finally { setSaving(false); }
+  };
 
   const authHeaders = {
     "Content-Type": "application/json",
@@ -60,6 +83,7 @@ function Clothing() {
   useEffect(() => {
     loadClothes();
     loadMyClothes();
+    loadSaved();
   }, []);
 
   const handleChange = (e) => {
@@ -182,6 +206,19 @@ function Clothing() {
               <p>{item.style} · {item.condition}</p>
               {item.owner?.name && (
                 <p>Listed by {item.owner.name}</p>
+              )}
+
+              {!ownerActions && String(item.owner?._id || item.owner) !== String(currentUser?._id || currentUser?.id) && (
+                <div className="clothing-actions">
+                  {token ? <button disabled={saving} onClick={() => toggleSaved(item)}>
+                    {savedItems.some(entry => entry.clothing?._id === item._id) ? "♥ Saved — remove" : "♡ Save to wishlist"}
+                  </button> : <Link to="/login">Login to save</Link>}
+                  {item.availability === true && !myClothes.some(own => own._id === item._id) && (
+                    <Link to={token ? `/swap-request/${item._id}` : "/login"}>
+                      <span className="editorial-button primary">Request Swap</span>
+                    </Link>
+                  )}
+                </div>
               )}
 
               {ownerActions && (
