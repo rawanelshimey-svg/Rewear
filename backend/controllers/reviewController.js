@@ -1,3 +1,4 @@
+
 const Review = require("../models/Review");
 const SwapRequest = require("../models/SwapRequest");
 
@@ -73,7 +74,7 @@ const getUserReviews = async (req, res) => {
     const reviews = await Review.find({
       reviewedUser: req.params.userId
     })
-      .populate("reviewer", "name profileImage")
+      .populate("reviewer", "name profilePicture")
       .sort({ createdAt: -1 });
 
     res.status(200).json(reviews);

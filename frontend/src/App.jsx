@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from "react";
 
 import {
@@ -13,7 +14,7 @@ import {
 import Profile from "./Profile";
 import EditProfile from "./EditProfile";
 import Clothing from "./Clothing";
-import StampPreview from "./StampPreviewOriginal";
+import StampPreview from "./StampPreview";
 import Exchanges from "./Exchanges";
 import LanguageSwitcher from "./LanguageSwitcher";
 import PassportCover from "./PassportCover";
@@ -123,6 +124,28 @@ function Navigation() {
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
 
+  const loggedIn = Boolean(
+    localStorage.getItem("token")
+  );
+
+  let accountName = t.profile;
+
+  if (loggedIn) {
+    try {
+      const account = JSON.parse(
+        localStorage.getItem("user") || "null"
+      );
+
+      const fullName = account?.name || account?.fullName;
+
+      if (typeof fullName === "string" && fullName.trim()) {
+        accountName = fullName.trim().split(/\s+/)[0];
+      }
+    } catch {
+      accountName = t.profile;
+    }
+  }
+
   useEffect(() => {
     setMenuOpen(false);
   }, [location.pathname]);
@@ -223,10 +246,10 @@ function Navigation() {
         <div className="header-actions">
 
           <Link
-            to="/login"
+            to={loggedIn ? "/profile" : "/login"}
             className="desktop-login"
           >
-            {t.login}
+            {loggedIn ? accountName : t.login}
           </Link>
 
           <LanguageSwitcher />
@@ -253,19 +276,34 @@ function Navigation() {
             </NavLink>
           ))}
 
-          <Link
-            to="/login"
-            onClick={() => setMenuOpen(false)}
-          >
-            {t.login}
-          </Link>
+          {loggedIn ? (
+            <Link
+              to="/login"
+              onClick={() => {
+                localStorage.removeItem("token");
+                localStorage.removeItem("user");
+                setMenuOpen(false);
+              }}
+            >
+              {t.logout}
+            </Link>
+          ) : (
+            <>
+              <Link
+                to="/login"
+                onClick={() => setMenuOpen(false)}
+              >
+                {t.login}
+              </Link>
 
-          <Link
-            to="/register"
-            onClick={() => setMenuOpen(false)}
-          >
-            {t.register}
-          </Link>
+              <Link
+                to="/register"
+                onClick={() => setMenuOpen(false)}
+              >
+                {t.register}
+              </Link>
+            </>
+          )}
 
         </nav>
       )}
@@ -587,10 +625,14 @@ function Home() {
         </p>
 
         <Link
-          to="/register"
+          to={localStorage.getItem("token")
+            ? "/profile"
+            : "/register"}
           className="editorial-button primary"
         >
-          {t.createAccount}
+          {localStorage.getItem("token")
+            ? t.profile
+            : t.createAccount}
         </Link>
 
       </section>
@@ -626,6 +668,8 @@ function Register() {
   const t = translations[language];
   const isArabic = language === "ar";
 
+  const navigate = useNavigate();
+
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -658,11 +702,50 @@ function Register() {
 
       if (response.ok) {
 
-        setMessage(
-          isArabic
-            ? "تم إنشاء حسابك بنجاح. يمكنك تسجيل الدخول الآن."
-            : "Registration successful! You can now log in."
-        );
+        try {
+          const loginResponse = await fetch(
+            "http://localhost:3000/api/auth/login",
+            {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json"
+              },
+              body: JSON.stringify({
+                email,
+                password
+              })
+            }
+          );
+
+          const session = await loginResponse.json();
+
+          if (
+            !loginResponse.ok ||
+            typeof session.token !== "string" ||
+            !session.token ||
+            !session.user
+          ) {
+            throw new Error("Automatic login failed");
+          }
+
+          localStorage.setItem(
+            "user",
+            JSON.stringify(session.user)
+          );
+
+          localStorage.setItem(
+            "token",
+            session.token
+          );
+
+          navigate("/", { replace: true });
+
+        } catch {
+          navigate("/login", {
+            replace: true,
+            state: { registered: true }
+          });
+        }
 
       } else {
 
@@ -811,7 +894,17 @@ function Login() {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [message, setMessage] = useState("");
+  const location = useLocation();
+
+  const [message, setMessage] = useState(
+    location.state?.registered
+      ? (
+          isArabic
+            ? "تم إنشاء حسابك. يرجى تسجيل الدخول."
+            : "Your account is ready. Please log in."
+        )
+      : ""
+  );
   const [loading, setLoading] = useState(false);
 
   const navigate = useNavigate();
@@ -839,7 +932,12 @@ function Login() {
 
       const data = await response.json();
 
-      if (response.ok) {
+      if (
+        response.ok &&
+        typeof data.token === "string" &&
+        data.token &&
+        data.user
+      ) {
 
         localStorage.setItem(
           "token",
@@ -851,7 +949,7 @@ function Login() {
           JSON.stringify(data.user)
         );
 
-        navigate("/profile");
+        navigate("/", { replace: true });
 
       } else {
 
@@ -1000,8 +1098,12 @@ function Footer() {
           {t.explore}
         </Link>
 
-        <Link to="/register">
-          {t.register}
+        <Link to={localStorage.getItem("token")
+          ? "/profile"
+          : "/register"}>
+          {localStorage.getItem("token")
+            ? t.profile
+            : t.register}
         </Link>
 
       </div>

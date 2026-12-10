@@ -1,0 +1,747 @@
+
+/* =========================================
+   REWEAR — PERSONAL PROFILE EXPERIENCE
+   ========================================= */
+
+.rewear-profile-page {
+  width: 100%;
+  max-width: 1160px;
+
+  margin: 0 auto;
+  padding: 48px 28px 65px;
+
+  box-sizing: border-box;
+  color: #142D46;
+}
+
+
+/* PROFILE HEADING */
+
+.rewear-profile-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.rewear-profile-heading h1 {
+  font-family: var(--display, Georgia, serif);
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 500;
+  line-height: 1.2;
+  margin: 12px 0;
+}
+
+.rewear-profile-heading > p:last-child {
+  color: #647080;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+
+/* PERSONAL IDENTITY CARD */
+
+.rewear-profile-identity {
+  position: relative;
+
+  padding: 35px;
+
+  color: #FFF9EE;
+
+  background: linear-gradient(
+    135deg,
+    #142D46,
+    #1F344D
+  );
+
+  border: 1px solid #D5A34C;
+  border-radius: 6px;
+
+  box-shadow:
+    0 10px 30px rgba(20, 45, 70, 0.1);
+}
+
+.rewear-profile-identity-top {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+
+/* PROFILE PHOTOGRAPH */
+
+.rewear-profile-avatar {
+  position: relative;
+
+  display: grid;
+  place-items: center;
+
+  width: 110px;
+  height: 110px;
+
+  flex-shrink: 0;
+
+  border: 2px solid #D5A34C;
+  border-radius: 50%;
+
+  background: #263D53;
+  overflow: hidden;
+
+  color: #D5A34C;
+}
+
+.rewear-profile-avatar > span {
+  font-family: var(--display, Georgia, serif);
+  font-size: 36px;
+}
+
+.rewear-profile-avatar img {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+
+/* PROFILE NAME */
+
+.rewear-profile-person {
+  flex: 1;
+  min-width: 0;
+}
+
+.rewear-profile-member {
+  color: #D5A34C;
+
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+
+  margin: 0 0 9px;
+}
+
+.rewear-profile-person h2 {
+  color: #FFF9EE;
+
+  font-family: var(--display, Georgia, serif);
+
+  font-size: clamp(24px, 4vw, 40px);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+
+  margin: 0 0 8px;
+}
+
+.rewear-profile-person > p:last-child {
+  color: #E8DCC4;
+  font-size: 13px;
+  margin: 0;
+}
+
+
+/* EDIT PROFILE BUTTON */
+
+.rewear-profile-edit {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-height: 44px;
+  padding: 12px 20px;
+
+  border: 1px solid #D5A34C;
+  border-radius: 3px;
+
+  color: #D5A34C;
+
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+
+  transition: background 0.2s ease;
+}
+
+.rewear-profile-edit:hover {
+  background: #D5A34C;
+  color: #142D46;
+}
+
+
+/* EMAIL AND BIOGRAPHY */
+
+.rewear-profile-information {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1.4fr);
+
+  gap: 30px;
+
+  border-top: 1px solid
+    rgba(213, 163, 76, 0.35);
+
+  margin-top: 28px;
+  padding-top: 25px;
+}
+
+.rewear-profile-information > div {
+  min-width: 0;
+}
+
+.rewear-profile-information span {
+  color: #D5A34C;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.rewear-profile-information p {
+  margin: 8px 0 0;
+
+  color: #FFF9EE;
+
+  font-size: 14px;
+  line-height: 1.7;
+
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  text-align: start;
+}
+
+
+/* PERSONAL EXPERIENCE SECTION */
+
+.rewear-profile-experience {
+  margin-top: 48px;
+}
+
+.rewear-profile-experience > h2 {
+  font-family: var(--display, Georgia, serif);
+  font-size: clamp(26px, 4vw, 40px);
+
+  font-weight: 500;
+
+  margin: 10px 0 25px;
+}
+
+
+/* EXPERIENCE CARDS */
+
+.rewear-profile-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 18px;
+}
+
+.rewear-profile-feature {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  min-height: 235px;
+
+  padding: 25px;
+
+  background: #FFF9EE;
+  color: #142D46;
+
+  border: 1px solid #D8C6A8;
+  border-radius: 4px;
+
+  text-decoration: none;
+
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.rewear-profile-feature:hover {
+  transform: translateY(-4px);
+
+  border-color: #D5A34C;
+
+  box-shadow:
+    0 10px 25px rgba(20, 45, 70, 0.08);
+}
+
+.rewear-profile-number {
+  position: absolute;
+
+  top: 20px;
+  inset-inline-end: 20px;
+
+  font-size: 12px;
+  color: #927B52;
+}
+
+.rewear-profile-icon {
+  width: 38px;
+  height: 38px;
+
+  color: #A82D38;
+
+  margin-bottom: 20px;
+}
+
+.rewear-profile-icon svg {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+}
+
+.rewear-profile-feature h3 {
+  font-family: var(--display, Georgia, serif);
+  font-size: 24px;
+  font-weight: 500;
+
+  color: #142D46;
+
+  margin: 0 0 12px;
+}
+
+.rewear-profile-feature p {
+  color: #647080;
+
+  font-size: 13px;
+  line-height: 1.7;
+
+  margin: 0 0 22px;
+}
+
+.rewear-profile-feature-link {
+  display: flex;
+
+  align-items: center;
+  gap: 10px;
+
+  margin-top: auto;
+
+  color: #A82D38;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.rewear-profile-feature-link svg {
+  width: 18px;
+  height: 18px;
+}
+
+
+/* LOGOUT BUTTON */
+
+.rewear-profile-bottom {
+  display: flex;
+  justify-content: center;
+
+  margin-top: 35px;
+  padding-top: 25px;
+
+  border-top: 1px solid #D8C6A8;
+}
+
+.rewear-profile-logout,
+.rewear-profile-retry {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  min-height: 44px;
+
+  padding: 12px 24px;
+
+  color: #A82D38;
+  background: transparent;
+
+  border: 1px solid #A82D38;
+  border-radius: 3px;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.rewear-profile-logout svg {
+  width: 18px;
+  height: 18px;
+}
+
+.rewear-profile-logout:hover,
+.rewear-profile-retry:hover {
+  background: #A82D38;
+  color: #FFF9EE;
+}
+
+
+/* LOADING AND ERROR MESSAGES */
+
+.rewear-profile-state {
+  min-height: 300px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 15px;
+
+  text-align: center;
+  color: #647080;
+}
+
+
+/* KEYBOARD ACCESSIBILITY */
+
+.rewear-profile-page a:focus-visible,
+.rewear-profile-page button:focus-visible {
+  outline: 2px solid #D5A34C;
+  outline-offset: 4px;
+}
+
+
+/* =========================================
+   ARABIC AND RTL SUPPORT
+   ========================================= */
+
+.rewear-profile-page[dir="rtl"] h1,
+.rewear-profile-page[dir="rtl"] h2,
+.rewear-profile-page[dir="rtl"] h3 {
+  font-family: var(--arabic, sans-serif);
+}
+
+.rewear-profile-page[dir="rtl"]
+.rewear-profile-member,
+
+.rewear-profile-page[dir="rtl"]
+.editorial-eyebrow {
+  letter-spacing: normal;
+}
+
+.rewear-profile-page[dir="rtl"]
+.rewear-profile-feature-link svg,
+
+.rewear-profile-page[dir="rtl"]
+.rewear-profile-logout svg {
+  transform: scaleX(-1);
+}
+
+.rewear-profile-page[dir="rtl"]
+.rewear-profile-information p[dir="ltr"] {
+  text-align: right;
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+   ========================================= */
+
+@media (max-width: 700px) {
+
+  .rewear-profile-page {
+    padding: 26px 15px 40px;
+  }
+
+  .rewear-profile-heading {
+    margin-bottom: 23px;
+  }
+
+  .rewear-profile-heading h1 {
+    font-size: 32px;
+  }
+
+  .rewear-profile-heading > p:last-child {
+    font-size: 13px;
+  }
+
+  .rewear-profile-identity {
+    padding: 24px 18px;
+  }
+
+  .rewear-profile-identity-top {
+    flex-direction: column;
+
+    text-align: center;
+    gap: 16px;
+  }
+
+  .rewear-profile-avatar {
+    width: 90px;
+    height: 90px;
+  }
+
+  .rewear-profile-person h2 {
+    font-size: 28px;
+  }
+
+  .rewear-profile-edit {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .rewear-profile-information {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    margin-top: 20px;
+    padding-top: 20px;
+  }
+
+  .rewear-profile-experience {
+    margin-top: 32px;
+  }
+
+  .rewear-profile-experience > h2 {
+    font-size: 28px;
+  }
+
+  .rewear-profile-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .rewear-profile-feature {
+    min-height: 0;
+    padding: 20px;
+  }
+
+  .rewear-profile-icon {
+    width: 32px;
+    height: 32px;
+    margin-bottom: 12px;
+  }
+
+  .rewear-profile-feature h3 {
+    font-size: 22px;
+  }
+
+  .rewear-profile-feature p {
+    margin-bottom: 15px;
+  }
+
+  .rewear-profile-logout {
+    width: 100%;
+  }
+
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .rewear-profile-feature,
+  .rewear-profile-edit {
+    transition: none;
+  }
+
+  .rewear-profile-feature:hover {
+    transform: none;
+  }
+
+}
+
+/* =========================================
+   COMMUNITY REVIEWS
+   ========================================= */
+
+.rewear-profile-reviews {
+  margin-top: 55px;
+}
+
+.rewear-profile-reviews-heading {
+  margin: 12px 0 25px;
+}
+
+.rewear-profile-reviews-heading h2 {
+  font-family: var(--display, Georgia, serif);
+  font-size: clamp(26px, 4vw, 40px);
+  font-weight: 500;
+  color: #142D46;
+  margin: 0 0 10px;
+}
+
+.rewear-profile-reviews-heading p {
+  color: #647080;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* REVIEWS LIST */
+
+.rewear-profile-reviews-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* REVIEW CARD */
+
+.rewear-profile-review-card {
+  min-width: 0;
+  padding: 24px;
+  background: #FFF9EE;
+  border: 1px solid #D8C6A8;
+  border-radius: 4px;
+  transition: border-color 0.2s ease;
+}
+
+.rewear-profile-review-card:hover {
+  border-color: #D5A34C;
+}
+
+/* REVIEW HEADER */
+
+.rewear-profile-review-header {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+
+/* REVIEWER PHOTO */
+
+.rewear-profile-review-avatar {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 1px solid #D5A34C;
+  background: #142D46;
+  color: #D5A34C;
+  font-family: var(--display, Georgia, serif);
+  font-size: 19px;
+}
+
+.rewear-profile-review-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* REVIEWER INFORMATION */
+
+.rewear-profile-review-person {
+  flex: 1;
+  min-width: 0;
+}
+
+.rewear-profile-review-person h3 {
+  color: #142D46;
+  font-family: var(--display, Georgia, serif);
+  font-size: 18px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  margin: 0 0 5px;
+}
+
+.rewear-profile-review-person time {
+  display: block;
+  color: #647080;
+  font-size: 11px;
+}
+
+/* STAR RATING */
+
+.rewear-profile-review-rating {
+  display: flex;
+  flex-shrink: 0;
+  gap: 2px;
+  color: #D5A34C;
+  font-size: 17px;
+  letter-spacing: 1px;
+}
+
+/* REVIEW COMMENT */
+
+.rewear-profile-review-comment {
+  margin: 20px 0 0;
+  padding-top: 15px;
+  border-top: 1px solid #E5D8C2;
+  color: #44566A;
+  font-size: 14px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  text-align: start;
+}
+
+/* EMPTY AND LOADING STATES */
+
+.rewear-profile-reviews-empty,
+.rewear-profile-reviews-message {
+  padding: 28px;
+  background: #FFF9EE;
+  border: 1px solid #D8C6A8;
+  color: #647080;
+  font-size: 14px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+/* ARABIC SUPPORT */
+
+.rewear-profile-page[dir="rtl"]
+.rewear-profile-reviews-heading h2,
+.rewear-profile-page[dir="rtl"]
+.rewear-profile-review-person h3 {
+  font-family: var(--arabic, sans-serif);
+}
+
+.rewear-profile-page[dir="rtl"]
+.rewear-profile-review-comment {
+  text-align: right;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 700px) {
+  .rewear-profile-reviews {
+    margin-top: 38px;
+  }
+
+  .rewear-profile-reviews-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .rewear-profile-review-card {
+    padding: 19px;
+  }
+
+  .rewear-profile-review-header {
+    flex-wrap: wrap;
+  }
+
+  .rewear-profile-review-rating {
+    font-size: 15px;
+  }
+
+  .rewear-profile-reviews-heading h2 {
+    font-size: 27px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .rewear-profile-review-card {
+    transition: none;
+  }
+}

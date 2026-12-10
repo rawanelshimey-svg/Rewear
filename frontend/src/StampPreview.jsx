@@ -6,35 +6,20 @@ import {
   useNavigate
 } from "react-router-dom";
 
-import StampPreviewCelebration
-  from "./StampPreviewCelebration";
+import StampPreviewMap from "./StampPreviewMap";
 
-import EgyptJourneyMap
-  from "./EgyptJourneyMap";
+import GoldenPassportCelebration
+  from "./GoldenPassportCelebration";
 
-import { useLanguage }
-  from "./LanguageContext";
+import ReWearLogo from "./ReWearLogo";
 
-import "./EgyptJourneyMap.css";
+import { useLanguage } from "./LanguageContext";
 
+import "./GoldenPassportCelebration.css";
 
-// ==========================================
-// SAMPLE PASSPORT DATA — DEMONSTRATION ONLY
-// ==========================================
-
-const SAMPLE_DESTINATIONS = [
-  "Cairo",
-  "Alexandria",
-  "Red Sea",
-  "South Sinai",
-  "Matrouh",
-  "Hurghada",
-  "Dahab",
-  "Siwa"
-];
 
 // ==========================================
-// MAP DEMONSTRATION
+// GOLDEN PASSPORT DEMONSTRATION
 // ==========================================
 
 function StampPreview() {
@@ -47,7 +32,7 @@ function StampPreview() {
 
   const isArabic = language === "ar";
 
-  const [sampleMode, setSampleMode] =
+  const [showCelebration, setShowCelebration] =
     useState(false);
 
 
@@ -55,54 +40,23 @@ function StampPreview() {
     location.search
   );
 
-  const mapMode =
-    params.get("map") === "1";
+  const goldenMode =
+    params.get("golden") === "1";
 
 
   // ========================================
-  // PRESERVE ALL EXISTING STAMP PREVIEWS
+  // PRESERVE EXISTING DEMONSTRATIONS
   // ========================================
 
-  if (!mapMode) {
+  if (!goldenMode) {
 
-    return <StampPreviewCelebration />;
+    return <StampPreviewMap />;
 
   }
 
 
   // ========================================
-  // PREVIEW BUTTON STYLING
-  // ========================================
-
-  const buttonStyle = (active) => ({
-
-    padding: "12px 20px",
-
-    minHeight: "44px",
-
-    background: active
-      ? "#142D46"
-      : "transparent",
-
-    color: active
-      ? "#FFF9EE"
-      : "#142D46",
-
-    border: active
-      ? "1px solid #142D46"
-      : "1px solid #D8C6A8",
-
-    borderRadius: "3px",
-
-    fontSize: "13px",
-
-    cursor: "pointer"
-
-  });
-
-
-  // ========================================
-  // MAP TESTING PAGE
+  // GOLDEN PASSPORT TEST PAGE
   // ========================================
 
   return (
@@ -110,167 +64,275 @@ function StampPreview() {
     <main
       dir={isArabic ? "rtl" : "ltr"}
       style={{
-        maxWidth: "1200px",
+        maxWidth: "900px",
         margin: "0 auto",
-        padding: "25px 12px",
-        minHeight: "75vh"
+        padding: "45px 20px",
+        minHeight: "75vh",
+        textAlign: "center",
+        color: "#142D46"
       }}
     >
 
-      {/* DEMONSTRATION HEADING */}
+      <p className="editorial-eyebrow">
 
-      <div
+        {isArabic
+          ? "مختبر ريوير"
+          : "THE REWEAR LAB"}
+
+      </p>
+
+      <h1
         style={{
-          textAlign: "center",
-          padding: "20px 10px"
+          fontFamily: isArabic
+            ? "var(--arabic)"
+            : "var(--display)",
+
+          fontSize: "clamp(28px, 5vw, 48px)",
+
+          fontWeight: 500
         }}
       >
 
-        <p className="editorial-eyebrow">
+        {isArabic
+          ? "رحلتك الذهبية."
+          : "Your Golden Journey."}
+
+      </h1>
+
+      <p
+        style={{
+          color: "#647080",
+          lineHeight: 1.7
+        }}
+      >
+
+        {isArabic
+
+          ? "اكتشف تجربة فتح جواز السفر الذهبي."
+
+          : "Discover the experience of unlocking the Golden Passport."}
+
+      </p>
+
+      <p
+        style={{
+          color: "#A82D38",
+          fontSize: "12px"
+        }}
+      >
+
+        {isArabic
+
+          ? "وضع تجريبي — لن يتم حفظ أي إنجاز."
+
+          : "DEMO MODE — No achievements will be saved."}
+
+      </p>
+
+
+      {/* GOLDEN ACHIEVEMENT TEST CARD */}
+
+      <section
+        style={{
+          maxWidth: "400px",
+
+          margin: "35px auto",
+
+          padding: "30px 24px",
+
+          background: "#142D46",
+
+          color: "#FFF9EE",
+
+          border: "1px solid #D5A34C",
+
+          borderRadius: "5px",
+
+          boxShadow:
+            "0 12px 30px rgba(20,45,70,0.12)"
+        }}
+      >
+
+        <div
+          style={{
+            width: "120px",
+            margin: "0 auto 20px"
+          }}
+        >
+
+          <ReWearLogo
+            variant="gold"
+            showWordmark={true}
+            showTagline={false}
+          />
+
+        </div>
+
+        <p
+          style={{
+            color: "#D5A34C",
+            letterSpacing: isArabic
+              ? "normal"
+              : "2px",
+            fontSize: "11px"
+          }}
+        >
 
           {isArabic
-            ? "مختبر ريوير"
-            : "THE REWEAR LAB"}
+            ? "الإصدار الذهبي"
+            : "THE GOLDEN EDITION"}
 
         </p>
 
-        <h1
+        <h2
           style={{
-            color: "#142D46",
-
             fontFamily: isArabic
               ? "var(--arabic)"
               : "var(--display)",
 
-            fontSize: "clamp(26px, 5vw, 40px)",
+            fontSize: "32px",
 
-            fontWeight: 500
+            fontWeight: 500,
+
+            color: "#F1CC80"
           }}
         >
 
           {isArabic
-            ? "اختبار خريطة الرحلة"
-            : "Journey map preview"}
+            ? "المستكشف الذهبي"
+            : "Golden Explorer"}
 
-        </h1>
+        </h2>
+
+        <strong
+          dir="ltr"
+          style={{
+            display: "block",
+            color: "#D5A34C",
+            fontSize: "36px",
+            margin: "15px 0"
+          }}
+        >
+
+          27 / 27
+
+        </strong>
+
+        <div
+          style={{
+            height: "6px",
+            background: "#D5A34C",
+            borderRadius: "10px",
+            margin: "15px 0"
+          }}
+        />
 
         <p
           style={{
-            color: "#A82D38",
-            fontSize: "12px"
+            fontSize: "13px",
+            lineHeight: 1.6,
+            color: "#E8DCC4"
           }}
         >
 
           {isArabic
 
-            ? "وضع تجريبي — لن يتم حفظ أي أختام."
+            ? "تم جمع جميع أختام المحافظات في الوضع التجريبي."
 
-            : "DEMO MODE — No stamps will be saved."}
+            : "All governorate stamps collected in this demonstration."}
 
         </p>
 
-      </div>
 
-
-      {/* SWITCH BETWEEN TEST PASSPORTS */}
-
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "center",
-          flexWrap: "wrap",
-          gap: "10px"
-        }}
-      >
-
-        <button
-          type="button"
-
-          aria-pressed={!sampleMode}
-
-          onClick={() =>
-            setSampleMode(false)
-          }
-
-          style={buttonStyle(!sampleMode)}
-        >
-
-          {isArabic
-            ? "جواز سفر فارغ"
-            : "Empty passport"}
-
-        </button>
-
-
-        <button
-          type="button"
-
-          aria-pressed={sampleMode}
-
-          onClick={() =>
-            setSampleMode(true)
-          }
-
-          style={buttonStyle(sampleMode)}
-        >
-
-          {isArabic
-            ? "جواز سفر تجريبي"
-            : "Sample passport"}
-
-        </button>
-
-      </div>
-
-
-      {/* INTERACTIVE MAP */}
-
-      <EgyptJourneyMap
-
-        collectedDestinations={
-          sampleMode
-            ? SAMPLE_DESTINATIONS
-            : []
-        }
-
-        dataAvailable={true}
-
-      />
-
-
-      {/* RETURN TO PREVIOUS DEMONSTRATION */}
-
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "center",
-          padding: "15px"
-        }}
-      >
+        {/* TRIGGER GOLDEN CELEBRATION */}
 
         <button
           type="button"
 
           onClick={() =>
-            navigate(
-              "/stamp-preview?celebration=1"
-            )
+            setShowCelebration(true)
           }
 
           style={{
-            ...buttonStyle(false),
-            color: "#A82D38",
-            borderColor: "#A82D38"
+            width: "100%",
+
+            minHeight: "48px",
+
+            marginTop: "15px",
+
+            padding: "12px 18px",
+
+            background: "#D5A34C",
+
+            color: "#142D46",
+
+            border: "1px solid #F5DA91",
+
+            borderRadius: "3px",
+
+            fontWeight: 600,
+
+            cursor: "pointer"
           }}
         >
 
           {isArabic
-            ? "العودة إلى تجربة الأختام"
-            : "Back to stamp celebration"}
+            ? "اختبر الاحتفال الذهبي"
+            : "Test Golden Celebration"}
 
         </button>
 
-      </div>
+      </section>
+
+
+      {/* RETURN TO MAP TEST */}
+
+      <button
+        type="button"
+
+        onClick={() =>
+          navigate("/stamp-preview?map=1")
+        }
+
+        style={{
+          background: "transparent",
+
+          color: "#A82D38",
+
+          padding: "12px 20px",
+
+          border: "1px solid #A82D38",
+
+          borderRadius: "3px"
+        }}
+      >
+
+        {isArabic
+          ? "العودة إلى خريطة الرحلة"
+          : "Back to journey map"}
+
+      </button>
+
+
+      {/* GOLDEN CELEBRATION WINDOW */}
+
+      {showCelebration && (
+
+        <GoldenPassportCelebration
+
+          unlocked={true}
+
+          onClose={() =>
+            setShowCelebration(false)
+          }
+
+          onOpenPassport={() =>
+            navigate("/passport?demoGolden=1")
+          }
+
+        />
+
+      )}
 
     </main>
 

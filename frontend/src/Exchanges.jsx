@@ -1,9 +1,15 @@
+
 import React, { useEffect, useState } from "react";
 import ReviewForm from "./ReviewForm";
+import { useLanguage } from "./LanguageContext";
+import { translations } from "./translations";
 
 const API = "http://localhost:3000/api/exchanges";
 
 function Exchanges() {
+  const { language, isArabic } = useLanguage();
+  const t = translations[language];
+
   const [requests, setRequests] = useState([]);
   const [activeExchanges, setActiveExchanges] = useState([]);
   const [history, setHistory] = useState([]);
@@ -19,7 +25,7 @@ function Exchanges() {
 
     try {
       if (!token) {
-        setMessage("Please log in first.");
+        setMessage(t.pleaseLogin);
         return;
       }
 
@@ -27,19 +33,22 @@ function Exchanges() {
         Authorization: `Bearer ${token}`
       };
 
-      const [receivedResponse, activeResponse, historyResponse] =
-        await Promise.all([
-          fetch(`${API}/received`, { headers }),
-          fetch(`${API}/active`, { headers }),
-          fetch(`${API}/history`, { headers })
-        ]);
+      const [
+        receivedResponse,
+        activeResponse,
+        historyResponse
+      ] = await Promise.all([
+        fetch(`${API}/received`, { headers }),
+        fetch(`${API}/active`, { headers }),
+        fetch(`${API}/history`, { headers })
+      ]);
 
       if (
         !receivedResponse.ok ||
         !activeResponse.ok ||
         !historyResponse.ok
       ) {
-        throw new Error("Could not load exchanges.");
+        throw new Error("LOAD_FAILED");
       }
 
       const receivedData = await receivedResponse.json();
@@ -49,9 +58,10 @@ function Exchanges() {
       setRequests(receivedData);
       setActiveExchanges(activeData);
       setHistory(historyData);
+      setMessage("");
 
     } catch (error) {
-      setMessage(error.message);
+      setMessage(t.couldNotLoadExchanges);
     } finally {
       setLoading(false);
     }
@@ -59,7 +69,7 @@ function Exchanges() {
 
   useEffect(() => {
     fetchExchanges();
-  }, [token]);
+  }, [token, language]);
 
   const updateExchange = async (id, action) => {
     setBusy(true);
@@ -80,14 +90,21 @@ function Exchanges() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.message || "Action failed.");
+        throw new Error("ACTION_FAILED");
       }
 
-      setMessage(data.message);
+      const successMessages = {
+        accept: t.requestAccepted,
+        reject: t.requestRejected,
+        complete: t.exchangeMarkedCompleted
+      };
+
+      setMessage(successMessages[action] || t.success);
+
       await fetchExchanges();
 
     } catch (error) {
-      setMessage(error.message);
+      setMessage(t.exchangeActionFailed);
     } finally {
       setBusy(false);
     }
@@ -116,56 +133,88 @@ function Exchanges() {
           />
         )}
 
-        <h3>{item?.description || "Item unavailable"}</h3>
-        <p>Category: {item?.category || "-"}</p>
-        <p>Size: {item?.size || "-"}</p>
-        <p>Condition: {item?.condition || "-"}</p>
+        <h3>
+          {item?.description || t.itemUnavailable}
+        </h3>
+
+        <p>
+          {t.category}: {item?.category || "-"}
+        </p>
+
+        <p>
+          {t.size}: {item?.size || "-"}
+        </p>
+
+        <p>
+          {t.condition}: {item?.condition || "-"}
+        </p>
       </div>
     );
   };
 
-  return (
-    <div className="exchanges-container">
-      <h1>My Exchanges</h1>
+  const getExchangeTitle = (request) => {
+    if (activeTab === "received") {
+      return t.swapRequestFrom.replace(
+        "{name}",
+        request.requester?.name || "User"
+      );
+    }
 
-      <p>
-        Give clothes a second life by managing your
-        clothing exchanges.
-      </p>
+    return t.exchangeBetween
+      .replace(
+        "{requester}",
+        request.requester?.name || "User"
+      )
+      .replace(
+        "{receiver}",
+        request.receiver?.name || "User"
+      );
+  };
+
+  return (
+    <div
+      className="exchanges-container"
+      dir={isArabic ? "rtl" : "ltr"}
+    >
+      <h1>{t.exchanges}</h1>
+
+      <p>{t.exchangesIntro}</p>
 
       <div className="exchange-tabs">
         <button
           className={activeTab === "received" ? "active" : ""}
           onClick={() => setActiveTab("received")}
         >
-          Incoming Requests ({pendingRequests.length})
+          {t.incomingRequests} ({pendingRequests.length})
         </button>
 
         <button
           className={activeTab === "active" ? "active" : ""}
           onClick={() => setActiveTab("active")}
         >
-          Active Exchanges ({activeExchanges.length})
+          {t.activeExchanges} ({activeExchanges.length})
         </button>
 
         <button
           className={activeTab === "history" ? "active" : ""}
           onClick={() => setActiveTab("history")}
         >
-          Exchange History ({history.length})
+          {t.exchangeHistory} ({history.length})
         </button>
       </div>
 
       {message && (
-        <p className="exchange-message">{message}</p>
+        <p className="exchange-message">
+          {message}
+        </p>
       )}
 
       {loading ? (
-        <p>Loading exchanges...</p>
+        <p>{t.loadingExchanges}</p>
       ) : displayedRequests.length === 0 ? (
         <div className="exchange-empty">
-          <h3>No exchanges found</h3>
-          <p>Your clothing exchanges will appear here.</p>
+          <h3>{t.noExchanges}</h3>
+          <p>{t.exchangeEmpty}</p>
         </div>
       ) : (
         displayedRequests.map((request) => (
@@ -174,44 +223,37 @@ function Exchanges() {
             key={request._id}
           >
             <div className="exchange-card-header">
-              <h3>
-                {activeTab === "received"
-                  ? `Swap request from ${
-                      request.requester?.name || "User"
-                    }`
-                  : `Exchange between ${
-                      request.requester?.name || "User"
-                    } and ${
-                      request.receiver?.name || "User"
-                    }`}
-              </h3>
+              <h3>{getExchangeTitle(request)}</h3>
 
               <span
                 className={`exchange-status ${request.status}`}
               >
-                {request.status}
+                {t[request.status] || request.status}
               </span>
             </div>
 
             <div className="exchange-items">
               {renderClothing(
                 request.offeredClothing,
-                "Offered Item"
+                t.offeredItem
               )}
 
               <div className="swap-symbol">⇄</div>
 
               {renderClothing(
                 request.requestedClothing,
-                "Requested Item"
+                t.requestedItem
               )}
             </div>
 
             {request.message && (
-              <p>Message: {request.message}</p>
+              <p>
+                {t.message}: {request.message}
+              </p>
             )}
 
             <div className="exchange-actions">
+
               {request.status === "pending" && (
                 <>
                   <button
@@ -221,7 +263,7 @@ function Exchanges() {
                       updateExchange(request._id, "accept")
                     }
                   >
-                    Accept
+                    {t.accept}
                   </button>
 
                   <button
@@ -231,7 +273,7 @@ function Exchanges() {
                       updateExchange(request._id, "reject")
                     }
                   >
-                    Reject
+                    {t.reject}
                   </button>
                 </>
               )}
@@ -244,17 +286,18 @@ function Exchanges() {
                     updateExchange(request._id, "complete")
                   }
                 >
-                  Complete Exchange
+                  {t.completeExchange}
                 </button>
               )}
 
               {request.status === "completed" && (
                 <div className="completed-exchange">
-                  <p>Exchange completed successfully.</p>
+                  <p>{t.exchangeCompleted}</p>
 
                   <ReviewForm swapId={request._id} />
                 </div>
               )}
+
             </div>
           </div>
         ))

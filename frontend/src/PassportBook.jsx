@@ -26,6 +26,7 @@ import "./PassportOpening.css";
 import "./PassportMobile.css";
 import "./PassportMotion.css";
 import "./PassportPageFlip.css";
+import "./PassportGoldenEdition.css";
 import EgyptJourneyMap from "./EgyptJourneyMap";
 
 
@@ -343,7 +344,14 @@ function PassportBook({ onClose }) {
   const { language } = useLanguage();
   const isArabic = language === "ar";
 
-  const token = localStorage.getItem("token");
+  const isGoldenPreview =
+    import.meta.env.DEV &&
+    new URLSearchParams(window.location.search)
+      .get("demoGolden") === "1";
+
+  const token = isGoldenPreview
+    ? null
+    : localStorage.getItem("token");
 
   const user = token
     ? getStoredUser()
@@ -412,7 +420,7 @@ function PassportBook({ onClose }) {
   // ACTUAL COLLECTION PROGRESS
   // ========================================
 
-  const collectedDestinations = new Set(
+  const collectedDestinations = new Set(isGoldenPreview ? Object.keys(GOVERNORATE_STAMPS) :
     (passport?.stamps || []).map(
       (stamp) => stamp.destination
     )
@@ -421,15 +429,15 @@ function PassportBook({ onClose }) {
   const dataAvailable =
     isGuest || Boolean(passport);
 
-  const collectedCount =
+  const collectedCount = isGoldenPreview ? 27 :
     passport?.progress?.collectedStamps ??
     (isGuest ? 0 : null);
 
-  const governorateCount =
+  const governorateCount = isGoldenPreview ? 27 :
     passport?.progress?.governorateCount ??
     (isGuest ? 0 : null);
 
-  const goldenUnlocked =
+  const goldenUnlocked = isGoldenPreview ||
     passport?.progress?.goldenPassportUnlocked
     === true;
 
@@ -1524,7 +1532,15 @@ function PassportBook({ onClose }) {
 
   return (
 
-    <main className="personal-passport-page">
+    <main className={`personal-passport-page ${goldenUnlocked ? "passport-golden-edition" : ""}`}>
+
+      {isGoldenPreview && (
+        <p className="golden-preview-notice">
+          {isArabic
+            ? "معاينة تجريبية — لن يتم حفظ أي إنجاز."
+            : "GOLDEN EDITION DEMO — No achievements will be saved."}
+        </p>
+      )}
 
       <div className="personal-passport-heading">
 
@@ -1682,14 +1698,12 @@ function PassportBook({ onClose }) {
 
                   <span>
 
-                    {isArabic
-                      ? "جواز سفر الموضة"
-                      : "FASHION PASSPORT"}
+                    {goldenUnlocked ? (isArabic ? "جواز السفر الذهبي" : "GOLDEN PASSPORT") : (isArabic ? "جواز سفر الموضة" : "FASHION PASSPORT")}
 
                   </span>
 
                   <ReWearLogo
-                    variant="gold"
+                    variant={goldenUnlocked ? "original" : "gold"}
                     showWordmark={true}
                     showTagline={false}
                   />
@@ -1822,7 +1836,7 @@ function PassportBook({ onClose }) {
             }}
           >
 
-            {isGuest && (
+            {isGuest && !isGoldenPreview && (
 
               <p>
 

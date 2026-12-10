@@ -8,7 +8,6 @@ export const translations = {
     passport: "Fashion Passport",
     wishlist: "Wishlist",
     profile: "My Profile",
-    challenges: "Monthly Challenges",
     login: "Login",
     register: "Register",
     logout: "Logout",
@@ -91,6 +90,16 @@ export const translations = {
     localExchange: "Local exchange",
     domesticDelivery: "Domestic delivery",
     nextDestination: "The next destination.",
+    exchangesIntro: "Give clothes a second life by managing your clothing exchanges.",
+    loadingExchanges: "Loading exchanges...",
+    couldNotLoadExchanges: "Could not load exchanges.",
+    exchangeActionFailed: "Could not complete this action. Please try again.",
+    itemUnavailable: "Item unavailable",
+    swapRequestFrom: "Swap request from {name}",
+    exchangeBetween: "Exchange between {requester} and {receiver}",
+    requestAccepted: "Swap request accepted.",
+    requestRejected: "Swap request declined.",
+    exchangeMarkedCompleted: "Exchange completed successfully.",
 
     // Fashion Passport
     myPassport: "My Fashion Passport",
@@ -120,17 +129,11 @@ export const translations = {
     writeReview: "Write about your experience...",
     submitReview: "Submit review",
     reviewSuccess: "Thank you for sharing your experience.",
+    selectRating: "Please select a rating.",
+    reviewSubmitting: "Submitting...",
+    reviewSubmitFailed: "Failed to submit review. Please try again.",
+    reviewAlreadySubmitted: "You have already reviewed this exchange.",
 
-    // Monthly Challenges
-    monthlyEdit: "The Monthly Edit",
-    denimChallenge: "Denim December",
-    wardrobeReset: "Wardrobe Reset",
-    secondLifeClub: "Second Life Club",
-    styleExplorer: "Style Explorer",
-    challengeCompleted: "Challenge completed",
-    claimReward: "Claim reward",
-    progress: "Progress",
-    limitedEdition: "Limited edition",
 
     // General actions
     save: "Save",
@@ -157,7 +160,6 @@ export const translations = {
     passport: "جواز سفر الموضة",
     wishlist: "المفضلة",
     profile: "حسابي",
-    challenges: "التحديات الشهرية",
     login: "تسجيل الدخول",
     register: "إنشاء حساب",
     logout: "تسجيل الخروج",
@@ -240,6 +242,16 @@ export const translations = {
     localExchange: "تبادل محلي",
     domesticDelivery: "شحن داخلي",
     nextDestination: "الوجهة القادمة.",
+    exchangesIntro: "امنح الملابس حياة ثانية من خلال إدارة عمليات التبادل الخاصة بك.",
+    loadingExchanges: "جارٍ تحميل التبادلات...",
+    couldNotLoadExchanges: "تعذّر تحميل التبادلات.",
+    exchangeActionFailed: "تعذّر تنفيذ هذا الإجراء. حاول مرة أخرى.",
+    itemUnavailable: "القطعة غير متاحة",
+    swapRequestFrom: "طلب تبادل من {name}",
+    exchangeBetween: "تبادل بين {requester} و{receiver}",
+    requestAccepted: "تم قبول طلب التبادل.",
+    requestRejected: "تم رفض طلب التبادل.",
+    exchangeMarkedCompleted: "تم إتمام التبادل بنجاح.",
 
     // Fashion Passport
     myPassport: "جواز سفري",
@@ -269,17 +281,11 @@ export const translations = {
     writeReview: "اكتب عن تجربتك...",
     submitReview: "إرسال التقييم",
     reviewSuccess: "شكرًا لمشاركتنا تجربتك.",
+    selectRating: "يرجى اختيار تقييم.",
+    reviewSubmitting: "جارٍ إرسال التقييم...",
+    reviewSubmitFailed: "تعذّر إرسال التقييم. يُرجى المحاولة مرة أخرى.",
+    reviewAlreadySubmitted: "لقد أضفت تقييمًا لهذا التبادل بالفعل.",
 
-    // Monthly Challenges
-    monthlyEdit: "تحديات الشهر",
-    denimChallenge: "ديسمبر الدنيم",
-    wardrobeReset: "جدّد خزانتك",
-    secondLifeClub: "نادي الحياة الثانية",
-    styleExplorer: "مستكشف الموضة",
-    challengeCompleted: "تم إكمال التحدي",
-    claimReward: "احصل على مكافأتك",
-    progress: "التقدم",
-    limitedEdition: "إصدار محدود",
 
     // General actions
     save: "حفظ",

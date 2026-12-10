@@ -1,6 +1,12 @@
+
 import React, { useState } from "react";
+import { useLanguage } from "./LanguageContext";
+import { translations } from "./translations";
 
 function ReviewForm({ swapId }) {
+  const { language, isArabic } = useLanguage();
+  const t = translations[language];
+
   const [rating, setRating] = useState(0);
   const [comment, setComment] = useState("");
   const [message, setMessage] = useState("");
@@ -11,14 +17,14 @@ function ReviewForm({ swapId }) {
     event.preventDefault();
 
     if (rating === 0) {
-      setMessage("Please select a rating.");
+      setMessage(t.selectRating);
       return;
     }
 
     const token = localStorage.getItem("token");
 
     if (!token) {
-      setMessage("Please log in first.");
+      setMessage(t.pleaseLogin);
       return;
     }
 
@@ -42,27 +48,43 @@ function ReviewForm({ swapId }) {
         }
       );
 
-      const data = await response.json();
+      const data = await response.json().catch(() => ({}));
 
       if (!response.ok) {
-        throw new Error(
-          data.message || "Failed to submit review."
-        );
+        const serverMessage = (
+          data.message || ""
+        ).toLowerCase();
+
+        if (
+          response.status === 409 ||
+          serverMessage.includes("already reviewed")
+        ) {
+          throw new Error("ALREADY_REVIEWED");
+        }
+
+        throw new Error("SUBMIT_FAILED");
       }
 
-      setMessage("Review submitted successfully!");
+      setMessage(t.reviewSuccess);
       setSubmitted(true);
 
     } catch (error) {
-      setMessage(error.message);
+      if (error.message === "ALREADY_REVIEWED") {
+        setMessage(t.reviewAlreadySubmitted);
+      } else {
+        setMessage(t.reviewSubmitFailed);
+      }
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="review-form">
-      <h3>Rate your exchange experience</h3>
+    <div
+      className="review-form"
+      dir={isArabic ? "rtl" : "ltr"}
+    >
+      <h3>{t.reviewQuestion}</h3>
 
       {!submitted && (
         <form onSubmit={handleSubmit}>
@@ -71,7 +93,7 @@ function ReviewForm({ swapId }) {
               <button
                 key={star}
                 type="button"
-                aria-label={`Rate ${star} out of 5`}
+                aria-label={`${t.rating} ${star}/5`}
                 aria-pressed={rating === star}
                 className={
                   star <= rating
@@ -85,10 +107,12 @@ function ReviewForm({ swapId }) {
             ))}
           </div>
 
-          <p>Rating: {rating}/5</p>
+          <p>
+            {t.rating}: {rating}/5
+          </p>
 
           <textarea
-            placeholder="Tell us about your exchange experience..."
+            placeholder={t.writeReview}
             value={comment}
             onChange={(event) =>
               setComment(event.target.value)
@@ -101,13 +125,15 @@ function ReviewForm({ swapId }) {
             disabled={loading}
             className="submit-review-button"
           >
-            {loading ? "Submitting..." : "Submit Review"}
+            {loading ? t.reviewSubmitting : t.submitReview}
           </button>
         </form>
       )}
 
       {message && (
-        <p className="review-message">{message}</p>
+        <p className="review-message">
+          {message}
+        </p>
       )}
     </div>
   );
