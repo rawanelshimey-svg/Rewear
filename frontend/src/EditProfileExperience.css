@@ -1,0 +1,483 @@
+
+/* =========================================
+   REWEAR — EDIT PROFILE EXPERIENCE
+   ========================================= */
+
+.rewear-edit-page {
+  width: 100%;
+  max-width: 760px;
+
+  margin: 0 auto;
+  padding: 45px 24px 65px;
+
+  box-sizing: border-box;
+  color: #142D46;
+}
+
+
+/* PAGE HEADING */
+
+.rewear-edit-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.rewear-edit-heading h1 {
+  font-family: var(--display, Georgia, serif);
+
+  font-size: clamp(32px, 5vw, 54px);
+  font-weight: 500;
+  line-height: 1.2;
+
+  margin: 12px 0;
+}
+
+.rewear-edit-heading > p:last-child {
+  color: #647080;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+
+/* EDIT PROFILE FORM */
+
+.rewear-edit-form {
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+
+  max-width: 580px;
+
+  margin: 0 auto;
+  padding: 35px;
+
+  box-sizing: border-box;
+
+  background: #FFF9EE;
+
+  border: 1px solid #D8C6A8;
+  border-radius: 5px;
+
+  box-shadow:
+    0 10px 30px rgba(20, 45, 70, 0.06);
+}
+
+
+/* =========================================
+   PROFILE PHOTOGRAPH SECTION
+   ========================================= */
+
+.rewear-edit-photo-section {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 12px;
+
+  text-align: center;
+
+  padding-bottom: 25px;
+  margin-bottom: 5px;
+
+  border-bottom: 1px solid #D8C6A8;
+}
+
+.rewear-edit-avatar {
+  position: relative;
+
+  display: grid;
+  place-items: center;
+
+  width: 115px;
+  height: 115px;
+
+  background: #142D46;
+  color: #D5A34C;
+
+  border: 2px solid #D5A34C;
+  border-radius: 50%;
+
+  overflow: hidden;
+}
+
+.rewear-edit-avatar > span {
+  font-family: var(--display, Georgia, serif);
+  font-size: 36px;
+}
+
+.rewear-edit-avatar img {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+.rewear-edit-photo-section h2 {
+  font-family: var(--display, Georgia, serif);
+
+  font-size: 22px;
+  font-weight: 500;
+
+  margin: 5px 0;
+}
+
+
+/* PHOTOGRAPH UPLOAD BUTTON */
+
+.rewear-edit-upload {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  min-height: 44px;
+
+  padding: 11px 20px;
+
+  background: transparent;
+  color: #A82D38;
+
+  border: 1px solid #A82D38;
+  border-radius: 3px;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.rewear-edit-upload svg {
+  width: 20px;
+  height: 20px;
+}
+
+.rewear-edit-upload:hover:not(:disabled) {
+  background: #A82D38;
+  color: #FFF9EE;
+}
+
+
+/* REMOVE PHOTOGRAPH */
+
+.rewear-edit-remove {
+  background: transparent;
+
+  color: #A82D38;
+
+  border: none;
+
+  min-height: 44px;
+
+  padding: 8px 12px;
+
+  font-size: 12px;
+
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  cursor: pointer;
+}
+
+.rewear-edit-remove:hover {
+  background: transparent;
+  color: #86232C;
+}
+
+
+/* UPLOAD INFORMATION */
+
+.rewear-edit-help {
+  font-size: 11px;
+  color: #647080;
+  line-height: 1.6;
+}
+
+.rewear-edit-photo-message {
+  color: #526B54;
+
+  font-size: 12px;
+  line-height: 1.6;
+
+  max-width: 320px;
+
+  margin: 0;
+}
+
+
+/* =========================================
+   FORM FIELDS
+   ========================================= */
+
+.rewear-edit-form label {
+  color: #142D46;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  margin-top: 10px;
+}
+
+.rewear-edit-form input[type="text"],
+.rewear-edit-form textarea {
+  width: 100%;
+  min-width: 0;
+
+  box-sizing: border-box;
+
+  padding: 14px;
+
+  background: #FAF8F1;
+  color: #142D46;
+
+  border: 1px solid #D8C6A8;
+  border-radius: 3px;
+
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.rewear-edit-form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.rewear-edit-form input[type="file"] {
+  display: none;
+}
+
+.rewear-edit-form input:focus,
+.rewear-edit-form textarea:focus {
+  outline: 1px solid #D5A34C;
+
+  border-color: #D5A34C;
+}
+
+.rewear-edit-character-count {
+  align-self: flex-end;
+
+  color: #647080;
+  font-size: 11px;
+}
+
+
+/* =========================================
+   SAVE AND CANCEL
+   ========================================= */
+
+.rewear-edit-actions {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 12px;
+
+  margin-top: 15px;
+}
+
+.rewear-edit-save,
+.rewear-edit-cancel {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-height: 46px;
+
+  padding: 12px 18px;
+
+  border-radius: 3px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  text-align: center;
+
+  cursor: pointer;
+}
+
+.rewear-edit-save {
+  background: #A82D38;
+  color: #FFF9EE;
+
+  border: 1px solid #A82D38;
+}
+
+.rewear-edit-save:hover:not(:disabled) {
+  background: #86232C;
+}
+
+.rewear-edit-cancel {
+  background: transparent;
+  color: #142D46;
+
+  border: 1px solid #142D46;
+}
+
+.rewear-edit-cancel:hover:not(:disabled) {
+  background: #142D46;
+  color: #FFF9EE;
+}
+
+.rewear-edit-page button:disabled {
+  opacity: 0.55;
+
+  cursor: not-allowed;
+}
+
+
+/* =========================================
+   LOADING AND ERROR STATES
+   ========================================= */
+
+.rewear-edit-state {
+  min-height: 300px;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 15px;
+
+  text-align: center;
+  color: #647080;
+}
+
+.rewear-edit-error {
+  padding: 12px;
+
+  margin: 0;
+
+  background: rgba(168, 45, 56, 0.08);
+  color: #A82D38;
+
+  border-inline-start: 3px solid #A82D38;
+
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+
+/* KEYBOARD ACCESSIBILITY */
+
+.rewear-edit-page button:focus-visible {
+  outline: 2px solid #D5A34C;
+
+  outline-offset: 4px;
+}
+
+
+/* =========================================
+   ARABIC AND RTL SUPPORT
+   ========================================= */
+
+.rewear-edit-page[dir="rtl"] h1,
+.rewear-edit-page[dir="rtl"] h2 {
+  font-family: var(--arabic, sans-serif);
+}
+
+.rewear-edit-page[dir="rtl"]
+.editorial-eyebrow {
+  letter-spacing: normal;
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+   ========================================= */
+
+@media (max-width: 700px) {
+
+  .rewear-edit-page {
+    padding: 26px 15px 40px;
+  }
+
+  .rewear-edit-heading {
+    margin-bottom: 23px;
+  }
+
+  .rewear-edit-heading h1 {
+    font-size: 32px;
+  }
+
+  .rewear-edit-heading > p:last-child {
+    font-size: 13px;
+  }
+
+  .rewear-edit-form {
+    padding: 24px 18px;
+  }
+
+  .rewear-edit-avatar {
+    width: 95px;
+    height: 95px;
+  }
+
+  .rewear-edit-avatar > span {
+    font-size: 30px;
+  }
+
+  .rewear-edit-photo-section h2 {
+    font-size: 21px;
+  }
+
+  .rewear-edit-upload {
+    width: 100%;
+
+    box-sizing: border-box;
+  }
+
+  .rewear-edit-form input[type="text"],
+  .rewear-edit-form textarea {
+    font-size: 16px;
+  }
+
+  .rewear-edit-actions {
+    gap: 9px;
+  }
+
+  .rewear-edit-save,
+  .rewear-edit-cancel {
+    font-size: 13px;
+
+    padding: 12px 8px;
+  }
+
+}
+
+
+/* SMALL MOBILE SCREENS */
+
+@media (max-width: 350px) {
+
+  .rewear-edit-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .rewear-edit-upload {
+    transition: none;
+  }
+
+}

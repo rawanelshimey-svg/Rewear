@@ -1,0 +1,657 @@
+
+/* =========================================
+   REWEAR — STAMP CELEBRATION
+   ========================================= */
+
+
+/* CELEBRATION WINDOW */
+
+.stamp-celebration-dialog {
+  position: fixed;
+
+  width: min(94%, 490px);
+  max-width: 490px;
+  max-height: 92vh;
+  max-height: 92dvh;
+
+  margin: auto;
+  padding: 0;
+
+  color: #142D46;
+  background: #FFF9EE;
+
+  border: 1px solid #D5A34C;
+  border-radius: 7px;
+
+  box-shadow:
+    0 25px 70px rgba(20, 45, 70, 0.3);
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  overscroll-behavior: contain;
+}
+
+
+.stamp-celebration-dialog[open] {
+  animation:
+    celebrationEntrance
+    0.35s
+    ease-out
+    both;
+}
+
+
+.stamp-celebration-dialog::backdrop {
+  background: rgba(14, 29, 46, 0.65);
+
+  backdrop-filter: blur(4px);
+
+  animation:
+    celebrationBackdrop
+    0.25s
+    ease-out
+    both;
+}
+
+
+/* PREVENT BACKGROUND SCROLLING */
+
+body:has(.stamp-celebration-dialog[open]) {
+  overflow: hidden;
+}
+
+
+/* =========================================
+   CELEBRATION CONTENT
+   ========================================= */
+
+.stamp-celebration-content {
+  position: relative;
+
+  padding: 28px 25px 22px;
+
+  text-align: center;
+
+  background:
+    repeating-linear-gradient(
+      45deg,
+      transparent 0px,
+      transparent 5px,
+      rgba(144, 117, 70, 0.025) 6px
+    ),
+    #FFF9EE;
+}
+
+
+/* DECORATIVE GOLD FRAME */
+
+.stamp-celebration-content::before {
+  content: "";
+
+  position: absolute;
+  inset: 8px;
+
+  border: 1px solid rgba(213, 163, 76, 0.4);
+
+  border-radius: 3px;
+
+  pointer-events: none;
+}
+
+
+/* =========================================
+   CLOSE BUTTON
+   ========================================= */
+
+.stamp-celebration-close {
+  position: absolute;
+
+  top: 12px;
+  inset-inline-end: 12px;
+
+  width: 36px;
+  height: 36px;
+
+  display: grid;
+  place-items: center;
+
+  padding: 0;
+
+  background: transparent;
+  color: #142D46;
+
+  border: 1px solid #D8C6A8;
+  border-radius: 50%;
+
+  font-size: 24px;
+  line-height: 1;
+
+  cursor: pointer;
+
+  z-index: 5;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+
+.stamp-celebration-close:hover {
+  background: #142D46;
+  color: #FFF9EE;
+}
+
+
+/* =========================================
+   CELEBRATION HEADING
+   ========================================= */
+
+.stamp-celebration-eyebrow {
+  color: #A82D38;
+
+  font-size: 10px;
+  font-weight: 600;
+
+  letter-spacing: 2px;
+
+  margin: 10px 24px 12px;
+}
+
+
+.stamp-celebration-content > h2 {
+  font-family: var(--display, Georgia, serif);
+
+  color: #142D46;
+
+  font-size: clamp(24px, 5vw, 35px);
+  font-weight: 500;
+
+  line-height: 1.2;
+
+  margin: 0 0 10px;
+}
+
+
+.stamp-celebration-description {
+  max-width: 350px;
+
+  margin: 0 auto 10px;
+
+  color: #647080;
+
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+
+/* =========================================
+   ORIGINAL RUBBER-STAMP ANIMATION
+   ========================================= */
+
+.stamp-celebration-animation {
+  width: 100%;
+  max-width: 330px;
+
+  margin: 0 auto;
+}
+
+
+/* Preserve the original stamping animation,
+   while removing duplicated headings. */
+
+.stamp-celebration-animation
+.passport-stamp-scene {
+  width: 100%;
+
+  padding: 0;
+  margin: 0 auto;
+
+  background: transparent;
+
+  border: none;
+
+  box-shadow: none;
+}
+
+
+.stamp-celebration-animation
+.passport-stamp-header {
+  display: none;
+}
+
+
+.stamp-celebration-animation
+.passport-destination {
+  display: none;
+}
+
+
+.stamp-celebration-animation
+.passport-stamp-scene > p:last-child {
+  display: none;
+}
+
+
+/* IMPORTANT:
+   Do not override the stamp impression,
+   stamper movement or ink reveal animations. */
+
+.stamp-celebration-animation
+.passport-stamp-scene > svg {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  margin: 0 auto;
+}
+
+
+/* =========================================
+   DESTINATION INFORMATION
+   ========================================= */
+
+.stamp-celebration-destination {
+  font-family: var(--display, Georgia, serif);
+
+  color: #142D46;
+
+  font-size: 29px;
+  font-weight: 500;
+
+  margin: 0 0 4px;
+}
+
+
+.stamp-celebration-edition {
+  color: #A82D38;
+
+  font-size: 10px;
+  font-weight: 600;
+
+  letter-spacing: 1.5px;
+
+  margin: 0 0 12px;
+}
+
+
+/* =========================================
+   MULTIPLE STAMP PROGRESS
+   ========================================= */
+
+.stamp-celebration-progress {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 5px;
+
+  margin: 12px auto;
+
+  color: #647080;
+
+  font-size: 11px;
+}
+
+
+.stamp-celebration-progress > strong {
+  color: #142D46;
+
+  font-family: var(--display, Georgia, serif);
+
+  font-size: 19px;
+  font-weight: 500;
+}
+
+
+.stamp-celebration-dots {
+  display: flex;
+  justify-content: center;
+
+  gap: 7px;
+
+  margin-top: 3px;
+}
+
+
+.stamp-celebration-dots > span {
+  width: 8px;
+  height: 8px;
+
+  background: #D8C6A8;
+
+  border-radius: 50%;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+
+.stamp-celebration-dots > span.active {
+  background: #A82D38;
+
+  transform: scale(1.2);
+}
+
+
+.stamp-celebration-dots > span.completed {
+  background: #D5A34C;
+}
+
+
+/* =========================================
+   REPLAY ANIMATION BUTTON
+   ========================================= */
+
+.stamp-celebration-replay {
+  display: inline-block;
+
+  padding: 8px 10px;
+
+  margin: 0 auto 10px;
+
+  background: transparent;
+  color: #647080;
+
+  border: none;
+
+  font-size: 12px;
+
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  cursor: pointer;
+}
+
+
+.stamp-celebration-replay:hover {
+  background: transparent;
+  color: #A82D38;
+}
+
+
+/* =========================================
+   CELEBRATION ACTIONS
+   ========================================= */
+
+.stamp-celebration-actions {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+
+  width: 100%;
+  max-width: 320px;
+
+  margin: 0 auto;
+}
+
+
+.stamp-celebration-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  width: 100%;
+  min-height: 46px;
+
+  padding: 12px 20px;
+
+  background: #142D46;
+  color: #FFF9EE;
+
+  border: 1px solid #D5A34C;
+  border-radius: 3px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+
+.stamp-celebration-primary:hover {
+  background: #A82D38;
+
+  transform: translateY(-2px);
+}
+
+
+.stamp-celebration-primary > span {
+  color: #D5A34C;
+
+  font-size: 20px;
+}
+
+
+.stamp-celebration-secondary {
+  min-height: 40px;
+
+  padding: 8px 15px;
+
+  background: transparent;
+  color: #647080;
+
+  border: none;
+
+  font-size: 12px;
+
+  cursor: pointer;
+}
+
+
+.stamp-celebration-secondary:hover {
+  background: transparent;
+
+  color: #142D46;
+}
+
+
+/* KEYBOARD ACCESSIBILITY */
+
+.stamp-celebration-dialog
+button:focus-visible {
+  outline: 2px solid #285CB0;
+
+  outline-offset: 3px;
+}
+
+
+/* =========================================
+   ENTRANCE ANIMATIONS
+   ========================================= */
+
+@keyframes celebrationEntrance {
+
+  from {
+    opacity: 0;
+
+    transform:
+      translateY(12px)
+      scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateY(0)
+      scale(1);
+  }
+
+}
+
+
+@keyframes celebrationBackdrop {
+
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+
+}
+
+
+/* =========================================
+   ARABIC SUPPORT
+   ========================================= */
+
+.stamp-celebration-dialog[dir="rtl"]
+.stamp-celebration-content > h2,
+
+.stamp-celebration-dialog[dir="rtl"]
+.stamp-celebration-destination {
+
+  font-family: var(--arabic, sans-serif);
+
+}
+
+
+.stamp-celebration-dialog[dir="rtl"]
+.stamp-celebration-eyebrow,
+
+.stamp-celebration-dialog[dir="rtl"]
+.stamp-celebration-edition {
+
+  letter-spacing: normal;
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+   ========================================= */
+
+@media (max-width: 700px) {
+
+  .stamp-celebration-dialog {
+    width: calc(100% - 24px);
+
+    max-width: 420px;
+
+    max-height: 94vh;
+    max-height: 94dvh;
+  }
+
+
+  .stamp-celebration-content {
+    padding: 24px 16px 16px;
+  }
+
+
+  .stamp-celebration-close {
+    width: 44px;
+    height: 44px;
+
+    top: 8px;
+    inset-inline-end: 8px;
+  }
+
+
+  .stamp-celebration-eyebrow {
+    font-size: 9px;
+
+    letter-spacing: 1.5px;
+
+    margin: 12px 32px;
+  }
+
+
+  .stamp-celebration-content > h2 {
+    font-size: 26px;
+
+    margin-bottom: 8px;
+  }
+
+
+  .stamp-celebration-description {
+    font-size: 12px;
+
+    margin-bottom: 4px;
+  }
+
+
+  .stamp-celebration-animation {
+    max-width: 275px;
+  }
+
+
+  .stamp-celebration-destination {
+    font-size: 25px;
+  }
+
+
+  .stamp-celebration-edition {
+    font-size: 9px;
+
+    margin-bottom: 8px;
+  }
+
+
+  .stamp-celebration-primary {
+    min-height: 46px;
+
+    font-size: 13px;
+  }
+
+
+  .stamp-celebration-secondary {
+    min-height: 44px;
+  }
+
+}
+
+
+/* SMALLER MOBILE SCREENS */
+
+@media (max-width: 360px) {
+
+  .stamp-celebration-content {
+    padding-inline: 12px;
+  }
+
+  .stamp-celebration-content > h2 {
+    font-size: 23px;
+  }
+
+  .stamp-celebration-animation {
+    max-width: 240px;
+  }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .stamp-celebration-dialog[open],
+  .stamp-celebration-dialog::backdrop {
+
+    animation: none !important;
+
+    transform: none !important;
+
+  }
+
+  .stamp-celebration-dialog button,
+  .stamp-celebration-dots > span {
+
+    transition: none !important;
+
+  }
+
+}
