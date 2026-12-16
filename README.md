@@ -208,31 +208,44 @@ const reviewSchema = new mongoose.Schema({
 
 reviewSchema.index({ swap: 1, reviewer: 1 }, { unique: true });
 ```
-
-
 ## 6. Run it locally
 
-> Leave this section as it is until Submission 2 (Thursday 10 December 2026,
-> 23:59). Then fill it in: we follow these steps to run your project.
+### Prerequisites
+
+- Node.js and npm
+- MongoDB Atlas account and database connection
+- Git
 
 ### Back end
+
+Open a terminal in the project folder:
 
 ```bash
 cd backend
 npm install
-# create backend/.env from backend/.env.example (see the table below)
+```
+
+Copy `.env.example` to a new file named `.env` if it does not already exist. Configure the following environment variables:
+
+| Variable | Description |
+|---|---|
+| `MONGODB_URI` | MongoDB Atlas database connection string |
+| `JWT_SECRET` | A long, randomly generated secret used for authentication |
+| `PORT` | Backend server port (3000) |
+
+Ensure that your IP address is authorized in MongoDB Atlas.
+
+Start the backend server:
+
+```bash
 npm start
 ```
 
-The API runs on http://localhost:3000.
-
-| Variable in `.env` | What it is |
-|---|---|
-| `MONGODB_URI` | The connection string of your MongoDB Atlas database |
-| `JWT_SECRET` | Any long random text, used to sign login tokens |
-| [Any other variable] | [What it is] |
+The API runs at http://localhost:3000.
 
 ### Front end
+
+Open a separate terminal in the main project folder:
 
 ```bash
 cd frontend
@@ -240,4 +253,32 @@ npm install
 npm run dev
 ```
 
-The app runs on [the address `npm run dev` prints, e.g. http://localhost:5173].
+Open http://localhost:5173/ or the URL displayed in the terminal.
+
+Keep both terminals running while using ReWear.
+
+### Production build
+
+```bash
+cd frontend
+npm run build
+```
+
+### Technology stack
+
+- Frontend: React, Vite, CSS
+- Backend: Node.js, Express.js
+- Database: MongoDB Atlas, Mongoose
+- Authentication: JWT and bcrypt
+- Version control: Git and GitHub
+
+### Troubleshooting
+
+If PowerShell prevents npm commands from running,
+use `npm.cmd` instead of `npm`.
+
+If MongoDB reports an SRV DNS lookup error,
+check your network and DNS configuration.
+
+Never commit the `.env` file or database credentials to GitHub.
+

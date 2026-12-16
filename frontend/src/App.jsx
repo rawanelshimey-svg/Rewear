@@ -47,7 +47,9 @@ function NavIcon({ name }) {
         <path d="m16 8-2.5 5.5L8 16l2.5-5.5L16 8Z" />
       </>
     ),
-
+    heart: (
+      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z" />
+    ),
     swap: (
       <>
         <path d="M3 7h17m-5-5 5 5-5 5" />
@@ -178,6 +180,11 @@ function Navigation() {
       label: t.explore,
       icon: "explore"
     },
+   {
+  to: "/wishlist",
+  label: isArabic ? "المفضلة" : "My Wishlist",
+  icon: "heart"
+},
     {
       to: "/exchanges",
       label: t.exchanges,

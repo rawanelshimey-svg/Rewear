@@ -1,25 +1,48 @@
 import { useEffect, useState } from "react";
 import { Navigate, Link } from "react-router-dom";
 import { case3Api } from "./case3Api";
+import { useLanguage } from "./LanguageContext";
 import "./Wishlist.css";
 
 const emptyCollection = { name: "", description: "", items: [] };
 const categories = ["Tops", "Bottoms", "Dresses", "Outerwear", "Shoes", "Accessories"];
 const sizes = ["XS", "S", "M", "L", "XL", "XXL"];
 
+function case3CategoryLabel(value, language) {
+  const labels = {
+    tops: "ملابس علوية", bottoms: "ملابس سفلية", dresses: "فساتين",
+    outerwear: "ملابس خارجية", shoes: "أحذية", accessories: "إكسسوارات",
+    shirts: "قمصان", pants: "بناطيل", jackets: "سترات", other: "أخرى"
+  };
+  return language === "ar" ? (labels[String(value).toLowerCase()] || value) : value;
+}
+
+const case3Messages = {
+  "Item removed.": "تمت إزالة العنصر.",
+  "Collection saved.": "تم حفظ المجموعة.",
+  "Preferences saved. Recommendations updated.": "تم حفظ التفضيلات وتحديث الاقتراحات.",
+  "Collection deleted.": "تم حذف المجموعة.",
+  "Item saved.": "تم حفظ العنصر.",
+  "Failed to fetch": "تعذر الاتصال بالخادم."
+};
+
 function SavedCard({ item, children }) {
+  const { language } = useLanguage();
+  const tr = (en, ar) => language === "ar" ? ar : en;
   return <article className="clothing-card">
     {item && <img className="clothing-image" src={item.image} alt={item.description} />}
     <div className="clothing-info">
-      <h3>{item ? item.description : "Listing deleted"}</h3>
-      {item && <><p>{item.category} · Size {item.size}</p><p>{item.style} · {item.condition}</p></>}
-      <p className="case3-status">{item?.availability ? "Available" : "Unavailable"}</p>
+      <h3>{item ? item.description : tr("Listing deleted", "تم حذف الإعلان")}</h3>
+      {item && <><p>{case3CategoryLabel(item.category, language)} · {tr("Size", "المقاس")} {item.size}</p><p>{item.style} · {item.condition}</p></>}
+      <p className="case3-status">{item?.availability ? tr("Available", "متاح") : tr("Unavailable", "غير متاح")}</p>
       <div className="clothing-actions">{children}</div>
     </div>
   </article>;
 }
 
 function Wishlist() {
+  const { language } = useLanguage();
+  const tr = (en, ar) => language === "ar" ? ar : en;
   const token = localStorage.getItem("token");
   const [saved, setSaved] = useState([]);
   const [collections, setCollections] = useState([]);
@@ -110,45 +133,45 @@ function Wishlist() {
   }).sort((a, b) => sort === "oldest" ? new Date(a.createdAt) - new Date(b.createdAt) :
     sort === "name" ? (a.clothing?.description || "").localeCompare(b.clothing?.description || "") : new Date(b.createdAt) - new Date(a.createdAt));
 
-  return <main className="clothing-page case3-page">
-    <section className="clothing-heading"><p className="welcome-tagline">YOUR PERSONAL STYLE</p><h1>My Wishlist</h1><p>Save what you love, organize your favourites and discover clothing that suits you.</p></section>
+  return <main className="clothing-page case3-page" dir={language === "ar" ? "rtl" : "ltr"}>
+    <section className="clothing-heading"><p className="welcome-tagline">{tr("YOUR PERSONAL STYLE", "أسلوبك الشخصي")}</p><h1>{tr("My Wishlist", "المفضلة")}</h1><p>{tr("Save what you love, organize your favourites and discover clothing that suits you.", "احفظ ما تحب، ونظّم مفضلاتك، واكتشف الملابس التي تناسبك.")}</p></section>
     <nav className="clothing-nav">
-      <button onClick={() => setTab("saved")}>Saved items ({saved.length})</button>
-      <button onClick={() => setTab("collections")}>Collections</button>
-      <button onClick={() => setTab("preferences")}>Preferences & discovery</button>
+      <button onClick={() => setTab("saved")}>{tr("Saved items", "العناصر المحفوظة")} ({saved.length})</button>
+      <button onClick={() => setTab("collections")}>{tr("Collections", "المجموعات")}</button>
+      <button onClick={() => setTab("preferences")}>{tr("Preferences & discovery", "التفضيلات والاكتشاف")}</button>
     </nav>
-    {message && <p className="clothing-message" role="status">{message}</p>}
-    {loading ? <p>Loading your wishlist...</p> : <>
+    {message && <p className="clothing-message" role="status">{language === "ar" ? (case3Messages[message] || message) : message}</p>}
+    {loading ? <p>{tr("Loading your wishlist...", "جارٍ تحميل المفضلة...")}</p> : <>
       {tab === "saved" && <section>
-        <h2>Saved clothing</h2>
+        <h2>{tr("Saved clothing", "الملابس المحفوظة")}</h2>
         <div className="clothing-filters">
-          <select aria-label="Category" value={category} onChange={e => setCategory(e.target.value)}><option value="">All categories</option>{categories.map(value => <option key={value}>{value}</option>)}</select>
-          <select aria-label="Size" value={size} onChange={e => setSize(e.target.value)}><option value="">All sizes</option>{sizes.map(value => <option key={value}>{value}</option>)}</select>
-          <select aria-label="Availability" value={availability} onChange={e => setAvailability(e.target.value)}><option value="">All availability</option><option value="available">Available</option><option value="unavailable">Unavailable</option></select>
-          <select aria-label="Collection" value={collectionId} onChange={e => setCollectionId(e.target.value)}><option value="">All collections</option>{collections.map(group => <option key={group._id} value={group._id}>{group.name}</option>)}</select>
-          <select aria-label="Sort" value={sort} onChange={e => setSort(e.target.value)}><option value="newest">Newest saved</option><option value="oldest">Oldest saved</option><option value="name">Name A–Z</option></select>
+          <select aria-label={tr("Category", "الفئة")} value={category} onChange={e => setCategory(e.target.value)}><option value="">{tr("All categories", "جميع الفئات")}</option>{categories.map(value => <option key={value} value={value}>{case3CategoryLabel(value, language)}</option>)}</select>
+          <select aria-label={tr("Size", "المقاس")} value={size} onChange={e => setSize(e.target.value)}><option value="">{tr("All sizes", "جميع المقاسات")}</option>{sizes.map(value => <option key={value}>{value}</option>)}</select>
+          <select aria-label={tr("Availability", "التوفر")} value={availability} onChange={e => setAvailability(e.target.value)}><option value="">{tr("All availability", "جميع حالات التوفر")}</option><option value="available">{tr("Available", "متاح")}</option><option value="unavailable">{tr("Unavailable", "غير متاح")}</option></select>
+          <select aria-label={tr("Collection", "المجموعة")} value={collectionId} onChange={e => setCollectionId(e.target.value)}><option value="">{tr("All collections", "جميع المجموعات")}</option>{collections.map(group => <option key={group._id} value={group._id}>{group.name}</option>)}</select>
+          <select aria-label={tr("Sort", "الترتيب")} value={sort} onChange={e => setSort(e.target.value)}><option value="newest">{tr("Newest saved", "الأحدث حفظًا")}</option><option value="oldest">{tr("Oldest saved", "الأقدم حفظًا")}</option><option value="name">{tr("Name A–Z", "حسب الاسم")}</option></select>
         </div>
-        {!filtered.length && <p>No matching saved clothing. <Link to="/clothing">Explore clothing</Link></p>}
-        <div className="clothing-grid">{filtered.map(entry => <SavedCard key={entry._id} item={entry.clothing}><button disabled={busy} className="delete-button" onClick={() => remove(entry._id)}>Remove</button></SavedCard>)}</div>
+        {!filtered.length && <p>{tr("No matching saved clothing.", "لا توجد ملابس محفوظة مطابقة.")} <Link to="/clothing">{tr("Explore clothing", "استكشف الملابس")}</Link></p>}
+        <div className="clothing-grid">{filtered.map(entry => <SavedCard key={entry._id} item={entry.clothing}><button disabled={busy} className="delete-button" onClick={() => remove(entry._id)}>{tr("Remove", "إزالة")}</button></SavedCard>)}</div>
       </section>}
       {tab === "collections" && <section>
-        <h2>Your collections</h2>
-        <div className="case3-collections">{collections.map(group => <article key={group._id} className="case3-panel"><h3>{group.name}</h3><p>{group.description}</p><p>{group.items.filter(id => saved.some(entry => entry.clothing?._id === id)).length} saved items</p><div className="clothing-actions"><button onClick={() => {setCollectionId(group._id); setCategory(""); setSize(""); setAvailability(""); setTab("saved");}}>View</button><button onClick={() => editCollection(group)}>Edit</button><button className="delete-button" disabled={busy} onClick={() => perform(async () => {await case3Api(`/collections/${group._id}`, "DELETE"); if (collectionId === group._id) setCollectionId(""); if (editing === group._id) { setEditing(null); setForm(emptyCollection); }}, "Collection deleted.")}>Delete</button></div></article>)}</div>
-        <div className="clothing-form-section"><h2>{editing ? "Edit collection" : "Create collection"}</h2><form className="clothing-form" onSubmit={saveCollection}>
-          <label>Collection name<input required value={form.name} onChange={e => setForm({...form, name: e.target.value})} /></label>
-          <label>Description<input value={form.description} onChange={e => setForm({...form, description: e.target.value})} /></label>
-          <fieldset><legend>Select saved clothing</legend>{saved.filter(entry => entry.clothing).map(entry => <label className="case3-check" key={entry._id}><input type="checkbox" checked={form.items.includes(entry.clothing._id)} onChange={() => toggleItem(entry.clothing._id)} />{entry.clothing.description}</label>)}{!saved.some(entry => entry.clothing) && <p>Save clothing first to add it to collections.</p>}</fieldset>
-          <button disabled={busy} type="submit">Save collection</button>{editing && <button type="button" onClick={() => {setEditing(null); setForm(emptyCollection);}}>Cancel edit</button>}
+        <h2>{tr("Your collections", "مجموعاتك")}</h2>
+        <div className="case3-collections">{collections.map(group => <article key={group._id} className="case3-panel"><h3>{group.name}</h3><p>{group.description}</p><p>{group.items.filter(id => saved.some(entry => entry.clothing?._id === id)).length} {tr("saved items", "عناصر محفوظة")}</p><div className="clothing-actions"><button onClick={() => {setCollectionId(group._id); setCategory(""); setSize(""); setAvailability(""); setTab("saved");}}>{tr("View", "عرض")}</button><button onClick={() => editCollection(group)}>{tr("Edit", "تعديل")}</button><button className="delete-button" disabled={busy} onClick={() => perform(async () => {await case3Api(`/collections/${group._id}`, "DELETE"); if (collectionId === group._id) setCollectionId(""); if (editing === group._id) { setEditing(null); setForm(emptyCollection); }}, "Collection deleted.")}>{tr("Delete", "حذف")}</button></div></article>)}</div>
+        <div className="clothing-form-section"><h2>{editing ? tr("Edit collection", "تعديل المجموعة") : tr("Create collection", "إنشاء مجموعة")}</h2><form className="clothing-form" onSubmit={saveCollection}>
+          <label>{tr("Collection name", "اسم المجموعة")}<input required value={form.name} onChange={e => setForm({...form, name: e.target.value})} /></label>
+          <label>{tr("Description", "الوصف")}<input value={form.description} onChange={e => setForm({...form, description: e.target.value})} /></label>
+          <fieldset><legend>{tr("Select saved clothing", "اختر الملابس المحفوظة")}</legend>{saved.filter(entry => entry.clothing).map(entry => <label className="case3-check" key={entry._id}><input type="checkbox" checked={form.items.includes(entry.clothing._id)} onChange={() => toggleItem(entry.clothing._id)} />{entry.clothing.description}</label>)}{!saved.some(entry => entry.clothing) && <p>{tr("Save clothing first to add it to collections.", "احفظ الملابس أولًا لإضافتها إلى المجموعات.")}</p>}</fieldset>
+          <button disabled={busy} type="submit">{tr("Save collection", "حفظ المجموعة")}</button>{editing && <button type="button" onClick={() => {setEditing(null); setForm(emptyCollection);}}>{tr("Cancel edit", "إلغاء التعديل")}</button>}
         </form></div>
       </section>}
       {tab === "preferences" && <section>
-        <div className="clothing-form-section"><h2>My preferences</h2><form className="clothing-form" onSubmit={savePreferences}>
-          <fieldset><legend>Preferred sizes</legend>{sizes.map(value => <label className="case3-check" key={value}><input type="checkbox" checked={preferences.sizes.includes(value)} onChange={() => togglePreference("sizes", value)} />{value}</label>)}</fieldset>
-          <fieldset><legend>Preferred categories</legend>{categories.map(value => <label className="case3-check" key={value}><input type="checkbox" checked={preferences.categories.includes(value)} onChange={() => togglePreference("categories", value)} />{value}</label>)}</fieldset>
-          <label>Preferred styles (comma separated)<input value={styles} placeholder="Casual, Formal" onChange={e => setStyles(e.target.value)} /></label><p>Leave a group empty to match any value in that group.</p><button disabled={busy} type="submit">Save preferences</button>
+        <div className="clothing-form-section"><h2>{tr("My preferences", "تفضيلاتي")}</h2><form className="clothing-form" onSubmit={savePreferences}>
+          <fieldset><legend>{tr("Preferred sizes", "المقاسات المفضلة")}</legend>{sizes.map(value => <label className="case3-check" key={value}><input type="checkbox" checked={preferences.sizes.includes(value)} onChange={() => togglePreference("sizes", value)} />{value}</label>)}</fieldset>
+          <fieldset><legend>{tr("Preferred categories", "الفئات المفضلة")}</legend>{categories.map(value => <label className="case3-check" key={value}><input type="checkbox" checked={preferences.categories.includes(value)} onChange={() => togglePreference("categories", value)} />{case3CategoryLabel(value, language)}</label>)}</fieldset>
+          <label>{tr("Preferred styles (comma separated)", "الأنماط المفضلة (افصل بينها بفاصلة)")}<input value={styles} placeholder="Casual, Formal" onChange={e => setStyles(e.target.value)} /></label><p>{tr("Leave a group empty to match any value in that group.", "اترك أي مجموعة فارغة لتشمل جميع الخيارات فيها.")}</p><button disabled={busy} type="submit">{tr("Save preferences", "حفظ التفضيلات")}</button>
         </form></div>
-        <h2>Recommended for you</h2>{!recommended.length && <p>No matches yet. Set your preferences or try broader choices.</p>}
-        <div className="clothing-grid">{recommended.map(item => {const entry = saved.find(record => record.clothing?._id === item._id); return <SavedCard key={item._id} item={item}><button disabled={busy} onClick={() => entry ? remove(entry._id) : perform(() => case3Api("/wishlist", "POST", {clothing: item._id}), "Item saved.")}>{entry ? "Remove from wishlist" : "Save to wishlist"}</button></SavedCard>;})}</div>
+        <h2>{tr("Recommended for you", "اقتراحات لك")}</h2>{!recommended.length && <p>{tr("No matches yet. Set your preferences or try broader choices.", "لا توجد نتائج مطابقة بعد. حدّد تفضيلاتك أو جرّب خيارات أوسع.")}</p>}
+        <div className="clothing-grid">{recommended.map(item => {const entry = saved.find(record => record.clothing?._id === item._id); return <SavedCard key={item._id} item={item}><button disabled={busy} onClick={() => entry ? remove(entry._id) : perform(() => case3Api("/wishlist", "POST", {clothing: item._id}), "Item saved.")}>{entry ? tr("Remove from wishlist", "إزالة من المفضلة") : tr("Save to wishlist", "إضافة إلى المفضلة")}</button></SavedCard>;})}</div>
       </section>}
     </>}
   </main>;
