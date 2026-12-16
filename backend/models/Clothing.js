@@ -9,10 +9,31 @@ const clothingSchema = new mongoose.Schema(
       required: true
     },
 
+    // Original text entered by the user
     description: {
       type: String,
       required: true,
       trim: true
+    },
+
+    // Original language
+    descriptionLanguage: {
+      type: String,
+      enum: ["en", "ar"]
+    },
+
+    // Saved bilingual translations
+    descriptionTranslations: {
+      en: {
+        type: String,
+        trim: true,
+        default: ""
+      },
+      ar: {
+        type: String,
+        trim: true,
+        default: ""
+      }
     },
 
     category: {
@@ -39,6 +60,12 @@ const clothingSchema = new mongoose.Schema(
       type: String,
       required: true
     },
+
+    // Private pieces are exchangeable by their owner but never publicly listed.
+    privateOffer: { type: Boolean, default: false },
+
+    // Records the latest completed ownership transfer (also guards legacy recovery).
+    lastOwnershipTransfer: { type: mongoose.Schema.Types.ObjectId, ref: "SwapRequest", default: null },
 
     availability: {
       type: Boolean,

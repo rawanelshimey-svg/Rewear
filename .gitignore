@@ -3,11 +3,17 @@
 .env.*
 !.env.example
 
-# Dependencies
+# Dependencies and generated builds
 node_modules/
-
-# Build files
 dist/
+coverage/
 
-# System files
+# Logs and local tooling
+*.log
+npm-debug.log*
+.vscode/
+.idea/
 .DS_Store
+
+# Local archives and backups
+*.zip

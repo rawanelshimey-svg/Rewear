@@ -1,0 +1,44 @@
+/* Scoped public profile and member links; no global layout overrides. */
+a.rewear-member-link { color: inherit; text-decoration: none; font-weight: 600; cursor: pointer; touch-action: manipulation; overflow-wrap: anywhere; }
+a.rewear-member-link:hover { color: #963b40; text-decoration: none; }
+a.rewear-member-link:focus-visible { outline: 2px solid #b79a55; outline-offset: 3px; }
+.rw-public-page { max-width: 1160px; width: 100%; box-sizing: border-box; margin: 0 auto; padding: 32px 28px 55px; color: #1d293d; }
+.rw-public-page * { box-sizing: border-box; }
+.rw-public-back { display: inline-block; color: #91383d; text-decoration: underline; text-underline-offset: 4px; font-size: .9rem; margin-bottom: 20px; }
+.rw-public-identity { display: flex; align-items: center; gap: 25px; padding: 28px; border: 1px solid #cbbd9e; background: #fff9ee; }
+.rw-public-avatar { display: grid; place-items: center; border: 2px solid #c5a45c; background: #1d293d; color: #c5a45c; border-radius: 50%; width: 100px; height: 100px; flex: 0 0 auto; overflow: hidden; font-family: var(--display, Georgia, serif); font-size: 2.4rem; }
+.rw-public-avatar img, .rw-public-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rw-public-person { min-width: 0; flex: 1; }
+.rw-public-eyebrow { color: #91383d; font-size: .75rem; font-weight: 600; letter-spacing: .13em; margin: 0; }
+.rw-public-person h1 { font-family: var(--display, Georgia, serif); font-size: clamp(30px,5vw,52px); margin: 5px 0 10px; overflow-wrap: anywhere; line-height: 1.15; }
+.rw-public-rating { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: .95rem; }
+.rw-public-bio { margin: 12px 0 0; color: #647080; white-space: pre-wrap; overflow-wrap: anywhere; }
+.rw-public-stars { display: inline-block; position: relative; flex-shrink: 0; white-space: nowrap; color: #d3c8ae; line-height: 1.3; font-family: Arial, sans-serif; font-size: 20px; letter-spacing: 1px; }
+.rw-public-stars-fill { position: absolute; inset: 0 auto 0 0; overflow: hidden; color: #b18b40; }
+.rw-public-stats { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); border: 1px solid #cbbd9e; border-top: 0; padding: 20px 0; }
+.rw-public-stats > div { display: grid; gap: 5px; text-align: center; min-width: 0; padding: 0 8px; }
+.rw-public-stats > div + div { border-inline-start: 1px solid #cbbd9e; }
+.rw-public-stats strong { font-family: var(--display, Georgia, serif); font-size: 2rem; font-weight: 500; }
+.rw-public-stats span { color: #647080; font-size: .85rem; }
+.rw-public-tabs { display: flex; border-bottom: 1px solid #cbbd9e; margin: 28px 0 20px; }
+.rw-public-page .rw-public-tabs button { flex: 1; min-width: 0; min-height: 44px; padding: 12px 4px; background: transparent; color: #1d293d; border: 0; border-bottom: 2px solid transparent; border-radius: 0; font: inherit; cursor: pointer; }
+.rw-public-page .rw-public-tabs button.is-active { color: #91383d; border-bottom-color: #b79a55; font-weight: 600; }
+.rw-public-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+.rw-public-card, .rw-public-review { border: 1px solid #cbbd9e; background: #fff9ee; min-width: 0; }
+.rw-public-card { display: flex; flex-direction: column; }
+.rw-public-photo { display: grid; place-items: center; aspect-ratio: 4/5; overflow: hidden; background: #e7ddcb; color: #1d293d; font-family: var(--display,Georgia,serif); }
+.rw-public-card-body { display: flex; flex-direction: column; padding: 14px; flex: 1; }
+.rw-public-card-body h2 { font-size: 1.25rem; margin: 0 0 8px; overflow-wrap: anywhere; line-height: 1.3; }
+.rw-public-card-body p { color: #647080; font-size: .85rem; margin: 0 0 8px; overflow-wrap: anywhere; }
+.rw-public-page .rw-public-action { background: #1d293d; color: #fff9ee; display: flex; align-items: center; justify-content: center; text-align: center; min-height: 44px; padding: 10px; text-decoration: none; border: 1px solid #1d293d; border-radius: 3px; font: inherit; font-size: .85rem; cursor: pointer; margin-top: auto; }
+.rw-public-reviews { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+.rw-public-review { padding: 18px; }
+.rw-public-review-top { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.rw-public-review .rw-public-avatar { width: 44px; height: 44px; font-size: 1.2rem; }
+.rw-public-review-person { flex: 1; min-width: 80px; overflow-wrap: anywhere; }
+.rw-public-review-person time { display: block; font-size: .75rem; color: #647080; margin-top: 3px; }
+.rw-public-review > p { border-top: 1px solid #d8c6a8; margin: 14px 0 0; padding-top: 14px; overflow-wrap: anywhere; white-space: pre-wrap; color: #44566a; }
+.rw-public-empty { border: 1px dashed #cbbd9e; padding: 25px 14px; text-align: center; color: #647080; }
+.rw-public-page[dir="rtl"] .rw-public-eyebrow { letter-spacing: normal; }
+.rw-public-page[dir="rtl"] h1, .rw-public-page[dir="rtl"] h2, .rw-public-page[dir="rtl"] .rw-public-stats strong { font-family: var(--arabic, sans-serif); }
+@media (max-width: 700px) { .rw-public-page { padding: 24px 14px 40px; } .rw-public-identity { padding: 22px 14px; flex-direction: column; text-align: center; gap: 13px; } .rw-public-rating { justify-content: center; } .rw-public-avatar { width: 76px; height: 76px; font-size: 1.8rem; } .rw-public-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; } .rw-public-card-body { padding: 10px; } .rw-public-card-body h2 { font-size: 1rem; } .rw-public-reviews { grid-template-columns: minmax(0,1fr); } .rw-public-tabs { margin-top: 20px; } }

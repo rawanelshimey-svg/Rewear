@@ -1,0 +1,136 @@
+
+/* =========================================
+   REWEAR — GOLDEN PASSPORT EDITION
+   ========================================= */
+
+.passport-golden-edition {
+  --golden-metal: linear-gradient(
+    125deg,
+    #98702E 0%,
+    #D5A34C 20%,
+    #F5DA91 40%,
+    #C39139 65%,
+    #E6BC69 85%,
+    #9D7133 100%
+  );
+}
+
+
+/* GOLDEN OPEN PASSPORT BINDING */
+
+.passport-golden-edition
+.passport-open-book[aria-busy="false"] {
+
+  background: var(--golden-metal) !important;
+
+  border-color: #9D7133 !important;
+
+  box-shadow:
+    0 4px 0 #E8DCC4,
+    0 7px 0 #C39139,
+    0 10px 0 #98702E,
+    0 20px 35px rgba(145, 105, 37, 0.22)
+    !important;
+
+}
+
+
+/* GOLDEN OPENING COVER */
+
+.passport-golden-edition
+.passport-opening-front {
+
+  background: var(--golden-metal) !important;
+
+  color: #142D46 !important;
+
+  border-color: #F5DA91 !important;
+
+  box-shadow:
+    inset 0 0 0 3px #B78336,
+    inset 0 0 0 5px #E6BC69,
+    5px 5px 0 #98702E
+    !important;
+
+}
+
+.passport-golden-edition
+.passport-opening-front > span {
+
+  color: #142D46 !important;
+
+}
+
+
+/* GOLDEN INNER PAPER EDGES */
+
+.passport-golden-edition
+.passport-page {
+
+  border-color: #D5A34C;
+
+}
+
+
+/* GOLDEN PAGE TURNING CONTROLS */
+
+.passport-golden-edition
+.passport-turn-button {
+
+  background: var(--golden-metal);
+
+  color: #142D46;
+
+  border-color: #98702E;
+
+}
+
+.passport-golden-edition
+.passport-turn-button:disabled {
+
+  opacity: 0.45;
+
+}
+
+
+/* GOLDEN ACHIEVEMENT DETAILS */
+
+.passport-golden-edition
+.passport-page-number {
+
+  color: #9D7133;
+
+}
+
+.passport-golden-edition
+.passport-collection-progress > strong {
+
+  color: #9D7133;
+
+}
+
+.passport-golden-edition
+.passport-collection-progress progress {
+
+  accent-color: #D5A34C;
+
+}
+
+
+/* DEVELOPMENT PREVIEW NOTICE */
+
+.golden-preview-notice {
+
+  color: #9D7133;
+
+  font-size: 11px;
+
+  text-align: center;
+
+  padding: 8px 12px;
+
+  margin: 0 auto 15px;
+
+  line-height: 1.5;
+
+}

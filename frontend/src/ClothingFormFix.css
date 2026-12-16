@@ -1,0 +1,90 @@
+/* ReWear clothing form refinements.
+   Loaded only by Clothing.jsx so the rest of the site remains unchanged. */
+
+.clothing-form .clothing-form-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.9fr);
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.clothing-form .clothing-form-actions button {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid var(--navy, #142D46);
+  border-radius: 5px;
+  font-family: var(--body, Arial, sans-serif);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  white-space: normal;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.clothing-form .clothing-form-actions .clothing-submit-button {
+  border-color: var(--navy, #142D46);
+  background: var(--navy, #142D46);
+  color: var(--ivory, #FFF9EE);
+}
+
+.clothing-form .clothing-form-actions .clothing-submit-button:hover {
+  border-color: var(--burgundy, #A82D38);
+  background: var(--burgundy, #A82D38);
+  color: var(--ivory, #FFF9EE);
+}
+
+.clothing-form .clothing-form-actions .clothing-cancel-button {
+  border-color: var(--line, #D8C6A8);
+  background: transparent;
+  color: var(--navy, #142D46);
+}
+
+.clothing-form .clothing-form-actions .clothing-cancel-button:hover {
+  border-color: var(--gold, #D5A34C);
+  background: var(--sand, #EADCC3);
+  color: var(--navy, #142D46);
+}
+
+/* Green styling is applied only to confirmed successful actions. */
+.clothing-message.success {
+  border: 1px solid #B9D8C0;
+  border-inline-start: 4px solid #438B58;
+  border-radius: 4px;
+  background: #EAF4EC;
+  color: #245A35;
+}
+
+@media (max-width: 480px) {
+  .clothing-form .clothing-form-actions {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+    gap: 9px;
+  }
+
+  .clothing-form .clothing-form-actions button {
+    min-height: 50px;
+    padding: 10px 8px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 340px) {
+  .clothing-form .clothing-form-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
