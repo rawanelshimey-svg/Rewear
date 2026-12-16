@@ -1,243 +1,171 @@
-# ReWear
-**Course:** Electronic Business Development (BINF 503) · Winter 2026
-**Instructor:** Dr. Shaimaa Masry
-**Teaching Assistants:** Mr. Ahmed 
+# ReWear — Sustainable Fashion Exchange
 
-## 1. Team
+**Course:** Electronic Business Development (BINF 503) · Winter 2026  
+**Instructor:** Dr. Shaimaa Masry  
+**Teaching Assistant:** Mr. Ahmed
+
+ReWear is a sustainable fashion exchange platform. Members can list pre-loved clothing, discover items, save favourites, organize collections, request swaps, complete exchanges and collect destinations in a digital Fashion Passport.
+
+## Team
 
 | Name | Student ID | Tutorial group | GitHub username |
-|---|---|---|---|
+|---|---:|---|---|
 | Rawan Elshimey | 22002528 | T03 | rawanelshimey-svg |
 | Habiba Mostafa | 22002476 | T04 | habibaelkabany13-cmyk |
 | Amina Hashad | 22002461 | T04 | hashadamina |
 | Halla Maged | 22002479 | T03 | hallamaged20 |
 | Ahmed Tamer | 22002455 | T03 | ahmedtamerali06 |
-## 2. The idea
 
-ReWear is a sustainable online clothing exchange platform that allows users to swap pre-owned clothes instead of purchasing new ones. It targets students and individuals who want to refresh their wardrobes affordably while reducing textile waste. Users can upload clothing items, discover clothes based on their preferences, save favourites, send swap requests and complete exchanges. ReWear aims to make sustainable fashion more accessible, affordable and convenient.
+## Main features
 
-## 3. Features
+- **Accounts and profiles:** registration, login, profile editing and public member profiles.
+- **Clothing listings:** create, edit, delete, browse, search and filter clothing.
+- **Category-specific sizing:** clothing sizes, EU shoe sizes and accessory size options are handled separately.
+- **Wardrobe controls:** view personal clothing, manage visibility and handle items involved in active swap requests.
+- **Wishlist and collections:** save items and organize them into custom collections.
+- **Discovery:** preference-based recommendations, swipe feed, interests and matches.
+- **Swap requests:** send, edit and cancel requests.
+- **Exchanges:** view incoming, active and completed exchanges; accept or reject requests; confirm an exchange destination; complete an exchange.
+- **Reviews:** submit and view reviews associated with exchanges.
+- **In-app notifications:** notifications for swap and exchange activity, with unread and read states. The interface refreshes notifications while a member is signed in; browser/OS push notifications are not included.
+- **Fashion Passport:** an interactive passport for 27 Egyptian governorates and 8 special destinations. Completed exchanges can unlock stamps. Members can add or remove a passport photograph.
+- **English and Arabic:** bilingual interface and clothing-description translation. The translation service uses Cloudflare AI with Mistral as the primary model and M2M100 as a fallback.
 
-### 3.1 The full product
+### Current demo content
 
-- User registration, login and profile management.
-- Upload, edit and delete clothing listings.
-- Browse, search and filter available clothing.
-- Save favourite clothing items to a personal wishlist.
-- Organize saved items into custom collections.
-- Personalized clothing discovery based on user preferences.
-- Send, edit and cancel clothing swap requests.
-- Accept or reject incoming swap requests.
-- Complete exchanges and view exchange history.
-- Rate and review users after completed exchanges.
-- Real-time messaging between users (future feature).
-- Notifications for swap requests and updates (future feature).
-- Delivery and shipping coordination (future feature).
-- Environmental impact tracking (future feature).
+The Virtual Closet includes frontend-only sample items to demonstrate the wardrobe layout. These demo items are illustrative and are **not** saved as user listings in MongoDB.
 
-### 3.2 The use cases we will build
+`frontend/src/wardrobe-items.json` is a reference catalogue of 45 sample clothing/accessory records, including descriptions, sizes and image metadata. It is not imported by the running application. Its sample sizes and conditions are illustrative, not verified garment labels.
 
-| # | Use case | What the user does | What they see | What is stored |
-|---|---|---|---|---|
-| 1 | Registration and login | Registers with name, email and password, logs in and updates their profile | A personalized home page and profile | User information with a hashed password |
-| 2 | Clothing listing management | Uploads, edits, deletes, searches and filters clothing listings | Available clothing and their personal wardrobe | Clothing details, image URL, owner and availability status |
-| 3 | Wishlist and personalized clothing discovery | Saves and removes favourite items, creates custom collections and updates clothing preferences | Personal collections and clothing matching their preferences | Wishlist items, collections and user preferences |
-| 4 | Swap request management | Selects clothing to exchange, sends swap requests, edits or cancels pending requests | Sent swap requests and their current status | Offered item, requested item, sender, receiver, message and request status |
-| 5 | Exchange management and reviews | Accepts or rejects incoming requests, completes exchanges and submits ratings and reviews | Incoming requests, exchange history and user reviews | Updated exchange status, clothing availability, ratings and reviews |
+The local wardrobe images are kept in `frontend/public/images/wardrobe/`. The `test-listings` images are retained because older test records may still refer to those image paths.
 
-## 4. Who owns what
+### Future scope
 
-| Member | Use case |
-|---|---|
-| Halla Maged | 1. Registration and login |
-| Habiba Mostafa | 2. Clothing listing management |
-| Ahmed Tamer | 3. Wishlist and personalized clothing discovery |
-| Amina Hashad | 4. Swap request management |
-| Rawan Elshimey | 5. Exchange management and reviews |
-## 5. Data model
+Real-time messaging, delivery/shipping coordination and environmental-impact tracking are not implemented in the current source.
 
-### User
+## Project structure
 
-```js
-const userSchema = new mongoose.Schema({
-  name: { type: String, required: true },
-  email: { type: String, required: true, unique: true },
-  password: { type: String, required: true },
-  bio: { type: String, default: "" },
-  profileImage: { type: String, default: "" }
-}, { timestamps: true });
+```text
+ReWear/
+├── backend/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── scripts/
+│   ├── services/
+│   ├── utils/
+│   ├── db.js
+│   ├── server.js
+│   └── package.json
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   ├── index.html
+│   └── package.json
+├── docs/
+├── .gitignore
+├── README.md
+└── PATCH_NOTES.md
 ```
 
-### Clothing
+## Requirements
 
-```js
-const clothingSchema = new mongoose.Schema({
-  owner: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: "User",
-    required: true
-  },
-  title: { type: String, required: true },
-  description: { type: String, required: true },
-  category: { type: String, required: true },
-  size: { type: String, required: true },
-  style: { type: String, required: true },
-  condition: { type: String, required: true },
-  imageUrl: { type: String, required: true },
-  status: {
-    type: String,
-    enum: ["available", "reserved", "swapped"],
-    default: "available"
-  }
-}, { timestamps: true });
-```
+- Node.js **22.12 or newer** (or Node.js 20.19 or newer).
+- npm.
+- A MongoDB database/Atlas connection string.
+- Cloudflare account credentials if Arabic/English description translation is required.
 
-### Wishlist
+## Run locally
 
-```js
-const wishlistSchema = new mongoose.Schema({
-  user: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: "User",
-    required: true
-  },
-  clothing: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: "Clothing",
-    required: true
-  }
-}, { timestamps: true });
+Open two VS Code terminals: one for the backend and one for the frontend.
 
-wishlistSchema.index({ user: 1, clothing: 1 }, { unique: true });
-```
+### 1. Configure and start the backend
 
-### Collection
+From the project root:
 
-```js
-const collectionSchema = new mongoose.Schema({
-  user: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: "User",
-    required: true
-  },
-  name: { type: String, required: true },
-  description: { type: String, default: "" },
-  items: [{
-    type: mongoose.Schema.Types.ObjectId,
-    ref: "Clothing"
-  }]
-}, { timestamps: true });
-```
-
-### Preference
-
-```js
-const preferenceSchema = new mongoose.Schema({
-  user: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: "User",
-    required: true,
-    unique: true
-  },
-  sizes: [String],
-  categories: [String],
-  styles: [String]
-}, { timestamps: true });
-```
-
-### SwapRequest
-
-```js
-const swapRequestSchema = new mongoose.Schema({
-  requester: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: "User",
-    required: true
-  },
-  receiver: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: "User",
-    required: true
-  },
-  offeredClothing: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: "Clothing",
-    required: true
-  },
-  requestedClothing: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: "Clothing",
-    required: true
-  },
-  message: { type: String, default: "" },
-  status: {
-    type: String,
-    enum: ["pending", "accepted", "rejected", "cancelled", "completed"],
-    default: "pending"
-  }
-}, { timestamps: true });
-```
-
-### Review
-
-```js
-const reviewSchema = new mongoose.Schema({
-  swap: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: "SwapRequest",
-    required: true
-  },
-  reviewer: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: "User",
-    required: true
-  },
-  reviewedUser: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: "User",
-    required: true
-  },
-  rating: {
-    type: Number,
-    required: true,
-    min: 1,
-    max: 5
-  },
-  comment: { type: String, default: "" }
-}, { timestamps: true });
-
-reviewSchema.index({ swap: 1, reviewer: 1 }, { unique: true });
-```
-
-
-## 6. Run it locally
-
-> Leave this section as it is until Submission 2 (Thursday 10 December 2026,
-> 23:59). Then fill it in: we follow these steps to run your project.
-
-### Back end
-
-```bash
+```powershell
 cd backend
-npm install
-# create backend/.env from backend/.env.example (see the table below)
-npm start
-```
-
-The API runs on http://localhost:3000.
-
-| Variable in `.env` | What it is |
-|---|---|
-| `MONGODB_URI` | The connection string of your MongoDB Atlas database |
-| `JWT_SECRET` | Any long random text, used to sign login tokens |
-| [Any other variable] | [What it is] |
-
-### Front end
-
-```bash
-cd frontend
-npm install
+Copy-Item .env.example .env
+npm ci
 npm run dev
 ```
 
-The app runs on [the address `npm run dev` prints, e.g. http://localhost:5173].
+Fill in the values in `backend/.env` before starting the server:
+
+| Variable | Required | Purpose |
+|---|---|---|
+| `MONGODB_URI` | Yes | MongoDB connection string |
+| `JWT_SECRET` | Yes | Secret used to sign and verify login tokens |
+| `CLOUDFLARE_ACCOUNT_ID` | For translation | Cloudflare account ID used by the translation service |
+| `CLOUDFLARE_API_TOKEN` | For translation | Cloudflare API token used by the translation service |
+| `PORT` | No | Backend port; defaults to `3000` |
+
+The backend health endpoint is `http://localhost:3000/api/health`.
+
+### 2. Configure and start the frontend
+
+In a second terminal, from the project root:
+
+```powershell
+cd frontend
+Copy-Item .env.example .env.local
+npm ci
+npm run dev
+```
+
+`VITE_API_URL` defaults to `http://localhost:3000/api`. Change it in `frontend/.env.local` only if your backend uses a different address.
+
+Open the local URL printed by Vite (normally `http://localhost:5173`).
+
+### 3. Create a production frontend build
+
+From `frontend/`:
+
+```bash
+npm run build
+```
+
+The production files are written to `frontend/dist/`. The generated `dist/` folder is not required in the source submission because it can be rebuilt.
+
+## Backend routes overview
+
+| API prefix | Main purpose |
+|---|---|
+| `/api/auth` | Registration and login |
+| `/api/profile` | Personal and public profiles |
+| `/api/clothing` | Clothing listings, search, wardrobe and visibility |
+| `/api/swaps` | Swap requests, swipe feed, interests and matches |
+| `/api/exchanges` | Incoming, active and completed exchanges |
+| `/api/reviews` | Reviews |
+| `/api/wishlist` | Saved clothing |
+| `/api/collections` | Custom collections |
+| `/api/preferences` | User preferences and recommendations |
+| `/api/notifications` | In-app notifications |
+| `/api/passport` | Personal Fashion Passport and photograph |
+| `/api/translate` | English/Arabic translation |
+
+## Database models
+
+The backend contains models for `User`, `Clothing`, `SwapRequest`, `Wishlist`, `Collection`, `Preference`, `Match`, `SwipeAction`, `Notification`, `Passport` and `Review`.
+
+## Important maintenance note
+
+`backend/scripts/recoverCompletedSwaps.js` is a data-recovery utility, not part of normal server startup. Running it without `--apply` performs a dry run. The `--apply` option changes database records; only use it deliberately, after making a database backup and reviewing the dry-run output.
+
+## Security and submission notes
+
+- Never commit `backend/.env` or `frontend/.env.local`.
+- The `.env.example` files contain placeholders only.
+- Do not include `node_modules/`, `dist/`, `.git/`, local ZIP backups or real credentials in the submission archive.
+- Do not run maintenance/recovery scripts against a live database unless the team has agreed and a backup exists.
+
+## Use-case ownership
+
+| Member | Use case |
+|---|---|
+| Halla Maged | Registration and login |
+| Habiba Mostafa | Clothing listing management |
+| Ahmed Tamer | Wishlist and personalized clothing discovery |
+| Amina Hashad | Swap request management |
+| Rawan Elshimey | Exchange management and reviews |

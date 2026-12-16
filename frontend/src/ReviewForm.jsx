@@ -1,3 +1,4 @@
+import { API_BASE as REWEAR_API_BASE } from "./apiConfig";
 
 import React, { useState } from "react";
 import { useLanguage } from "./LanguageContext";
@@ -33,7 +34,7 @@ function ReviewForm({ swapId }) {
 
     try {
       const response = await fetch(
-        "http://localhost:3000/api/reviews",
+        `${REWEAR_API_BASE}/reviews`,
         {
           method: "POST",
           headers: {

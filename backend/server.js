@@ -1,4 +1,3 @@
-
 require("dotenv").config();
 
 const express = require("express");
@@ -13,6 +12,7 @@ const connectDB = require("./db");
 const authRoutes = require("./routes/auth");
 const profileRoutes = require("./routes/profile");
 const clothingRoutes = require("./routes/clothingRoutes");
+const swapRequestRoutes = require("./routes/swapRequestRoutes");
 
 const exchangeRoutes = require("./routes/exchangeRoutes");
 const reviewRoutes = require("./routes/reviewRoutes");
@@ -21,6 +21,10 @@ const passportRoutes = require("./routes/passportRoutes");
 const wishlistRoutes = require("./routes/wishlistRoutes");
 const collectionRoutes = require("./routes/collectionRoutes");
 const preferenceRoutes = require("./routes/preferenceRoutes");
+const notificationRoutes = require("./routes/notificationRoutes");
+
+// Translation API
+const translationRoutes = require("./routes/translationRoutes");
 
 // ==========================================
 // INITIALIZE EXPRESS
@@ -60,12 +64,18 @@ app.use("/api/profile", profileRoutes);
 // Clothing
 
 app.use("/api/clothing", clothingRoutes);
+app.use("/api/swaps", swapRequestRoutes);
 
 // Case 3 - Wishlist, Collections and Preferences
 
 app.use("/api/wishlist", wishlistRoutes);
 app.use("/api/collections", collectionRoutes);
 app.use("/api/preferences", preferenceRoutes);
+app.use("/api/notifications", notificationRoutes);
+
+// Translation API
+
+app.use("/api/translate", translationRoutes);
 
 // Case 5 - Exchanges, Reviews and Passport
 

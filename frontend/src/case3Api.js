@@ -1,4 +1,5 @@
-const API = "http://localhost:3000/api";
+import { API_BASE as REWEAR_API_BASE } from "./apiConfig";
+const API = REWEAR_API_BASE;
 
 // All private requests send the same JWT that Halla's login stores.
 export async function case3Api(path, method = "GET", body) {

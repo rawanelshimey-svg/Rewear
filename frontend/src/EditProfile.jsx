@@ -1,3 +1,4 @@
+import { API_BASE as REWEAR_API_BASE } from "./apiConfig";
 
 import React, {
   useEffect,
@@ -192,7 +193,7 @@ function EditProfile() {
 
         const response = await fetch(
 
-          "http://localhost:3000/api/profile",
+          `${REWEAR_API_BASE}/profile`,
 
           {
 
@@ -429,7 +430,7 @@ function EditProfile() {
 
       const response = await fetch(
 
-        "http://localhost:3000/api/profile",
+        `${REWEAR_API_BASE}/profile`,
 
         {
 

@@ -26,7 +26,7 @@ async function getRecommendations(req, res) {
   if (!preferences || ![preferences.sizes, preferences.categories, preferences.styles].some(group => group.length)) {
     return res.json([]);
   }
-  const clothes = await Clothing.find({ availability: true, owner: { $ne: req.userId } });
+  const clothes = await Clothing.find({ availability: true, privateOffer: { $ne: true }, owner: { $ne: req.userId } });
   // An empty preference group means any value is allowed; otherwise match one selected value.
   const matches = (group, value) => group.length === 0 ||
     group.some(choice => choice.toLowerCase() === value.toLowerCase());

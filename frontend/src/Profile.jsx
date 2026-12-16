@@ -1,4 +1,6 @@
+import { API_BASE as REWEAR_API_BASE } from "./apiConfig";
 
+import PublicProfileLink from "./PublicProfileLink";
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useLanguage } from "./LanguageContext";
@@ -39,7 +41,12 @@ const profileText = {
     reviewsError: "We couldn't load reviews right now.",
     reviewerFallback: "ReWear Member",
     noComment: "No written comment.",
-    rating: "Rating"
+    reviewTranslating: "Translating review...",
+    reviewTranslationUnavailable: "Translation unavailable; showing the original comment.",
+    rating: "Rating",
+    averageRating: "Average rating",
+    reviewCountSingular: "Based on 1 review",
+    reviewCountPlural: "Based on {count} reviews"
   },
 
   ar: {
@@ -76,9 +83,81 @@ const profileText = {
     reviewsError: "تعذر تحميل التقييمات حاليًا.",
     reviewerFallback: "عضو في ريوير",
     noComment: "لا يوجد تعليق مكتوب.",
-    rating: "التقييم"
+    reviewTranslating: "جارٍ ترجمة التقييم...",
+    reviewTranslationUnavailable: "تعذرت الترجمة؛ يتم عرض التعليق الأصلي.",
+    rating: "التقييم",
+    averageRating: "متوسط التقييم",
+    reviewCountSingular: "بناءً على تقييم واحد",
+    reviewCountPlural: "بناءً على {count} تقييمات"
   }
 };
+
+// Translate review comments with the same Cloudflare-backed API used by clothing descriptions.
+const profileReviewTranslationCache = new Map();
+
+function detectReviewLanguage(text) {
+  return /[\u0600-\u06FF]/.test(text || "") ? "ar" : "en";
+}
+
+async function translateReviewComment(text, targetLang, token, signal) {
+  const cleanText = String(text || "").trim();
+
+  if (!cleanText) return "";
+
+  const sourceLang = detectReviewLanguage(cleanText);
+
+  if (sourceLang === targetLang) {
+    return cleanText;
+  }
+
+  if (cleanText.length > 2000) {
+    throw new Error("Review is too long to translate.");
+  }
+
+  if (!token) {
+    throw new Error("Login is required for translation.");
+  }
+
+  const cacheKey = JSON.stringify([cleanText, targetLang]);
+
+  if (profileReviewTranslationCache.has(cacheKey)) {
+    return profileReviewTranslationCache.get(cacheKey);
+  }
+
+  const response = await fetch(`${REWEAR_API_BASE}/translate`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`
+    },
+    body: JSON.stringify({
+      text: cleanText,
+      sourceLang,
+      targetLang
+    }),
+    signal
+  });
+
+  const data = await response.json().catch(() => ({}));
+
+  if (
+    !response.ok ||
+    typeof data.translatedText !== "string" ||
+    !data.translatedText.trim()
+  ) {
+    throw new Error(data.message || "Review translation failed.");
+  }
+
+  const translatedText = data.translatedText.trim();
+
+  if (profileReviewTranslationCache.size >= 200) {
+    const oldestKey = profileReviewTranslationCache.keys().next().value;
+    profileReviewTranslationCache.delete(oldestKey);
+  }
+
+  profileReviewTranslationCache.set(cacheKey, translatedText);
+  return translatedText;
+}
 
 function ProfileIcon({ name }) {
   return (
@@ -140,6 +219,11 @@ function Profile() {
   const [reviews, setReviews] = useState([]);
   const [reviewsLoading, setReviewsLoading] = useState(true);
   const [reviewsError, setReviewsError] = useState(false);
+  const [reviewTranslations, setReviewTranslations] = useState({
+    language: null,
+    values: {},
+    failedIds: []
+  });
 
   // LOAD PROFILE
 
@@ -159,7 +243,7 @@ function Profile() {
 
       try {
         const response = await fetch(
-          "http://localhost:3000/api/profile",
+          `${REWEAR_API_BASE}/profile`,
           {
             method: "GET",
             headers: {
@@ -224,7 +308,7 @@ function Profile() {
 
       try {
         const response = await fetch(
-          `http://localhost:3000/api/reviews/${user._id}`,
+          `${REWEAR_API_BASE}/reviews/${user._id}`,
           {
             method: "GET",
             signal: controller.signal
@@ -256,6 +340,95 @@ function Profile() {
 
     return () => controller.abort();
   }, [user?._id]);
+
+
+
+  // AUTOMATICALLY TRANSLATE REVIEW COMMENTS TO THE SELECTED LANGUAGE.
+  // Use two concurrent requests at most and cache results to avoid repeat API calls.
+  useEffect(() => {
+    const targetLang = isArabic ? "ar" : "en";
+    const controller = new AbortController();
+    let nextReviewIndex = 0;
+
+    setReviewTranslations({
+      language: targetLang,
+      values: {},
+      failedIds: []
+    });
+
+    if (!reviews.length) {
+      return () => controller.abort();
+    }
+
+    const token = localStorage.getItem("token");
+
+    const updateReviewTranslation = (reviewId, translatedText, failed = false) => {
+      if (controller.signal.aborted) return;
+
+      setReviewTranslations(current => {
+        if (current.language !== targetLang) return current;
+
+        return {
+          ...current,
+          values: {
+            ...current.values,
+            [reviewId]: translatedText
+          },
+          failedIds: failed
+            ? [...current.failedIds, reviewId]
+            : current.failedIds
+        };
+      });
+    };
+
+    const worker = async () => {
+      while (
+        nextReviewIndex < reviews.length &&
+        !controller.signal.aborted
+      ) {
+        const review = reviews[nextReviewIndex++];
+        const originalComment =
+          typeof review.comment === "string"
+            ? review.comment.trim()
+            : "";
+
+        if (!originalComment) {
+          updateReviewTranslation(review._id, "");
+          continue;
+        }
+
+        try {
+          const translatedText = await translateReviewComment(
+            originalComment,
+            targetLang,
+            token,
+            controller.signal
+          );
+
+          updateReviewTranslation(review._id, translatedText);
+        } catch (error) {
+          if (controller.signal.aborted) return;
+
+          updateReviewTranslation(
+            review._id,
+            originalComment,
+            true
+          );
+        }
+      }
+    };
+
+    const workerCount = Math.min(2, reviews.length);
+    Promise.all(
+      Array.from({ length: workerCount }, () => worker())
+    ).catch(error => {
+      if (!controller.signal.aborted) {
+        console.error("Review translation failed:", error);
+      }
+    });
+
+    return () => controller.abort();
+  }, [reviews, language, isArabic]);
 
   // FORMAT REVIEW DATE
 
@@ -354,7 +527,7 @@ function Profile() {
       icon: "wardrobe",
       title: t.wardrobe,
       description: t.wardrobeDescription,
-      to: "/clothing"
+      to: "/clothing?view=wardrobe"
     },
     {
       number: "03",
@@ -364,6 +537,37 @@ function Profile() {
       to: "/exchanges"
     }
   ];
+
+  // CALCULATE THE PROFILE'S COMMUNITY RATING FROM THE REVIEWS RETURNED BY THE API.
+  const validReviewRatings = reviews
+    .map(review => Number(review.rating))
+    .filter(rating => Number.isFinite(rating) && rating >= 1 && rating <= 5);
+
+  const averageRating = validReviewRatings.length
+    ? validReviewRatings.reduce((total, rating) => total + rating, 0) /
+      validReviewRatings.length
+    : 0;
+
+  const localizedNumber = new Intl.NumberFormat(
+    isArabic ? "ar-EG" : "en-GB",
+    { maximumFractionDigits: 1 }
+  );
+
+  const formattedAverageRating = localizedNumber.format(averageRating);
+  const formattedReviewCount = new Intl.NumberFormat(
+    isArabic ? "ar-EG" : "en-GB"
+  ).format(reviews.length);
+  const formattedMaximumRating = new Intl.NumberFormat(
+    isArabic ? "ar-EG" : "en-GB"
+  ).format(5);
+
+  const reviewCountText = reviews.length === 1
+    ? t.reviewCountSingular
+    : t.reviewCountPlural.replace("{count}", formattedReviewCount);
+
+  const starFillPercentage = validReviewRatings.length
+    ? `${(averageRating / 5) * 100}%`
+    : "0%";
 
   return (
     <main
@@ -492,6 +696,53 @@ function Profile() {
           <p>{t.reviewsSubtitle}</p>
         </div>
 
+        {!reviewsLoading &&
+          !reviewsError &&
+          reviews.length > 0 &&
+          validReviewRatings.length > 0 && (
+            <div className="rewear-profile-review-summary">
+              <div
+                className="rewear-profile-review-summary-score"
+                dir="ltr"
+              >
+                <span className="rewear-profile-review-summary-value">
+                  {formattedAverageRating}
+                </span>
+                <span className="rewear-profile-review-summary-out-of">
+                  / {formattedMaximumRating}
+                </span>
+              </div>
+
+              <div className="rewear-profile-review-summary-details">
+                <p className="rewear-profile-review-summary-label">
+                  {t.averageRating}
+                </p>
+
+                <div
+                  className="rewear-profile-review-summary-stars"
+                  role="img"
+                  aria-label={`${t.averageRating}: ${formattedAverageRating} / ${formattedMaximumRating}`}
+                  dir="ltr"
+                >
+                  <span className="rewear-profile-review-summary-stars-track">
+                    ★★★★★
+                  </span>
+                  <span
+                    className="rewear-profile-review-summary-stars-fill"
+                    style={{ width: starFillPercentage }}
+                    aria-hidden="true"
+                  >
+                    ★★★★★
+                  </span>
+                </div>
+
+                <p className="rewear-profile-review-summary-count">
+                  {reviewCountText}
+                </p>
+              </div>
+            </div>
+          )}
+
         {reviewsLoading ? (
           <p className="rewear-profile-reviews-message">
             {t.loadingReviews}
@@ -537,7 +788,7 @@ function Profile() {
                   <div className="rewear-profile-review-person">
                     <h3>
                       <bdi>
-                        {review.reviewer?.name || t.reviewerFallback}
+                        <PublicProfileLink user={review.reviewer} fallback={t.reviewerFallback} />
                       </bdi>
                     </h3>
 
@@ -559,9 +810,32 @@ function Profile() {
 
                 </div>
 
-                <p className="rewear-profile-review-comment" dir="auto">
-                  {review.comment?.trim() || t.noComment}
-                </p>
+                <div
+                  className="rewear-profile-review-comment"
+                  dir={isArabic ? "rtl" : "ltr"}
+                  aria-live="polite"
+                >
+                  {!review.comment?.trim() ? (
+                    t.noComment
+                  ) : (
+                    <>
+                      {reviewTranslations.language === (isArabic ? "ar" : "en") &&
+                      Object.prototype.hasOwnProperty.call(
+                        reviewTranslations.values,
+                        review._id
+                      )
+                        ? reviewTranslations.values[review._id]
+                        : t.reviewTranslating}
+
+                      {reviewTranslations.language === (isArabic ? "ar" : "en") &&
+                        reviewTranslations.failedIds.includes(review._id) && (
+                          <small className="rewear-profile-review-translation-note">
+                            {t.reviewTranslationUnavailable}
+                          </small>
+                        )}
+                    </>
+                  )}
+                </div>
 
               </article>
             ))}

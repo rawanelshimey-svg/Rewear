@@ -23,6 +23,17 @@ import { useLanguage } from "./LanguageContext";
 
 import "./EgyptJourneyMap.css";
 
+const ARABIC_INDIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";
+
+function formatMapDigits(value, isArabic) {
+  const text = String(value);
+  if (!isArabic) return text;
+
+  return text
+    .replace(/[0-9]/g, (digit) => ARABIC_INDIC_DIGITS[Number(digit)])
+    .replace(/%/g, "٪");
+}
+
 
 // ==========================================
 // PREPARE THE VALIDATED MAP
@@ -407,11 +418,10 @@ function EgyptJourneyMap({
 
           <strong dir="ltr">
 
-            {dataAvailable
-              ? governorateCount
-              : "—"}
-
-            {" / 27"}
+            {formatMapDigits(
+              dataAvailable ? `${governorateCount} / 27` : "—",
+              isArabic
+            )}
 
           </strong>
 
@@ -429,9 +439,10 @@ function EgyptJourneyMap({
 
           <strong dir="ltr">
 
-            {dataAvailable
-              ? `${percentage}%`
-              : "—"}
+            {formatMapDigits(
+              dataAvailable ? `${percentage}%` : "—",
+              isArabic
+            )}
 
           </strong>
 
@@ -820,11 +831,10 @@ function EgyptJourneyMap({
 
             <strong dir="ltr">
 
-              {dataAvailable
-                ? specialCount
-                : "—"}
-
-              {" / 8"}
+              {formatMapDigits(
+                dataAvailable ? `${specialCount} / 8` : "—",
+                isArabic
+              )}
 
             </strong>
 

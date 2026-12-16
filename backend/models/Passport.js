@@ -202,7 +202,13 @@ passportSchema.methods.getProgress = function () {
 // EXPORT MODEL
 // ==========================================
 
-module.exports = mongoose.model(
+const Passport = mongoose.model(
   "Passport",
   passportSchema
 );
+
+Passport.GOVERNORATES = GOVERNORATES;
+Passport.SPECIAL_DESTINATIONS = SPECIAL_DESTINATIONS;
+Passport.ALL_DESTINATIONS = ALL_DESTINATIONS;
+
+module.exports = Passport;

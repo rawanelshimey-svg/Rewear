@@ -291,3 +291,114 @@
     display: none;
   }
 }
+
+/* =========================================
+   REWEAR — IMPROVED PHYSICAL STAMPING
+   ========================================= */
+
+.passport-stamp-scene .passport-stamper {
+  transform-box: view-box;
+  transform-origin: 0 0;
+
+  filter: drop-shadow(0 5px 4px rgba(35, 25, 15, 0.25));
+
+  animation: passportStampPress
+    2.7s cubic-bezier(.22, .75, .2, 1)
+    0.3s both;
+}
+
+.passport-stamp-scene .passport-ink.ink-animated {
+  animation: passportInkReveal
+    2.7s ease-out
+    0.3s both;
+}
+
+.passport-stamp-scene .passport-stamp-shadow {
+  animation: passportShadowPress
+    2.7s ease-out
+    0.3s both;
+}
+
+/* Stamper approaches, presses, bounces and lifts */
+
+@keyframes passportStampPress {
+  0% {
+    transform: translateY(-115px) rotate(-9deg);
+    opacity: 1;
+  }
+
+  20% {
+    transform: translateY(-130px) rotate(-5deg);
+    opacity: 1;
+  }
+
+  48% {
+    transform: translateY(-12px) rotate(1deg);
+    opacity: 1;
+  }
+
+  55% {
+    transform: translateY(4px) rotate(0deg);
+    opacity: 1;
+  }
+
+  62% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+
+  68% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+
+  85% {
+    transform: translateY(-110px) rotate(-6deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-130px) rotate(-8deg);
+    opacity: 0;
+  }
+}
+
+/* Ink appears at the moment of contact */
+
+@keyframes passportInkReveal {
+  0%, 52% {
+    opacity: 0;
+  }
+
+  57% {
+    opacity: 0.25;
+  }
+
+  62% {
+    opacity: 0.78;
+  }
+
+  68%, 100% {
+    opacity: 0.93;
+  }
+}
+
+/* Shadow becomes stronger as the stamper presses */
+
+@keyframes passportShadowPress {
+  0%, 30% {
+    opacity: 0.04;
+  }
+
+  48% {
+    opacity: 0.15;
+  }
+
+  56%, 68% {
+    opacity: 0.35;
+  }
+
+  100% {
+    opacity: 0.03;
+  }
+}

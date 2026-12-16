@@ -861,6 +861,98 @@ html[lang="ar"] h3 {
   margin: auto;
 }
 
+
+/* REFINED CLOTHING PAGE ACTIONS */
+
+.clothing-page-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  width: 100%;
+  margin-top: 25px;
+}
+
+.clothing-page-action {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 24px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  font-family: var(--body);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.15px;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.clothing-page-action.primary {
+  border-color: var(--burgundy);
+  background: var(--burgundy);
+  color: var(--ivory);
+  box-shadow: 0 5px 14px rgba(168, 45, 56, 0.13);
+}
+
+.clothing-page-action.primary:hover {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: var(--ivory);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(20, 45, 70, 0.14);
+}
+
+.clothing-page-action.secondary {
+  position: relative;
+  min-height: 44px;
+  padding: 10px 8px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--navy);
+  box-shadow: none;
+}
+
+.clothing-page-action.secondary::after {
+  content: "";
+  position: absolute;
+  inset-inline: 8px;
+  bottom: 5px;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0.65);
+  transform-origin: center;
+  transition: transform 0.25s ease;
+}
+
+.clothing-page-action.secondary:hover {
+  border-color: transparent;
+  background: transparent;
+  color: var(--burgundy);
+  transform: translateY(-1px);
+  box-shadow: none;
+}
+
+.clothing-page-action.secondary:hover::after {
+  transform: scaleX(1);
+}
+
+.clothing-page-action:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
 .clothing-page h2 {
   font-size: 32px;
   font-weight: 500;
@@ -1293,7 +1385,7 @@ html[dir="rtl"] .experience-link svg {
 
   .header-actions {
     justify-self: end;
-    gap: 0;
+    gap: 8px;
   }
 
   .mobile-menu-button {
@@ -1569,6 +1661,24 @@ html[dir="rtl"] .experience-link svg {
     font-size: 38px;
   }
 
+
+  .clothing-page-actions {
+    gap: 16px;
+    margin-top: 21px;
+  }
+
+  .clothing-page-action.primary {
+    min-height: 46px;
+    padding: 12px 19px;
+    font-size: 13px;
+  }
+
+  .clothing-page-action.secondary {
+    min-height: 44px;
+    padding: 10px 7px;
+    font-size: 13px;
+  }
+
   .clothing-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
@@ -1786,4 +1896,517 @@ button:not(:disabled):not(.passport-cover-button):active,
     transition: none !important;
     transform: none !important;
   }
+}
+
+/* Completed exchange -> open the actual Fashion Passport */
+.show-passport-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  margin: 8px 0 14px;
+  padding: 9px 16px;
+  color: var(--ivory);
+  background: var(--navy);
+  border: 1px solid var(--gold);
+  border-radius: 3px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.show-passport-button:hover {
+  color: var(--navy);
+  background: var(--gold);
+}
+
+
+/* Exchange item details: keep Arabic labels and Latin values isolated
+   so bidirectional text does not reverse the label/value order. */
+.exchange-item-detail {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 6px;
+  margin: 5px 0;
+  text-align: center;
+  unicode-bidi: isolate;
+}
+
+.exchange-item-detail-label,
+.exchange-item-detail-value {
+  unicode-bidi: isolate;
+}
+
+.exchange-item-detail-label {
+  font-weight: 600;
+}
+
+.exchange-item-detail-value {
+  overflow-wrap: anywhere;
+}
+
+html[lang="ar"] .exchange-item-detail {
+  direction: rtl;
+}
+
+html[lang="en"] .exchange-item-detail {
+  direction: ltr;
+}
+
+
+/* ==========================================================
+   REWEAR MOBILE CLOTHING LAYOUT FIX
+   Fixes the unstyled search icon, filter panel, mobile cards,
+   and fallback treatment for missing/demo product images.
+   ========================================================== */
+
+.clothing-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
+}
+
+.clothing-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 4px 14px;
+  background: var(--ivory, #FFF9EE);
+  border: 1px solid var(--line, #D8C6A8);
+  border-radius: 4px;
+}
+
+.clothing-search svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.clothing-search input {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  flex: 1 1 auto;
+  padding: 8px 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+.clothing-search input:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.clothing-filter-controls {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+.clothing-filter-controls select,
+.clothing-filter-controls button {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  margin: 0;
+}
+
+.clothing-image-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: linear-gradient(180deg, #efe4d2 0%, #e3d2ba 100%);
+}
+
+.clothing-image-wrap .clothing-image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 12px;
+  box-sizing: border-box;
+  aspect-ratio: auto;
+  object-fit: contain;
+  object-position: center center;
+  background: transparent;
+}
+
+.clothing-image-fallback {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 20px;
+  color: var(--navy, #142D46);
+  background: var(--sand, #EADCC3);
+  text-align: center;
+}
+
+.clothing-image-wrap.image-missing .clothing-image-fallback {
+  display: flex;
+}
+
+.clothing-image-fallback span {
+  font-family: var(--display, Georgia, serif);
+  font-size: clamp(27px, 5vw, 42px);
+  line-height: 1.1;
+}
+
+.clothing-image-fallback small {
+  display: block;
+  max-width: 100%;
+  font-family: var(--body, Arial, sans-serif);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+  .clothing-page {
+    padding: 24px 4% 42px;
+  }
+
+  .clothing-catalogue-heading h2 {
+    font-size: clamp(32px, 8vw, 44px);
+    line-height: 1.12;
+  }
+
+  .clothing-filters {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .clothing-filter-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .clothing-filter-controls select,
+  .clothing-filter-controls button {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 10px 11px;
+    font-size: 14px;
+  }
+
+  /* One comfortable card per row on phones. */
+  .clothing-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    justify-items: center;
+    gap: 18px;
+  }
+
+  .clothing-card {
+    width: 100%;
+    max-width: 520px;
+  }
+
+  .clothing-info {
+    padding: 16px;
+  }
+
+  .clothing-info h3 {
+    font-size: 21px;
+    line-height: 1.25;
+  }
+
+  .clothing-info p {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+}
+
+@media (max-width: 380px) {
+  .clothing-filter-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+/* ==========================================================
+   EXPLORE SEARCH + CATEGORY MENU + ADVANCED FILTERS
+   Categories open from the search field. Size and condition
+   stay tucked under a separate Filters control.
+   ========================================================== */
+
+.clothing-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.clothing-search-area {
+  position: relative;
+  z-index: 15;
+  width: 100%;
+  min-width: 0;
+}
+
+.clothing-search {
+  width: 100%;
+  min-height: 54px;
+  padding: 5px 16px;
+  border: 1px solid var(--line, #D8C6A8);
+  border-radius: 5px;
+  background: var(--paper, #FFFDF7);
+  gap: 12px;
+}
+
+.clothing-search input {
+  min-height: 44px;
+  padding: 8px 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.clothing-search input:focus {
+  outline: 0;
+  box-shadow: none;
+}
+
+.clothing-category-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  inset-inline: 0;
+  z-index: 30;
+  padding: 16px;
+  border: 1px solid var(--line, #D8C6A8);
+  border-radius: 5px;
+  background: var(--paper, #FFFDF7);
+  box-shadow: 0 16px 36px rgba(20, 45, 70, 0.14);
+}
+
+.clothing-category-menu-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.clothing-category-menu-heading button {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 25px;
+  line-height: 1;
+}
+
+.clothing-category-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.clothing-category-option {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--line, #D8C6A8);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--navy);
+  font-size: 14px;
+  text-align: start;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.clothing-category-option:hover,
+.clothing-category-option.active {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: var(--ivory, #FFF9EE);
+}
+
+.clothing-active-category {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 8px;
+  min-height: 32px;
+  padding: 5px 10px;
+  border: 1px solid var(--line, #D8C6A8);
+  border-radius: 20px;
+  background: var(--sand, #EADCC3);
+  color: var(--navy);
+  font-size: 12px;
+}
+
+.clothing-active-category button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--navy);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.clothing-filter-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.clothing-filter-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid var(--line, #D8C6A8);
+  border-radius: 4px;
+  background: var(--paper, #FFFDF7);
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.clothing-filter-toggle svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.clothing-filter-toggle:hover {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: var(--ivory, #FFF9EE);
+}
+
+.clothing-advanced-filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--line, #D8C6A8);
+  border-radius: 5px;
+  background: rgba(255, 253, 247, 0.75);
+}
+
+.clothing-advanced-filters select {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid var(--line, #D8C6A8);
+  border-radius: 4px;
+  background: var(--paper, #FFFDF7);
+  color: var(--navy);
+  font-size: 14px;
+}
+
+@media (max-width: 700px) {
+  .clothing-filters {
+    gap: 10px;
+    padding: 0;
+  }
+
+  .clothing-search {
+    min-height: 52px;
+    padding-inline: 13px;
+  }
+
+  .clothing-category-menu {
+    padding: 13px;
+  }
+
+  .clothing-category-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .clothing-category-option {
+    min-height: 46px;
+    padding: 10px;
+    font-size: 13px;
+  }
+
+  .clothing-filter-toolbar {
+    width: 100%;
+  }
+
+  .clothing-filter-toggle,
+  .clothing-clear-filters {
+    min-height: 44px;
+    font-size: 13px;
+  }
+
+  .clothing-advanced-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .clothing-advanced-filters select {
+    min-height: 46px;
+    padding: 9px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 380px) {
+  .clothing-category-options,
+  .clothing-advanced-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+html[dir="rtl"] .clothing-category-menu-heading,
+html[dir="rtl"] .clothing-category-option,
+html[dir="rtl"] .clothing-advanced-filters select {
+  text-align: right;
 }

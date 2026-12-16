@@ -6,7 +6,7 @@ const Collection = require("../models/Collection");
 async function getWishlist(req, res) {
   const items = await Wishlist.find({ user: req.userId })
     .populate("clothing").sort({ createdAt: -1 });
-  res.json(items);
+  res.json(items.filter(entry => entry.clothing && entry.clothing.privateOffer !== true && String(entry.clothing.owner) !== String(req.userId)));
 }
 
 async function addToWishlist(req, res) {
@@ -15,7 +15,7 @@ async function addToWishlist(req, res) {
     return res.status(400).json({ message: "Invalid clothing ID" });
   }
   const item = await Clothing.findById(clothing);
-  if (!item) return res.status(404).json({ message: "Clothing not found" });
+  if (!item || item.privateOffer === true) return res.status(404).json({ message: "Clothing not found" });
   if (!item.availability) return res.status(400).json({ message: "Clothing is unavailable" });
   if (item.owner.toString() === req.userId) {
     return res.status(400).json({ message: "You cannot save your own clothing" });

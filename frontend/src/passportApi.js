@@ -1,7 +1,7 @@
+import { API_BASE as REWEAR_API_BASE } from "./apiConfig";
 
 const API_URL = `${
-  import.meta.env.VITE_API_URL ||
-  "http://localhost:3000/api"
+  REWEAR_API_BASE
 }/passport`;
 
 

@@ -27,7 +27,20 @@ import "./PassportMobile.css";
 import "./PassportMotion.css";
 import "./PassportPageFlip.css";
 import "./PassportGoldenEdition.css";
+import "./PassportAutoStamp.css";
 import EgyptJourneyMap from "./EgyptJourneyMap";
+
+// Keep numeric values readable in the selected interface language.
+const ARABIC_INDIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";
+
+function formatPassportDigits(value, isArabic) {
+  const text = String(value);
+  if (!isArabic) return text;
+
+  return text
+    .replace(/[0-9]/g, (digit) => ARABIC_INDIC_DIGITS[Number(digit)])
+    .replace(/%/g, "٪");
+}
 
 
 // ==========================================
@@ -115,127 +128,163 @@ function DestinationStamp({
   name,
   stamp,
   unlocked,
-  dataAvailable
+  dataAvailable,
+  animate = false,
+  pending = false
 }) {
-
   const { language } = useLanguage();
   const isArabic = language === "ar";
 
   return (
-
     <div
-      className="passport-destination-slot"
+      data-passport-destination={name}
+      className={`passport-destination-slot${animate ? " passport-destination-slot--stamping" : ""}${pending ? " passport-destination-slot--pending" : ""}`}
       style={{
         "--destination-color": stamp.color,
-
-        borderStyle: unlocked
-          ? "solid"
-          : "dashed",
-
-        borderColor: unlocked
-          ? stamp.color
-          : undefined,
-
-        background: unlocked
-          ? "#FFF9EE"
-          : undefined
+        borderStyle: unlocked ? "solid" : "dashed",
+        borderColor: unlocked ? stamp.color : undefined,
+        background: unlocked ? "#FFF9EE" : undefined
       }}
     >
-
-      <svg
-        viewBox="0 0 160 145"
-        className="passport-mini-stamp"
-        role="img"
-        aria-label={isArabic ? stamp.arabic : name}
-        style={{
-          opacity: unlocked ? 1 : undefined,
-
-          filter: unlocked
-            ? "none"
-            : undefined
-        }}
-      >
-
-        <g
-          transform="translate(80 72)"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
+      <div className="passport-destination-art">
+        <svg
+          viewBox="0 0 160 145"
+          className={`passport-mini-stamp${animate ? " passport-mini-stamp--stamping" : ""}`}
+          role="img"
+          aria-label={isArabic ? stamp.arabic : name}
+          style={{
+            opacity: unlocked ? 1 : undefined,
+            filter: unlocked ? "none" : undefined
+          }}
         >
+          <g
+            transform="translate(80 72)"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+          >
+            {stamp.shape === "rectangle" ? (
+              <rect
+                x="-72"
+                y="-64"
+                width="144"
+                height="128"
+                rx="5"
+              />
+            ) : stamp.shape === "oval" ? (
+              <ellipse rx="73" ry="62" />
+            ) : (
+              <circle r="65" />
+            )}
 
-          {stamp.shape === "rectangle" ? (
-
-            <rect
-              x="-72"
-              y="-64"
-              width="144"
-              height="128"
-              rx="5"
-            />
-
-          ) : stamp.shape === "oval" ? (
-
-            <ellipse rx="73" ry="62" />
-
-          ) : (
-
-            <circle r="65" />
-
-          )}
-
-          <g transform="scale(0.7)">
-            <path
-              d={stamp.drawing}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
+            <g transform="scale(0.7)">
+              <path
+                d={stamp.drawing}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </g>
           </g>
 
-        </g>
+          <text
+            x="80"
+            y="32"
+            textAnchor="middle"
+            fontSize="12"
+            fill="currentColor"
+            direction="rtl"
+          >
+            {stamp.arabic}
+          </text>
 
-        <text
-          x="80"
-          y="32"
-          textAnchor="middle"
-          fontSize="12"
-          fill="currentColor"
-          direction="rtl"
-        >
-          {stamp.arabic}
-        </text>
+          <text
+            x="80"
+            y="116"
+            textAnchor="middle"
+            fontSize={name.length > 12 ? "8" : "10"}
+            fontWeight="600"
+            fill="currentColor"
+            direction="ltr"
+          >
+            {name.toUpperCase()}
+          </text>
+        </svg>
 
-        <text
-          x="80"
-          y="116"
-          textAnchor="middle"
-          fontSize={name.length > 12 ? "8" : "10"}
-          fontWeight="600"
-          fill="currentColor"
-          direction="ltr"
-        >
-          {name.toUpperCase()}
-        </text>
+        {animate && (
+          <svg
+            className="passport-destination-stamper"
+            viewBox="0 0 160 145"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient
+                id="passport-destination-wood"
+                x1="0"
+                y1="0"
+                x2="1"
+                y2="1"
+              >
+                <stop offset="0%" stopColor="#E3BC8A" />
+                <stop offset="48%" stopColor="#A8794D" />
+                <stop offset="100%" stopColor="#68452F" />
+              </linearGradient>
+            </defs>
 
-      </svg>
-
+            <g className="passport-destination-stamper-tool">
+              <ellipse
+                cx="80"
+                cy="24"
+                rx="17"
+                ry="16"
+                fill="url(#passport-destination-wood)"
+                stroke="#59351F"
+                strokeWidth="1.5"
+              />
+              <path
+                d="M68 34 Q72 47 62 57 H98 Q88 47 92 34 Z"
+                fill="url(#passport-destination-wood)"
+                stroke="#59351F"
+                strokeWidth="1.5"
+              />
+              <rect
+                x="47"
+                y="55"
+                width="66"
+                height="17"
+                rx="5"
+                fill="url(#passport-destination-wood)"
+                stroke="#59351F"
+                strokeWidth="1.5"
+              />
+              <rect
+                x="49"
+                y="70"
+                width="62"
+                height="6"
+                rx="2"
+                fill="#302521"
+              />
+              <path
+                d="M72 12 Q80 6 88 12"
+                fill="none"
+                stroke="#F0D1A5"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+            </g>
+          </svg>
+        )}
+      </div>
 
       <span
         className="passport-stamp-lock"
         style={{
-          color: unlocked
-            ? stamp.color
-            : undefined,
-
-          fontWeight: unlocked
-            ? 600
-            : undefined
+          color: unlocked ? stamp.color : undefined,
+          fontWeight: unlocked ? 600 : undefined
         }}
       >
-
         {unlocked ? (
-
           <>
-
             <svg
               viewBox="0 0 24 24"
               width="14"
@@ -247,15 +296,10 @@ function DestinationStamp({
             >
               <path d="m5 12 4 4L19 6" />
             </svg>
-
             {isArabic ? "تم الجمع" : "Collected"}
-
           </>
-
         ) : dataAvailable ? (
-
           <>
-
             <svg
               viewBox="0 0 24 24"
               width="14"
@@ -272,29 +316,17 @@ function DestinationStamp({
                 height="11"
                 rx="2"
               />
-
               <path d="M8 10V6a4 4 0 0 1 8 0v4" />
-
             </svg>
-
             {isArabic ? "مغلق" : "Locked"}
-
           </>
-
         ) : (
-
           isArabic ? "غير متاح" : "Unavailable"
-
         )}
-
       </span>
-
     </div>
-
   );
-
 }
-
 
 // ==========================================
 // PAGE HEADER AND NUMBER
@@ -320,18 +352,14 @@ function PageHeader({ title }) {
 
 
 function PageNumber({ number }) {
+  const { language } = useLanguage();
+  const isArabic = language === "ar";
 
   return (
-
-    <span
-      className="passport-page-number"
-      dir="ltr"
-    >
-      {String(number).padStart(2, "0")}
+    <span className="passport-page-number" dir="ltr">
+      {formatPassportDigits(String(number).padStart(2, "0"), isArabic)}
     </span>
-
   );
-
 }
 
 
@@ -339,13 +367,14 @@ function PageNumber({ number }) {
 // MAIN PASSPORT
 // ==========================================
 
-function PassportBook({ onClose }) {
+function PassportBook({ onClose, highlightDestination = "", animateStamp = false, exchangeId = "", popup = false }) {
+  const bookRoot = useRef(null);
 
   const { language } = useLanguage();
   const isArabic = language === "ar";
 
   const isGoldenPreview =
-    import.meta.env.DEV &&
+    !popup && import.meta.env.DEV &&
     new URLSearchParams(window.location.search)
       .get("demoGolden") === "1";
 
@@ -389,7 +418,15 @@ function PassportBook({ onClose }) {
   // BOOK INTERACTION
   // ========================================
 
-  const [spread, setSpread] = useState(0);
+  const findStampSpread = (destination) => passportSpreads.findIndex(
+    (page) => page.destinations?.some(([name]) => name === destination)
+  );
+  const [spread, setSpread] = useState(() => Math.max(0, findStampSpread(highlightDestination)));
+
+  const [animatedDestination, setAnimatedDestination] =
+    useState("");
+
+  const [revealedStamps, setRevealedStamps] = useState([]);
 
   const [turnDirection, setTurnDirection] =
     useState("none");
@@ -425,6 +462,19 @@ function PassportBook({ onClose }) {
       (stamp) => stamp.destination
     )
   );
+
+  // Only ink actually awarded for this exchange is animated. An already collected
+  // destination is opened normally; special cities may award two stamps.
+  const newStampDestinations = animateStamp && passport
+    ? [...new Set((passport.stamps || []).filter(stamp => exchangeId
+        ? String(stamp.exchange?._id || stamp.exchange || "") === String(exchangeId)
+        : stamp.destination === highlightDestination).map(stamp => stamp.destination))]
+        .filter(name => findStampSpread(name) >= 0)
+        .sort((a, b) => Number(b === highlightDestination) - Number(a === highlightDestination))
+    : [];
+  const pendingStamps = newStampDestinations.filter(name => !revealedStamps.includes(name));
+  const nextStamp = pendingStamps[0] || "";
+  const isCelebrating = Boolean(animateStamp && (loading || nextStamp || animatedDestination) && !loadError);
 
   const dataAvailable =
     isGuest || Boolean(passport);
@@ -521,6 +571,37 @@ function PassportBook({ onClose }) {
   }, [token, reloadCount]);
 
 
+  // On the real passport, focus the next unprinted stamp before showing its ink.
+  useEffect(() => {
+    if (!passport || loading || animatedDestination || !nextStamp) return;
+    const targetSpread = findStampSpread(nextStamp);
+    if (targetSpread >= 0 && spread !== targetSpread) setSpread(targetSpread);
+  }, [passport, loading, nextStamp, animatedDestination, spread]);
+
+  useEffect(() => {
+    if (!nextStamp || loading || isOpening || animatedDestination ||
+        spread !== findStampSpread(nextStamp)) return;
+    // Keep the actual stamp visible even on a small phone screen.
+    const slot = [...(bookRoot.current?.querySelectorAll("[data-passport-destination]") || [])]
+      .find(element => element.dataset.passportDestination === nextStamp);
+    if (slot && !popup) {
+      const rect = slot.getBoundingClientRect();
+      if (rect.top < 95 || rect.bottom > window.innerHeight - 16) {
+        slot.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" });
+      }
+    }
+    setAnimatedDestination(nextStamp);
+  }, [nextStamp, loading, isOpening, animatedDestination, spread, popup]);
+
+  useEffect(() => {
+    if (!animatedDestination) return;
+    const timer = window.setTimeout(() => {
+      setRevealedStamps(previous => [...previous, animatedDestination]);
+      setAnimatedDestination("");
+    }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 50 : 3300);
+    return () => window.clearTimeout(timer);
+  }, [animatedDestination]);
+
   // Cancel photograph requests when leaving
   // the passport or changing accounts.
 
@@ -606,7 +687,7 @@ function PassportBook({ onClose }) {
     method = "button"
   ) => {
 
-    if (isOpening) return;
+    if (isOpening || isCelebrating) return;
 
     const nextSpread = Math.max(
       0,
@@ -1127,7 +1208,7 @@ function PassportBook({ onClose }) {
 
           <strong dir="ltr">
 
-            {collectedCount ?? "—"} / 35
+            {formatPassportDigits(`${collectedCount ?? "—"} / 35`, isArabic)}
 
           </strong>
 
@@ -1219,6 +1300,8 @@ function PassportBook({ onClose }) {
                   collectedDestinations.has(name)
                 }
                 dataAvailable={dataAvailable}
+                animate={animatedDestination === name}
+                pending={pendingStamps.includes(name) && animatedDestination !== name}
               />
 
             ))}
@@ -1256,6 +1339,8 @@ function PassportBook({ onClose }) {
                     collectedDestinations.has(name)
                   }
                   dataAvailable={dataAvailable}
+                  animate={animatedDestination === name}
+                pending={pendingStamps.includes(name) && animatedDestination !== name}
                 />
 
               ))}
@@ -1354,7 +1439,7 @@ function PassportBook({ onClose }) {
 
           <strong dir="ltr">
 
-            {governorateCount ?? "—"} / 27
+            {formatPassportDigits(`${governorateCount ?? "—"} / 27`, isArabic)}
 
           </strong>
 
@@ -1427,7 +1512,7 @@ function PassportBook({ onClose }) {
 
           <div className="passport-future-destination">
 
-            <span>02</span>
+            <span>{formatPassportDigits("02", isArabic)}</span>
 
             <h3>
 
@@ -1449,7 +1534,7 @@ function PassportBook({ onClose }) {
 
           <div className="passport-future-destination">
 
-            <span>03</span>
+            <span>{formatPassportDigits("03", isArabic)}</span>
 
             <h3>
 
@@ -1532,7 +1617,7 @@ function PassportBook({ onClose }) {
 
   return (
 
-    <main className={`personal-passport-page ${goldenUnlocked ? "passport-golden-edition" : ""}`}>
+    <main ref={bookRoot} className={`personal-passport-page ${goldenUnlocked ? "passport-golden-edition" : ""}${popup ? " passport-celebration-book" : ""}`}>
 
       {isGoldenPreview && (
         <p className="golden-preview-notice">
@@ -1542,6 +1627,12 @@ function PassportBook({ onClose }) {
         </p>
       )}
 
+      {popup && <p className="passport-popup-progress" role="status">{loading
+        ? (isArabic ? "جارٍ تحميل جواز سفرك…" : "Loading your passport…")
+        : loadError ? (isArabic ? "تعذر تحميل جواز السفر" : "Could not load passport")
+        : isCelebrating || isOpening ? (isArabic ? "لحظة لختم رحلتك…" : "A new chapter is being stamped…")
+        : newStampDestinations.length ? (isArabic ? "تمت إضافة الختم إلى جواز سفرك!" : "Your stamp is in your passport!")
+        : (isArabic ? "تم التبادل بنجاح. هذه الوجهة موجودة في جواز سفرك بالفعل." : "Exchange complete. No new stamp was awarded for this exchange.")}</p>}
       <div className="personal-passport-heading">
 
         <p className="editorial-eyebrow">
@@ -1612,13 +1703,13 @@ function PassportBook({ onClose }) {
             renderSpread={renderSpread}
             onTurn={turnPage}
             isArabic={isArabic}
-            isOpening={isOpening}
+            isOpening={isOpening || isCelebrating || popup}
           >
 
             <div
               key={spread}
               className={
-                `passport-book-spread turn-${turnDirection}`
+                `passport-book-spread turn-${turnDirection}${["governorates", "special"].includes(passportSpreads[spread]?.type) ? " passport-stamp-spread" : ""}`
               }
               aria-hidden={isOpening}
               ref={(element) => {
@@ -1748,7 +1839,7 @@ function PassportBook({ onClose }) {
             <button
               type="button"
               className="passport-turn-button"
-              disabled={spread === 0}
+              disabled={spread === 0 || isCelebrating}
               onClick={() => turnPage(-1)}
               aria-label={
                 isArabic
@@ -1775,15 +1866,15 @@ function PassportBook({ onClose }) {
 
               <strong dir="ltr">
 
-                {String(leftPage).padStart(2, "0")}
+                {formatPassportDigits(String(leftPage).padStart(2, "0"), isArabic)}
                 {" — "}
-                {String(rightPage).padStart(2, "0")}
+                {formatPassportDigits(String(rightPage).padStart(2, "0"), isArabic)}
 
               </strong>
 
               <small dir="ltr">
 
-                {spread + 1} / {totalSpreads}
+                {formatPassportDigits(`${spread + 1} / ${totalSpreads}`, isArabic)}
 
               </small>
 
@@ -1794,7 +1885,7 @@ function PassportBook({ onClose }) {
               type="button"
               className="passport-turn-button"
               disabled={
-                spread === totalSpreads - 1
+                spread === totalSpreads - 1 || isCelebrating
               }
               onClick={() => turnPage(1)}
               aria-label={
@@ -1931,7 +2022,7 @@ function PassportBook({ onClose }) {
       )}
 
     
-      {!isOpening && (
+      {!isOpening && !popup && (
         <EgyptJourneyMap
           collectedDestinations={Array.from(collectedDestinations)}
           dataAvailable={dataAvailable}

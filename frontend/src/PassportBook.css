@@ -1325,3 +1325,123 @@ html[dir="rtl"]
   }
 
 }
+
+/* =========================================
+   STAMP DIRECTLY ON THE REAL PASSPORT PAGE
+   ========================================= */
+
+.passport-destination-art {
+  position: relative;
+  width: 100%;
+  max-width: 145px;
+  aspect-ratio: 160 / 145;
+  margin: 0 auto;
+}
+
+.passport-destination-art .passport-mini-stamp {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+}
+
+.passport-destination-slot--stamping {
+  z-index: 2;
+  border-color: var(--destination-color) !important;
+  box-shadow: 0 0 0 3px rgba(213, 163, 76, 0.18);
+}
+
+.passport-mini-stamp--stamping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: passportPageInkReveal 2.8s ease-out 0.25s both;
+}
+
+.passport-destination-stamper {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.passport-destination-stamper-tool {
+  transform-box: view-box;
+  transform-origin: 80px 72px;
+  animation: passportPageStamperPress 2.8s cubic-bezier(.22, .75, .2, 1) 0.25s both;
+  filter: drop-shadow(0 3px 3px rgba(35, 25, 15, 0.22));
+}
+
+@keyframes passportPageStamperPress {
+  0% {
+    transform: translateY(-48px) rotate(-8deg);
+    opacity: 1;
+  }
+
+  36% {
+    transform: translateY(-18px) rotate(-3deg);
+    opacity: 1;
+  }
+
+  49% {
+    transform: translateY(3px) rotate(1deg);
+    opacity: 1;
+  }
+
+  55% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+
+  66% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+
+  86% {
+    transform: translateY(-45px) rotate(-6deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-58px) rotate(-8deg);
+    opacity: 0;
+  }
+}
+
+@keyframes passportPageInkReveal {
+  0%, 45% {
+    opacity: 0.08;
+    transform: scale(0.88) rotate(-5deg);
+  }
+
+  52% {
+    opacity: 0.45;
+    transform: scale(0.98) rotate(1deg);
+  }
+
+  60% {
+    opacity: 1;
+    transform: scale(1.025) rotate(0deg);
+  }
+
+  70%, 100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .passport-destination-stamper {
+    display: none;
+  }
+
+  .passport-mini-stamp--stamping {
+    animation: none;
+    opacity: 1 !important;
+    transform: none;
+  }
+}

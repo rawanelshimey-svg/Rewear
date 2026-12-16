@@ -258,4 +258,34 @@ router.put("/", protect, async (req, res) => {
 
 });
 
+// Public member profile. Explicit field allowlists keep private records out of the response.
+router.get("/public/:userId", async (req, res) => {
+  const { userId } = req.params;
+  if (!/^[a-f0-9]{24}$/i.test(userId)) {
+    return res.status(400).json({ message: "Invalid member ID" });
+  }
+  try {
+    const Clothing = require("../models/Clothing");
+    const Review = require("../models/Review");
+    const SwapRequest = require("../models/SwapRequest");
+    const user = await User.findById(userId).select("_id name bio profilePicture").lean();
+    if (!user) return res.status(404).json({ message: "Member not found" });
+    const [listings, reviews, completedSwaps] = await Promise.all([
+      Clothing.find({ owner: userId, availability: true, privateOffer: { $ne: true } })
+        .select("_id description descriptionLanguage descriptionTranslations category size style condition image")
+        .sort({ createdAt: -1 }).lean(),
+      Review.find({ reviewedUser: userId })
+        .select("_id reviewer rating comment createdAt")
+        .populate("reviewer", "_id name profilePicture")
+        .sort({ createdAt: -1 }).lean(),
+      SwapRequest.countDocuments({ status: "completed", $or: [{ requester: userId }, { receiver: userId }] })
+    ]);
+    // Never return private wardrobes, email, password, swap IDs, or account settings.
+    return res.json({ user, listings, reviews, completedSwaps });
+  } catch (error) {
+    console.error("Public profile error:", error.message);
+    return res.status(500).json({ message: "Could not load member profile" });
+  }
+});
+
 module.exports = router;

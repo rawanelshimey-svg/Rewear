@@ -1,4 +1,6 @@
-
+import { API_BASE as REWEAR_API_BASE } from "./apiConfig";
+import { case3Api } from "./case3Api";
+import SendSwapRequest from "./SendSwapRequest";
 import React, { useState, useEffect } from "react";
 
 import {
@@ -12,20 +14,27 @@ import {
 } from "react-router-dom";
 
 import Profile from "./Profile";
+import PublicProfile from "./PublicProfile";
 import EditProfile from "./EditProfile";
 import Clothing from "./Clothing";
+import SwipeToSwap from "./SwipeToSwap";
 import StampPreview from "./StampPreview";
 import Exchanges from "./Exchanges";
 import LanguageSwitcher from "./LanguageSwitcher";
-import PassportCover from "./PassportCover";
+import NotificationCenter from "./NotificationCenter";
 import PassportBook from "./PassportBook";
+import PassportStampPopup from "./PassportStampPopup";
 
 import { useLanguage } from "./LanguageContext";
 import { translations } from "./translations";
 import Wishlist from "./Wishlist";
+import SaveToCollectionPrompt from "./SaveToCollectionPrompt";
 
 import "./App.css";
 import "./ExperienceLayout.css";
+import "./HomeRedesign.css";
+import campaignRack from "./rewear-campaign-rack.webp";
+import campaignFolded from "./rewear-campaign-folded.webp";
 
 
 // ==========================================
@@ -46,6 +55,9 @@ function NavIcon({ name }) {
         <circle cx="12" cy="12" r="9" />
         <path d="m16 8-2.5 5.5L8 16l2.5-5.5L16 8Z" />
       </>
+    ),
+    wishlist: (
+      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z" />
     ),
 
     swap: (
@@ -128,24 +140,6 @@ function Navigation() {
     localStorage.getItem("token")
   );
 
-  let accountName = t.profile;
-
-  if (loggedIn) {
-    try {
-      const account = JSON.parse(
-        localStorage.getItem("user") || "null"
-      );
-
-      const fullName = account?.name || account?.fullName;
-
-      if (typeof fullName === "string" && fullName.trim()) {
-        accountName = fullName.trim().split(/\s+/)[0];
-      }
-    } catch {
-      accountName = t.profile;
-    }
-  }
-
   useEffect(() => {
     setMenuOpen(false);
   }, [location.pathname]);
@@ -179,66 +173,112 @@ function Navigation() {
       icon: "explore"
     },
     {
-      to: "/exchanges",
-      label: t.exchanges,
-      icon: "swap"
-    },
-    {
-      to: "/passport",
-      label: t.myPassport || t.passport,
-      icon: "passport"
-    },
-    {
       to: "/profile",
       label: t.profile,
       icon: "profile"
+    },
+    {
+      to: "/wishlist",
+      label: isArabic ? "المفضلة" : "Wishlist",
+      icon: "wishlist"
     }
+  ];
+
+  const shopCategories = [
+    { value: "Outerwear", label: isArabic ? "ملابس خارجية" : "Outerwear" },
+    { value: "Tops", label: isArabic ? "ملابس علوية" : "Tops" },
+    { value: "Dresses", label: isArabic ? "فساتين" : "Dresses" },
+    { value: "Bottoms", label: isArabic ? "ملابس سفلية" : "Bottoms" },
+    { value: "Shoes", label: isArabic ? "أحذية" : "Shoes" },
+    { value: "Accessories", label: isArabic ? "إكسسوارات" : "Accessories" }
   ];
 
   return (
     <>
       <header className="rewear-header">
 
-        <button
-          type="button"
-          className="mobile-menu-button"
-          aria-label={
-            isArabic
-              ? "القائمة الرئيسية"
-              : "Main menu"
-          }
-          aria-expanded={menuOpen}
-          aria-controls={
-            menuOpen ? "mobile-menu" : undefined
-          }
-          onClick={() =>
-            setMenuOpen((previous) => !previous)
-          }
-        >
-          <NavIcon
-            name={menuOpen ? "close" : "menu"}
-          />
-        </button>
+        <div className="mobile-brand-group">
+          <button
+            type="button"
+            className="mobile-menu-button"
+            aria-label={
+              isArabic
+                ? "القائمة الرئيسية"
+                : "Main menu"
+            }
+            aria-expanded={menuOpen}
+            aria-controls={
+              menuOpen ? "mobile-menu" : undefined
+            }
+            onClick={() =>
+              setMenuOpen((previous) => !previous)
+            }
+          >
+            <NavIcon
+              name={menuOpen ? "close" : "menu"}
+            />
+          </button>
 
-        <Link
-          to="/"
-          className="rewear-logo"
-          dir="ltr"
-          onClick={() => setMenuOpen(false)}
-        >
-          ReWear<span>.</span>
-        </Link>
+          <Link
+            to="/"
+            className="rewear-logo"
+            dir="ltr"
+            onClick={() => setMenuOpen(false)}
+          >
+            ReWear<span>.</span>
+          </Link>
+        </div>
 
         <nav className="desktop-navigation">
 
           {navigation.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.to === "/"}
-            >
-              {item.label}
-            </NavLink>
+            item.icon === "explore" ? (
+              <div className="desktop-explore-dropdown" key={item.to}>
+                <NavLink
+                  to={item.to}
+                  className={({ isActive }) => isActive ? "active" : ""}
+                >
+                  {item.label}
+                  <span className="desktop-explore-chevron" aria-hidden="true">⌄</span>
+                </NavLink>
+
+                <div className="desktop-explore-menu">
+                  <p>{isArabic ? "تسوّق حسب الفئة" : "SHOP BY CATEGORY"}</p>
+                  {shopCategories.map((category) => (
+                    <Link
+                      key={category.value}
+                      to={`/clothing?category=${encodeURIComponent(category.value)}`}
+                    >
+                      {category.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.to === "/"}
+                className={({ isActive }) => [
+                  item.icon === "wishlist" ? "wishlist-nav-link" : "",
+                  isActive ? "active" : ""
+                ].filter(Boolean).join(" ")}
+                aria-label={
+                  item.icon === "wishlist"
+                    ? (isArabic ? "المفضلة" : "Wishlist")
+                    : undefined
+                }
+                title={
+                  item.icon === "wishlist"
+                    ? (isArabic ? "المفضلة" : "Wishlist")
+                    : undefined
+                }
+              >
+                {item.icon === "wishlist"
+                  ? <NavIcon name="wishlist" />
+                  : item.label}
+              </NavLink>
+            )
           ))}
 
         </nav>
@@ -246,11 +286,22 @@ function Navigation() {
         <div className="header-actions">
 
           <Link
-            to={loggedIn ? "/profile" : "/login"}
-            className="desktop-login"
+            to="/wishlist"
+            className="mobile-wishlist-link"
+            aria-label={isArabic ? "المفضلة" : "Wishlist"}
+            title={isArabic ? "المفضلة" : "Wishlist"}
+            onClick={() => setMenuOpen(false)}
           >
-            {loggedIn ? accountName : t.login}
+            <NavIcon name="wishlist" />
           </Link>
+
+          {loggedIn && <NotificationCenter />}
+
+          {!loggedIn && (
+            <Link to="/login" className="desktop-login">
+              {t.login}
+            </Link>
+          )}
 
           <LanguageSwitcher />
 
@@ -262,19 +313,37 @@ function Navigation() {
         <nav
           id="mobile-menu"
           className="mobile-menu-panel"
+          aria-label={isArabic ? "القائمة الرئيسية" : "Main menu"}
         >
-
           {navigation.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               end={item.to === "/"}
               onClick={() => setMenuOpen(false)}
+              className={({ isActive }) => [
+                item.icon === "wishlist" ? "wishlist-nav-link" : "",
+                isActive ? "active" : ""
+              ].filter(Boolean).join(" ")}
             >
               <NavIcon name={item.icon} />
               <span>{item.label}</span>
             </NavLink>
           ))}
+
+          <div className="mobile-menu-categories">
+            <p>{isArabic ? "تسوّق حسب الفئة" : "SHOP BY CATEGORY"}</p>
+            {shopCategories.map((category) => (
+              <Link
+                key={category.value}
+                to={`/clothing?category=${encodeURIComponent(category.value)}`}
+                onClick={() => setMenuOpen(false)}
+              >
+                <span>{category.label}</span>
+                <NavIcon name="arrow" />
+              </Link>
+            ))}
+          </div>
 
           {loggedIn ? (
             <Link
@@ -304,7 +373,6 @@ function Navigation() {
               </Link>
             </>
           )}
-
         </nav>
       )}
     </>
@@ -318,325 +386,340 @@ function Navigation() {
 
 function Home() {
   const { language } = useLanguage();
-  const t = translations[language];
   const isArabic = language === "ar";
-
   const navigate = useNavigate();
+  const token = localStorage.getItem("token");
 
-  const openPassport = () => {
-    navigate("/passport");
+  const [items, setItems] = useState([]);
+  const [savedItems, setSavedItems] = useState([]);
+  const [loadingItems, setLoadingItems] = useState(true);
+  const [savingId, setSavingId] = useState("");
+  const [wishlistMessage, setWishlistMessage] = useState("");
+  const [collectionPromptItem, setCollectionPromptItem] = useState(null);
+
+  const clothingEndpoint = `${REWEAR_API_BASE.replace(/\/+$/, "")}/clothing`;
+
+  useEffect(() => {
+    let active = true;
+
+    const loadHomepageData = async () => {
+      try {
+        const response = await fetch(clothingEndpoint);
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error("Could not load clothing.");
+        }
+
+        if (active && Array.isArray(data)) {
+          const newestFirst = [...data].sort((a, b) => {
+            const dateA = new Date(a.createdAt || a.created_at || 0).getTime();
+            const dateB = new Date(b.createdAt || b.created_at || 0).getTime();
+            return dateB - dateA;
+          });
+
+          setItems(newestFirst.slice(0, 4));
+        }
+      } catch (error) {
+        console.error("Homepage clothing could not be loaded:", error);
+      } finally {
+        if (active) setLoadingItems(false);
+      }
+
+      if (token) {
+        try {
+          const saved = await case3Api("/wishlist");
+          if (active) {
+            setSavedItems(Array.isArray(saved) ? saved : []);
+          }
+        } catch (error) {
+          console.error("Homepage wishlist could not be loaded:", error);
+        }
+      } else if (active) {
+        setSavedItems([]);
+      }
+    };
+
+    loadHomepageData();
+
+    return () => {
+      active = false;
+    };
+  }, [clothingEndpoint, token]);
+
+  const isSaved = (item) => savedItems.some((entry) => {
+    const savedClothingId = entry.clothing?._id || entry.clothing;
+    return String(savedClothingId) === String(item._id);
+  });
+
+  const toggleSaved = async (item) => {
+    if (!token) {
+      navigate("/login");
+      return;
+    }
+
+    setSavingId(String(item._id));
+    setWishlistMessage("");
+
+    try {
+      const existing = savedItems.find((entry) => {
+        const savedClothingId = entry.clothing?._id || entry.clothing;
+        return String(savedClothingId) === String(item._id);
+      });
+
+      if (existing) {
+        await case3Api(`/wishlist/${existing._id}`, "DELETE");
+        setWishlistMessage(
+          isArabic ? "تمت الإزالة من المفضلة." : "Removed from your wishlist."
+        );
+      } else {
+        await case3Api("/wishlist", "POST", { clothing: item._id });
+        setWishlistMessage(
+          isArabic ? "تمت الإضافة إلى المفضلة." : "Added to your wishlist."
+        );
+        setCollectionPromptItem(item);
+      }
+
+      const refreshed = await case3Api("/wishlist");
+      setSavedItems(Array.isArray(refreshed) ? refreshed : []);
+    } catch (error) {
+      console.error("Wishlist update failed:", error);
+      setWishlistMessage(
+        isArabic ? "تعذر تحديث المفضلة. حاول مرة أخرى." : "Could not update your wishlist. Please try again."
+      );
+    } finally {
+      setSavingId("");
+    }
   };
 
+  const categoryLabels = {
+    Tops: isArabic ? "ملابس علوية" : "Tops",
+    Bottoms: isArabic ? "ملابس سفلية" : "Bottoms",
+    Dresses: isArabic ? "فساتين" : "Dresses",
+    Outerwear: isArabic ? "ملابس خارجية" : "Outerwear",
+    Shoes: isArabic ? "أحذية" : "Shoes",
+    Accessories: isArabic ? "إكسسوارات" : "Accessories"
+  };
+
+  const conditionLabels = {
+    New: isArabic ? "جديدة" : "New",
+    "Like New": isArabic ? "كالجديدة" : "Like New",
+    Good: isArabic ? "حالة جيدة" : "Good",
+    Fair: isArabic ? "حالة مقبولة" : "Fair"
+  };
+
+
+  const renderImage = (item, className, altText) => (
+    <div className={className}>
+      {item?.image ? (
+        <img
+          src={item.image}
+          alt={altText || item.description || "ReWear clothing"}
+          loading="lazy"
+          onError={(event) => {
+            event.currentTarget.style.display = "none";
+            event.currentTarget.parentElement?.classList.add("rw-image-missing");
+          }}
+        />
+      ) : null}
+      <span className="rw-image-fallback" aria-hidden="true">ReWear.</span>
+    </div>
+  );
+
   return (
-    <main className="rewear-home">
-
-      {/* HERO SECTION */}
-
-      <section className="home-hero">
-
-        <div className="hero-content">
-
-          <p className="editorial-eyebrow">
-            {isArabic
-              ? "عالم جديد من الأزياء المستدامة"
-              : "THE NEW ERA OF CIRCULAR FASHION"}
+    <main className="rewear-home rw-home" dir={isArabic ? "rtl" : "ltr"}>
+      {/* EDITORIAL HERO */}
+      <section className="rw-hero">
+        <div className="rw-hero-copy">
+          <p className="rw-eyebrow">
+            {isArabic ? "ملابس مستعملة. خيارك الأول." : "SECOND-HAND. FIRST CHOICE."}
           </p>
 
-          <h1 className="hero-title">
-
+          <h1>
             {isArabic ? (
               <>
-                <span className="hero-first-line">
-                  لكل قطعة
-                </span>
-
-                <em>
-                  رحلة<span className="hero-period">.</span>
-                </em>
+                <span>لكل قطعة</span>
+                <em>رحلة.</em>
               </>
             ) : (
               <>
-                <span className="hero-first-line">
-                  Every Piece
-                </span>
-
-                <em>
-                  Has a Journey<span className="hero-period">.</span>
-                </em>
+                <span>Every Piece</span>
+                <em>Has a Journey.</em>
               </>
             )}
-
           </h1>
 
-          <p className="hero-description">
+          <p className="rw-hero-description">
             {isArabic
-              ? "اكتشف أزياء جديدة، وشارك خزانة ملابسك، وامنح كل قطعة فرصة لبدء قصة جديدة."
-              : "Discover new styles, exchange your wardrobe and give every garment the chance to begin another story."}
+              ? "اكتشف قطعاً مميزة، وامنح ملابسك حياة جديدة من خلال التبادل. أزياء أجمل، واستهلاك أذكى."
+              : "Discover one-of-a-kind pieces and give your wardrobe a new story. Find something you love, then pass something on."}
           </p>
 
-          <div className="hero-actions">
-
-            <Link
-              to="/clothing"
-              className="editorial-button primary"
-            >
-              {isArabic
-                ? "ابدأ رحلتك"
-                : "Start your journey"}
-
+          <div className="rw-hero-actions">
+            <Link to="/swipe" className="rw-button rw-button-primary">
+              {isArabic ? "ابدأ رحلتك" : "Start your journey"}
               <NavIcon name="arrow" />
-
             </Link>
-
+            <Link to="/clothing" className="rw-button rw-button-secondary">
+              {isArabic ? "أضف قطعة" : "List a piece"}
+            </Link>
           </div>
 
-          <div className="hero-edition">
+          <div className="rw-hero-footnote">
+            <span>REWEAR / EGYPT</span>
+            <span>{isArabic ? "أزياء لها قصة أخرى" : "PRE-LOVED. RE-LOVED."}</span>
+          </div>
+        </div>
 
+        <div className="rw-hero-gallery" aria-label={isArabic ? "قطع من ريوير" : "ReWear clothing highlights"}>
+          <div className="rw-hero-photo rw-hero-photo-main">
+            <img src={campaignRack} alt={isArabic ? "مجموعة ملابس بألوان دافئة على حامل" : "Editorial clothing rack with leather, knitwear and a trench coat"} fetchPriority="high" decoding="async" />
+          </div>
+          <div className="rw-hero-gallery-side">
+            <div className="rw-hero-photo rw-hero-photo-small">
+              <img src={campaignFolded} alt={isArabic ? "جينز وملابس محبوكة مطوية" : "Folded denim and cream and burgundy knitwear"} decoding="async" />
+            </div>
+            <div className="rw-gallery-note" dir={isArabic ? "rtl" : "ltr"}>
+              <span>01 / 06</span>
+              <p>{isArabic ? "أسلوبك. قصتك. اختيارك." : "Your style. Your story. Your choice."}</p>
+            </div>
+          </div>
+          <span className="rw-gallery-caption">{isArabic ? "خزانة ملابس أكثر وعياً" : "A MORE CONSIDERED WARDROBE"}</span>
+        </div>
+      </section>
+
+      {/* NEW ARRIVALS */}
+      <section className="rw-arrivals" id="new-arrivals">
+        <div className="rw-section-heading">
+          <div>
+            <p className="rw-eyebrow">{isArabic ? "قطع تستحق اكتشافها" : "FRESH FINDS"}</p>
+            <h2>{isArabic ? "وصلت حديثاً" : "New Arrivals"}</h2>
+          </div>
+          <Link to="/clothing" className="rw-text-link">
+            {isArabic ? "عرض كل القطع" : "View all pieces"}
+            <NavIcon name="arrow" />
+          </Link>
+        </div>
+
+        {wishlistMessage && (
+          <p className="rw-wishlist-message" role="status">{wishlistMessage}</p>
+        )}
+
+        {loadingItems ? (
+          <div className="rw-product-grid" aria-label={isArabic ? "جارٍ تحميل القطع" : "Loading pieces"}>
+            {[1, 2, 3, 4].map((number) => (
+              <div className="rw-product-skeleton" key={number} />
+            ))}
+          </div>
+        ) : items.length > 0 ? (
+          <div className="rw-product-grid">
+            {items.map((item) => {
+              const saved = isSaved(item);
+              const category = categoryLabels[item.category] || item.category || (isArabic ? "قطعة أزياء" : "Fashion piece");
+              const condition = conditionLabels[item.condition] || item.condition || "";
+
+              return (
+                <article className="rw-product-card" key={item._id}>
+                  <div className="rw-product-image-wrap">
+                    {renderImage(item, "rw-product-image", item.description)}
+                    <span className="rw-product-label">
+                      {isArabic ? "قطعة مميزة" : "PRE-LOVED FIND"}
+                    </span>
+                    <button
+                      type="button"
+                      className={`rw-heart-button${saved ? " is-saved" : ""}`}
+                      aria-label={saved ? (isArabic ? "إزالة من المفضلة" : "Remove from wishlist") : (isArabic ? "أضف إلى المفضلة" : "Add to wishlist")}
+                      aria-pressed={saved}
+                      disabled={savingId === String(item._id)}
+                      onClick={() => toggleSaved(item)}
+                    >
+                      <NavIcon name="wishlist" />
+                    </button>
+                  </div>
+
+                  <div className="rw-product-details">
+                    <p className="rw-product-category">{category}</p>
+                    <h3 dir="auto">{item.description || (isArabic ? "قطعة بدون وصف" : "Untitled piece")}</h3>
+                    <div className="rw-product-meta">
+                      <span>{isArabic ? "المقاس" : "Size"}: <bdi>{item.size || "—"}</bdi></span>
+                      {condition && <span>{condition}</span>}
+                    </div>
+                    <Link to="/clothing" className="rw-product-link">
+                      {isArabic ? "اكتشف القطعة" : "Discover piece"}
+                      <NavIcon name="arrow" />
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="rw-empty-arrivals">
+            <p>{isArabic ? "لا توجد قطع جديدة حالياً. كن أول من يضيف قطعة!" : "No pieces have been listed yet. Be the first to share something."}</p>
+            <Link to="/clothing" className="rw-button rw-button-primary">
+              {isArabic ? "أضف أول قطعة" : "List the first piece"}
+              <NavIcon name="arrow" />
+            </Link>
+          </div>
+        )}
+      </section>
+
+
+      {/* HOW REWEAR WORKS */}
+      <section className="rw-how-it-works">
+        <div className="rw-how-heading">
+          <p className="rw-eyebrow">{isArabic ? "طريقة بسيطة لتجديد خزانة ملابسك" : "A BETTER WAY TO REFRESH YOUR WARDROBE"}</p>
+          <h2>{isArabic ? "ثلاث خطوات. قصة جديدة." : "Three steps. A new story."}</h2>
+          <p>{isArabic ? "اكتشف، تبادل، وامنح القطع فرصة أخرى." : "Discover pieces, exchange what you own, and keep good clothes in circulation."}</p>
+        </div>
+
+        <div className="rw-steps-grid">
+          <article className="rw-step">
             <span>01</span>
-
-            <p>
-              {isArabic
-                ? "الفصل الأول — مصر"
-                : "CHAPTER 01 — EGYPT"}
-            </p>
-
-          </div>
-
+            <h3>{isArabic ? "اكتشف" : "Discover"}</h3>
+            <p>{isArabic ? "تصفّح قطعاً اختارها أشخاص مثلك." : "Browse unique pieces shared by the community."}</p>
+          </article>
+          <article className="rw-step">
+            <span>02</span>
+            <h3>{isArabic ? "اطلب التبادل" : "Request a swap"}</h3>
+            <p>{isArabic ? "اختر قطعة وأرسل طلب تبادل لصاحبها." : "Find a piece you love and send its owner a swap request."}</p>
+          </article>
+          <article className="rw-step">
+            <span>03</span>
+            <h3>{isArabic ? "ابدأ قصة جديدة" : "Pass it on"}</h3>
+            <p>{isArabic ? "أكمل التبادل وامنح ملابسك حياة جديدة." : "Complete your exchange and give clothing another life."}</p>
+          </article>
         </div>
-
-        <div className="hero-visual">
-
-          <div className="editorial-image-placeholder">
-
-            <span className="visual-edition">
-              REWEAR / VOL. 01
-            </span>
-
-            <div className="visual-monogram">
-              R.
-            </div>
-
-            <span className="visual-caption">
-              {isArabic
-                ? "لكل قطعة رحلة."
-                : "EVERY PIECE HAS A JOURNEY."}
-            </span>
-
-          </div>
-
+        <div className="rw-exchange-shortcut">
+          <Link to="/exchanges" className="rw-text-link">
+            {isArabic ? "تبادلاتي" : "My Exchanges"}
+            <NavIcon name="arrow" />
+          </Link>
         </div>
-
       </section>
 
-
-      {/* DISCOVERY STRIP */}
-
-      <section className="journey-strip">
-
-        <div>
-
-          <strong>27</strong>
-
-          <span>
-            {isArabic
-              ? "محافظة مصرية"
-              : "Egyptian Governorates"}
-          </span>
-
+      {/* SMALLER FASHION PASSPORT FEATURE */}
+      <section className="rw-passport-promo" id="rewear-experience">
+        <div className="rw-passport-mark" aria-hidden="true">
+          <span>RW</span>
+          <small>FASHION PASSPORT</small>
         </div>
-
-        <div>
-
-          <strong>35</strong>
-
-          <span>
-            {isArabic
-              ? "ختماً قابلاً للجمع"
-              : "Collectible Stamps"}
-          </span>
-
+        <div className="rw-passport-copy">
+          <p className="rw-eyebrow">{isArabic ? "كل تبادل يترك أثراً" : "COLLECT THE MOMENTS"}</p>
+          <h2>{isArabic ? "رحلتك تستحق أن تُحفظ." : "Your journey, collected."}</h2>
+          <p>{isArabic ? "اجمع أختام رحلتك مع ريوير واكتشف وجهات مصر من خلال كل تبادل." : "Collect stamps as you exchange, and discover the places and stories that make Egypt unique."}</p>
+          <Link to="/passport" className="rw-text-link">
+            {isArabic ? "اكتشف جواز السفر" : "Explore the Fashion Passport"}
+            <NavIcon name="arrow" />
+          </Link>
         </div>
-
-        <div>
-
-          <strong>∞</strong>
-
-          <span>
-            {isArabic
-              ? "قصص بلا حدود"
-              : "Endless Stories"}
-          </span>
-
-        </div>
-
       </section>
 
-
-      {/* REWEAR EXPERIENCE */}
-
-      <section
-        id="rewear-experience"
-        className="home-experiences"
-        style={{ scrollMarginTop: "90px" }}
-      >
-
-        <p className="editorial-eyebrow">
-          {isArabic
-            ? "اكتشف عالم ريوير"
-            : "THE REWEAR EXPERIENCE"}
-        </p>
-
-        <h2>
-          {isArabic
-            ? "اكتشف فصلك القادم."
-            : "Discover your next chapter."}
-        </h2>
-
-        <div className="experience-grid experience-layout">
-
-          {/* 01 AND 02 — COMPACT CARDS */}
-
-          <div className="experience-card-stack">
-
-            {/* MY WARDROBE */}
-
-            <Link
-              to="/clothing"
-              className="experience-card wardrobe-card"
-            >
-
-              <span className="experience-number">
-                01
-              </span>
-
-              <NavIcon name="wardrobe" />
-
-              <h3>{t.wardrobe}</h3>
-
-              <p>
-                {isArabic
-                  ? "اكتشف قطعاً جديدة وأعد ابتكار أسلوبك."
-                  : "Discover new pieces and reinvent your personal style."}
-              </p>
-
-              <span className="experience-link">
-
-                {t.explore}
-
-                <NavIcon name="arrow" />
-
-              </span>
-
-            </Link>
-
-
-            {/* MY EXCHANGES */}
-
-            <Link
-              to="/exchanges"
-              className="experience-card exchange-card-home"
-            >
-
-              <span className="experience-number">
-                02
-              </span>
-
-              <NavIcon name="swap" />
-
-              <h3>{t.exchanges}</h3>
-
-              <p>
-                {isArabic
-                  ? "امنح ملابسك حياة جديدة من خلال التبادل."
-                  : "Give your clothes a new life through meaningful exchanges."}
-              </p>
-
-              <span className="experience-link">
-
-                {isArabic
-                  ? "ابدأ التبادل"
-                  : "Start swapping"}
-
-                <NavIcon name="arrow" />
-
-              </span>
-
-            </Link>
-
-          </div>
-
-
-          {/* 03 — FLOATING FASHION PASSPORT */}
-
-          <div className="experience-passport-feature">
-
-            <span
-              className="experience-passport-number"
-              aria-hidden="true"
-            >
-              03
-            </span>
-
-            <PassportCover onOpen={openPassport} />
-
-            <div className="experience-passport-caption">
-
-              <h3>
-                {isArabic
-                  ? "جواز سفر الموضة"
-                  : "Fashion Passport"}
-              </h3>
-
-              <p>
-                {isArabic
-                  ? "٣٥ وجهة. قصص بلا حدود."
-                  : "35 destinations. Endless stories."}
-              </p>
-
-              <span className="passport-action-hint">
-                {isArabic
-                  ? "اضغط على جواز السفر لفتحه"
-                  : "Tap the passport to open"}
-              </span>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </section>
-
-
-      {/* JOIN REWEAR */}
-
-      <section className="home-join">
-
-        <p className="editorial-eyebrow">
-          REWEAR
-        </p>
-
-        <h2>{t.brandStatement}</h2>
-
-        <p>
-          {isArabic
-            ? "انضم إلى مجتمع يمنح الموضة حياة جديدة."
-            : "Join a community giving fashion a second life."}
-        </p>
-
-        <Link
-          to={localStorage.getItem("token")
-            ? "/profile"
-            : "/register"}
-          className="editorial-button primary"
-        >
-          {localStorage.getItem("token")
-            ? t.profile
-            : t.createAccount}
-        </Link>
-
-      </section>
-
+      <SaveToCollectionPrompt
+        item={collectionPromptItem}
+        isArabic={isArabic}
+        onClose={() => setCollectionPromptItem(null)}
+      />
     </main>
   );
 }
@@ -648,13 +731,25 @@ function Home() {
 
 function PassportPage() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const [storedEntry, setStoredEntry] = useState(() => location.state || {});
+  // Accept a new completion even if the user is already viewing their passport.
+  const passportEntry = location.state || storedEntry;
 
-  const closePassport = () => {
-    navigate("/#rewear-experience");
-  };
+  useEffect(() => {
+    if (!location.state) return;
+    setStoredEntry(location.state);
+    navigate(location.pathname + location.search, { replace: true, state: null });
+  }, [location.state, location.pathname, location.search, navigate]);
 
   return (
-    <PassportBook onClose={closePassport} />
+    <PassportBook
+      key={passportEntry.exchangeId || passportEntry.highlightDestination || "ordinary-passport"}
+      onClose={() => navigate(passportEntry.exchangeId ? "/exchanges?tab=history" : "/#rewear-experience")}
+      highlightDestination={passportEntry.highlightDestination || ""}
+      animateStamp={passportEntry.stampAnimation === true}
+      exchangeId={passportEntry.exchangeId || ""}
+    />
   );
 }
 
@@ -684,7 +779,7 @@ function Register() {
 
     try {
       const response = await fetch(
-        "http://localhost:3000/api/auth/register",
+        `${REWEAR_API_BASE}/auth/register`,
         {
           method: "POST",
           headers: {
@@ -704,7 +799,7 @@ function Register() {
 
         try {
           const loginResponse = await fetch(
-            "http://localhost:3000/api/auth/login",
+            `${REWEAR_API_BASE}/auth/login`,
             {
               method: "POST",
               headers: {
@@ -899,10 +994,10 @@ function Login() {
   const [message, setMessage] = useState(
     location.state?.registered
       ? (
-          isArabic
-            ? "تم إنشاء حسابك. يرجى تسجيل الدخول."
-            : "Your account is ready. Please log in."
-        )
+        isArabic
+          ? "تم إنشاء حسابك. يرجى تسجيل الدخول."
+          : "Your account is ready. Please log in."
+      )
       : ""
   );
   const [loading, setLoading] = useState(false);
@@ -917,7 +1012,7 @@ function Login() {
 
     try {
       const response = await fetch(
-        "http://localhost:3000/api/auth/login",
+        `${REWEAR_API_BASE}/auth/login`,
         {
           method: "POST",
           headers: {
@@ -1164,6 +1259,7 @@ function App() {
 
       <ScrollToTop />
 
+      <PassportStampPopup />
       <Navigation />
 
       <div className="site-content">
@@ -1190,6 +1286,8 @@ function App() {
             element={<Profile />}
           />
 
+          <Route path="/member/:userId" element={<PublicProfile />} />
+
           <Route
             path="/edit-profile"
             element={<EditProfile />}
@@ -1198,6 +1296,11 @@ function App() {
           <Route
             path="/clothing"
             element={<Clothing />}
+          />
+
+          <Route
+            path="/swipe"
+            element={<SwipeToSwap />}
           />
 
           {/* CASE 3 - WISHLIST */}
@@ -1211,7 +1314,15 @@ function App() {
             path="/exchanges"
             element={<Exchanges />}
           />
+          <Route
+            path="/swap-request/:id"
+            element={<SendSwapRequest />}
+          />
 
+          <Route
+            path="/sent-requests"
+            element={<Exchanges />}
+          />
           {/* NEW INTERACTIVE FASHION PASSPORT */}
 
           <Route

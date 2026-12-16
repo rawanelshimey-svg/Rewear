@@ -1,0 +1,50 @@
+/* Scoped to the swap form; no global overrides. */
+.swap-page .private-offer-option{display:flex;align-items:center;gap:14px;padding:16px;margin:16px 0;border:1px solid #cbbd9e;border-radius:6px;background:#fbf8f0;color:#1c293d;cursor:pointer;text-align:start}
+.swap-page .private-offer-option.selected{border-color:#b89a56;background:#f1ead8}
+.swap-page .private-offer-option input[type=radio]{width:19px;height:19px;flex:0 0 19px;accent-color:#91383d;margin:0}
+.swap-page .private-offer-option strong,.swap-page .private-offer-option small{display:block}.swap-page .private-offer-option small{margin-top:5px;color:#666c76;line-height:1.45}
+.swap-page .private-offer-fields{min-width:0;margin:0 0 20px;padding:18px;border:1px solid #cbbd9e;border-radius:6px;text-align:start;background:#fbf8f0;color:#1c293d}
+.swap-page .private-offer-fields legend{font-weight:600;padding:0 8px}.swap-page .private-offer-fields p{font-size:.9em;color:#666c76;margin:0 0 12px}
+.swap-page .private-offer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.swap-page .private-offer-fields label{display:block;min-width:0;font-size:.95em}
+.swap-page .private-offer-fields input,.swap-page .private-offer-fields select{box-sizing:border-box;width:100%;min-width:0;min-height:44px;background:#fffdf7;border:1px solid #cbbd9e;border-radius:5px;padding:10px;color:#1c293d;font:inherit;margin:6px 0 12px}
+.swap-page .private-piece-label{color:#82704c;font-size:.82em;line-height:1.3}
+@media(max-width:480px){.swap-page .private-offer-grid{grid-template-columns:1fr;gap:0}.swap-page .private-offer-fields{padding:12px}}
+
+/* Quick offer picker: scoped to SendSwapRequest only. */
+.swap-page.quick-offer-page { text-align:start; min-width:0; box-sizing:border-box; }
+.swap-page.quick-offer-page .quick-wardrobe-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:12px; margin:16px 0 22px; }
+.swap-page.quick-offer-page button.quick-offer-tile { position:relative; display:flex; flex-direction:column; align-items:stretch; justify-content:flex-start; min-width:0; min-height:160px; padding:8px; gap:5px; margin:0; text-align:start; color:#1c293d; background:#fffdf7; border:1px solid #cbbd9e; border-radius:8px; font:inherit; box-shadow:none; overflow:hidden; }
+.swap-page.quick-offer-page button.quick-offer-tile:hover:not(:disabled), .swap-page.quick-offer-page button.quick-offer-tile.is-selected { border-color:#91383d; background:#f4eadf; }
+.swap-page.quick-offer-page button.quick-offer-tile.is-selected { box-shadow:inset 0 0 0 1px #91383d; }
+.swap-page.quick-offer-page .quick-offer-tile strong { font-size:.94rem; line-height:1.35; overflow-wrap:anywhere; }
+.swap-page.quick-offer-page .quick-offer-tile small { font-size:.76rem; line-height:1.3; color:#656b75; overflow-wrap:anywhere; }
+.swap-page.quick-offer-page .quick-tile-photo { position:relative; width:100%; aspect-ratio:4/3; background:#e9e0cf; border-radius:4px; overflow:hidden; }
+.swap-page.quick-offer-page .quick-tile-photo img { width:100%; height:100%; object-fit:cover; display:block; }
+.swap-page.quick-offer-page .quick-selected-mark { position:absolute; inset-block-start:5px; inset-inline-end:5px; display:grid; place-items:center; background:#91383d; color:white; width:24px; height:24px; border-radius:50%; }
+.swap-page.quick-offer-page button.quick-add-tile { align-items:center; justify-content:center; text-align:center; border-style:dashed; background:#f7f1e4; }
+.swap-page.quick-offer-page .quick-add-icon { display:grid; place-items:center; width:40px; height:40px; margin-bottom:5px; border:1px solid #b69a5e; border-radius:50%; color:#91383d; font-size:1.6rem; line-height:1; }
+.swap-page.quick-offer-page .quick-private-fields { min-width:0; margin:0 0 18px; padding:18px; border:1px solid #cbbd9e; border-radius:8px; background:#fbf8f0; }
+.swap-page.quick-offer-page .quick-private-fields legend { font-weight:600; padding:0 7px; color:#1c293d; }
+.swap-page.quick-offer-page .quick-hint { font-size:.85rem; line-height:1.45; color:#656b75; margin:0 0 14px; }
+.swap-page.quick-offer-page .quick-input-label { display:block; font-size:.92rem; color:#1c293d; font-weight:600; margin-bottom:7px; }
+.swap-page.quick-offer-page .quick-input-label input { display:block; width:100%; box-sizing:border-box; min-width:0; min-height:44px; margin:7px 0 14px; padding:10px 12px; color:#1c293d; background:#fffdf7; border:1px solid #cbbd9e; border-radius:6px; font:inherit; font-weight:400; }
+.swap-page.quick-offer-page .quick-choice-group { margin:14px 0; }
+.swap-page.quick-offer-page .quick-chips { display:flex; flex-wrap:wrap; gap:7px; }
+.swap-page.quick-offer-page button.quick-chip { min-width:42px; min-height:42px; width:auto; padding:8px 13px; margin:0; background:#fffdf7; color:#1c293d; border:1px solid #cbbd9e; border-radius:999px; font:inherit; font-size:.88rem; box-shadow:none; }
+.swap-page.quick-offer-page button.quick-chip:hover:not(:disabled) { background:#eee4d0; color:#1c293d; }
+.swap-page.quick-offer-page button.quick-chip[aria-pressed=true] { background:#1c293d; border-color:#1c293d; color:white; }
+.swap-page.quick-offer-page .quick-optional { margin:14px 0 0; padding:12px 0 0; border-top:1px solid #dfd4bc; }
+.swap-page.quick-offer-page .quick-optional summary { cursor:pointer; font-size:.9rem; color:#91383d; font-weight:500; }
+.swap-page.quick-offer-page .quick-optional[open] summary { margin-bottom:12px; }
+.swap-page.quick-offer-page .quick-message { margin-bottom:18px; }
+.swap-page.quick-offer-page button.quick-send { display:block; width:100%; max-width:440px; min-height:46px; margin:10px 0; background:#1c293d; color:white; border:1px solid #1c293d; border-radius:6px; }
+.swap-page.quick-offer-page button.quick-send:disabled { background:#e4ddce; color:#68645d; border-color:#d6cdb9; cursor:not-allowed; }
+.swap-page.quick-offer-page button.quick-back { background:transparent; color:#1c293d; border:1px solid #cbbd9e; border-radius:6px; margin:8px 0; }
+.swap-page.quick-offer-page button:focus-visible, .swap-page.quick-offer-page summary:focus-visible { outline:2px solid #91383d; outline-offset:3px; }
+@media(max-width:600px) { .swap-page.quick-offer-page .quick-wardrobe-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; } .swap-page.quick-offer-page .quick-private-fields { padding:12px; } .swap-page.quick-offer-page button.quick-offer-tile { min-height:140px; } .swap-page.quick-offer-page button.quick-chip { padding:8px 11px; } }
+
+/* Existing wardrobe only: keep the chooser compact and the empty state readable. */
+.swap-page.quick-offer-page .quick-empty-wardrobe { padding:18px; border:1px dashed #cbbd9e; border-radius:6px; color:#656b75; background:#fbf8f0; }
+.swap-page.quick-offer-page .quick-wardrobe-grid:empty { display:none; }
+.swap-page.quick-offer-page .quick-offer-tile .private-piece-label { color:#82704c; }

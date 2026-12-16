@@ -1,0 +1,251 @@
+/* ReWear exchange controls — scoped to My Exchanges only. */
+.exchanges-container {
+  --ex-ink: #1d293d;
+  --ex-gold: #b99a55;
+  --ex-line: #d3c7ac;
+  --ex-paper: #fbf9f1;
+  --ex-red: #91383d;
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+}
+
+/* Editorial tabs, rather than four large boxed buttons. */
+.exchanges-container .exchange-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 12px;
+  border-bottom: 1px solid var(--ex-line);
+  margin: 24px 0 28px;
+  padding: 0;
+  align-items: stretch;
+}
+.exchanges-container .exchange-tabs > button,
+.exchanges-container .exchange-tabs > button.active {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 48px;
+  margin: 0;
+  padding: 10px 6px 12px;
+  background: transparent;
+  color: var(--ex-ink);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  box-shadow: none;
+  font: inherit;
+  font-size: clamp(13px, 1.5vw, 16px);
+  font-weight: 500;
+  line-height: 1.35;
+  white-space: normal;
+  text-align: center;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transform: none;
+}
+.exchanges-container .exchange-tabs > button.active {
+  border-bottom-color: var(--ex-gold);
+  font-weight: 700;
+}
+.exchanges-container .exchange-tabs > button:hover {
+  color: var(--ex-red);
+  background: rgba(185, 154, 85, .07);
+}
+
+/* Destination confirmation: matched-height, spaced controls on desktop. */
+.exchanges-container .exchange-actions {
+  min-width: 0;
+  gap: 10px;
+}
+.exchanges-container .exchange-actions .exchange-location-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+  column-gap: 12px;
+  row-gap: 12px;
+  align-items: center;
+  box-sizing: border-box;
+  flex: 1 1 100%;
+  width: 100%;
+  min-width: 0;
+  padding: clamp(15px, 3vw, 24px);
+  background: var(--ex-paper);
+  border: 1px solid var(--ex-line);
+  border-radius: 8px;
+}
+.exchanges-container .exchange-location-panel > h3,
+.exchanges-container .exchange-location-panel > p {
+  grid-column: 1 / -1;
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.exchanges-container .exchange-location-panel > h3 {
+  color: var(--ex-ink);
+  line-height: 1.3;
+}
+.exchanges-container .exchange-location-panel > .exchange-location-select {
+  grid-column: 1;
+  grid-row: 3;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 48px;
+  height: 48px;
+  margin: 0;
+  padding: 0 14px;
+  color: var(--ex-ink);
+  background: var(--ex-paper);
+  border: 1px solid var(--ex-line);
+  border-radius: 6px;
+  font: inherit;
+  font-size: 16px;
+  appearance: auto;
+}
+.exchanges-container .exchange-actions .exchange-location-panel > .complete-button {
+  grid-column: 2;
+  grid-row: 3;
+  align-self: stretch;
+  min-width: 0;
+  min-height: 48px;
+  margin: 0;
+  padding: 10px 20px;
+  color: #fffdf7;
+  background: var(--ex-ink);
+  border: 1px solid var(--ex-ink);
+  border-radius: 6px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  box-shadow: none;
+  white-space: normal;
+}
+.exchanges-container .exchange-actions .exchange-location-panel > .complete-button:disabled {
+  color: #605e57;
+  background: #e8e3d8;
+  border-color: var(--ex-line);
+  opacity: 1;
+  cursor: not-allowed;
+}
+.exchanges-container .exchange-actions .exchange-location-panel > .complete-button:not(:disabled):hover {
+  background: #31435c;
+}
+
+/* The rest of the exchange action buttons use the same visual language. */
+.exchanges-container .exchange-actions > .accept-button,
+.exchanges-container .exchange-actions > .reject-button,
+.exchanges-container .exchange-actions .show-passport-button,
+.exchanges-container .swap-page .swap-actions > button,
+.exchanges-container .swap-page .swap-edit-form > button {
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 10px 18px;
+  margin: 0;
+  min-width: 0;
+  background: var(--ex-ink);
+  border: 1px solid var(--ex-ink);
+  color: #fffdf7;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: normal;
+  box-shadow: none;
+}
+.exchanges-container .exchange-actions > .reject-button,
+.exchanges-container .swap-page .swap-actions > .swap-cancel-button,
+.exchanges-container .swap-page .swap-edit-form > button:last-child {
+  background: transparent;
+  border-color: var(--ex-red);
+  color: var(--ex-red);
+}
+.exchanges-container .exchange-actions > button:disabled,
+.exchanges-container .swap-page .swap-actions > button:disabled,
+.exchanges-container .swap-page .swap-edit-form > button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+.exchanges-container button:focus-visible,
+.exchanges-container select:focus-visible {
+  outline: 2px solid var(--ex-gold);
+  outline-offset: 3px;
+}
+
+/* Nested sent-request page should share the parent width and alignment. */
+.exchanges-container .swap-page {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  text-align: start;
+}
+.exchanges-container .swap-page .swap-request-card {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.exchanges-container .swap-page .swap-actions {
+  gap: 10px;
+}
+.exchanges-container .swap-page .swap-edit-form > button {
+  margin-inline-end: 8px;
+  margin-block-end: 8px;
+}
+
+@media (max-width: 650px) {
+  .exchanges-container .exchange-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 10px;
+    margin: 18px 0 22px;
+  }
+  .exchanges-container .exchange-tabs > button,
+  .exchanges-container .exchange-tabs > button.active {
+    font-size: 14px;
+    min-height: 44px;
+  }
+  .exchanges-container .exchange-actions .exchange-location-panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .exchanges-container .exchange-location-panel > .exchange-location-select,
+  .exchanges-container .exchange-actions .exchange-location-panel > .complete-button {
+    grid-column: 1;
+    grid-row: auto;
+    width: 100%;
+  }
+  .exchanges-container .exchange-actions > .accept-button,
+  .exchanges-container .exchange-actions > .reject-button,
+  .exchanges-container .swap-page .swap-actions > button {
+    flex: 1 1 120px;
+  }
+}
+
+/* Compact, single-column exchange navigation on phones. */
+@media (max-width: 700px) {
+  .exchanges-container .exchange-tabs {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin: 14px 0 20px;
+  }
+  .exchanges-container .exchange-tabs > button,
+  .exchanges-container .exchange-tabs > button.active {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    text-align: start;
+    font-size: 14px;
+    border-bottom: 1px solid var(--ex-line);
+    background: transparent;
+  }
+  .exchanges-container .exchange-tabs > button.active {
+    color: var(--ex-red);
+    border-inline-start: 3px solid var(--ex-gold);
+    background: #f0ebdd;
+  }
+  .exchanges-container .exchange-tabs > button:last-child { border-bottom-color: transparent; }
+}

@@ -655,3 +655,181 @@ button:focus-visible {
   }
 
 }
+
+/* =========================================
+   REWEAR — REAL PASSPORT PAGE CELEBRATION
+   ========================================= */
+
+/* Make the animation area look like a passport leaf */
+
+.stamp-celebration-animation .passport-stamp-scene {
+  position: relative;
+
+  width: 100%;
+  max-width: 360px;
+
+  box-sizing: border-box;
+
+  margin: 14px auto 18px;
+
+  padding: 20px 18px 14px 23px;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(20, 45, 70, 0.10) 0 8px,
+      transparent 8px 100%
+    ),
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 5px,
+      rgba(150, 125, 85, 0.035) 6px
+    ),
+    #F5EFDF;
+
+  border: 1px solid #C7BA91;
+  border-left: 4px double #C7BA91;
+
+  border-radius: 4px;
+
+  box-shadow:
+    0 12px 24px rgba(20, 45, 70, 0.16),
+    inset 0 0 0 5px rgba(199, 186, 145, 0.16);
+
+  overflow: hidden;
+}
+
+/* Inner passport-page decorative border */
+
+.stamp-celebration-animation
+.passport-stamp-scene::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 8px;
+
+  border: 1px dashed rgba(199, 186, 145, 0.8);
+
+  pointer-events: none;
+
+  z-index: 0;
+}
+
+/* Passport identity at the top of the page */
+
+.stamp-celebration-animation
+.passport-stamp-scene::after {
+  content: "REWEAR • EGYPT";
+
+  position: absolute;
+
+  top: 17px;
+  left: 25px;
+
+  color: #203D54;
+
+  font-size: 9px;
+  font-weight: 700;
+
+  letter-spacing: 1.8px;
+
+  z-index: 2;
+}
+
+/* Remove the unnecessary duplicated heading */
+
+.stamp-celebration-animation
+.passport-stamp-scene > h2 {
+  display: none !important;
+}
+
+/* Hide duplicated headers and footers */
+
+.stamp-celebration-animation
+.passport-stamp-header,
+.stamp-celebration-animation
+.passport-stamp-footer {
+  display: none !important;
+}
+
+/* Keep the actual stamp artwork above the page decoration */
+
+.stamp-celebration-animation
+.passport-stamp-art {
+  position: relative;
+  z-index: 1;
+
+  display: block;
+
+  width: 100%;
+  max-width: 320px;
+
+  height: auto;
+
+  margin: 0 auto;
+
+  filter: drop-shadow(0 3px 3px rgba(32, 61, 84, 0.08));
+}
+
+/* Better animation visibility */
+
+.stamp-celebration-animation {
+  width: 100%;
+  max-width: 360px;
+
+  margin: 12px auto;
+}
+
+/* Smaller screens */
+
+@media (max-width: 600px) {
+  .stamp-celebration-animation
+  .passport-stamp-scene {
+    padding: 17px 12px 10px 17px;
+  }
+
+  .stamp-celebration-animation
+  .passport-stamp-scene::after {
+    left: 20px;
+    font-size: 8px;
+  }
+}
+
+/* Actual passport is opened separately; this dialog only confirms the unlock. */
+.stamp-celebration-stamp-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+  margin: 22px auto 24px;
+  max-width: 340px;
+}
+
+.stamp-celebration-stamp-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  color: var(--navy);
+  background: #F7F0E3;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.stamp-celebration-stamp-dot {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 9px;
+  border-radius: 50%;
+  background: var(--celebration-stamp-color, var(--burgundy));
+}
+
+.stamp-celebration-dialog[dir="rtl"]
+.stamp-celebration-stamp-name {
+  font-family: var(--arabic, Tahoma, sans-serif);
+}
+
