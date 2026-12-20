@@ -1,0 +1,300 @@
+/* ReWear Explore: compact search, category popover and optional filters. */
+.clothing-explore-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+  width: 100%;
+  margin: 0 0 26px;
+}
+
+.clothing-search-area {
+  position: relative;
+  z-index: 8;
+  min-width: 0;
+}
+
+.clothing-search-area .clothing-search {
+  width: 100%;
+}
+
+.clothing-category-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  inset-inline: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+  box-shadow: 0 14px 32px rgba(20, 45, 70, 0.14);
+}
+
+.clothing-category-option {
+  min-width: 0;
+  min-height: 42px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--ivory);
+  color: var(--navy);
+  font: inherit;
+  font-size: 13px;
+  text-align: start;
+  cursor: pointer;
+}
+
+.clothing-category-option:hover,
+.clothing-category-option.active {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: var(--ivory);
+}
+
+.clothing-selected-category {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--sand);
+  color: var(--navy);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.clothing-filter-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--navy);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.clothing-filter-toggle:hover,
+.clothing-filter-toggle[aria-expanded="true"] {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: var(--ivory);
+}
+
+.clothing-filter-count {
+  display: inline-grid;
+  min-width: 19px;
+  height: 19px;
+  place-items: center;
+  padding: 0 5px;
+  border-radius: 20px;
+  background: var(--burgundy);
+  color: var(--ivory);
+  font-size: 11px;
+}
+
+.clothing-explore-tools .clothing-filter-controls {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+}
+
+.clothing-explore-tools .clothing-filter-controls select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--ivory);
+  color: var(--navy);
+  font: inherit;
+  font-size: 13px;
+}
+
+.clothing-explore-tools .clothing-clear-filters {
+  min-height: 44px;
+  padding: 9px 14px;
+  border: 1px solid var(--navy);
+  border-radius: 4px;
+  background: var(--navy);
+  color: var(--ivory);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.clothing-explore-tools .clothing-clear-filters:hover {
+  border-color: var(--burgundy);
+  background: var(--burgundy);
+}
+
+@media (max-width: 700px) {
+  .clothing-explore-tools {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+
+  .clothing-filter-toggle {
+    min-height: 46px;
+    padding: 9px 11px;
+    font-size: 12px;
+  }
+
+  .clothing-category-menu {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    padding: 10px;
+  }
+
+  .clothing-category-option {
+    min-height: 42px;
+    padding: 9px 10px;
+    font-size: 12px;
+  }
+
+  .clothing-explore-tools .clothing-filter-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .clothing-explore-tools .clothing-clear-filters {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .clothing-explore-tools {
+    grid-template-columns: 1fr;
+  }
+
+  .clothing-filter-toggle {
+    width: 100%;
+  }
+}
+
+
+/* Final Explore toolbar refinements: stable sizing, responsive search and a usable category popover. */
+.clothing-explore-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.clothing-explore-tools .clothing-search-area {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.clothing-explore-tools .clothing-search {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 54px;
+  margin: 0;
+  padding: 5px 16px;
+  gap: 12px;
+}
+
+.clothing-explore-tools .clothing-search input {
+  display: block;
+  flex: 1 1 0;
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  margin: 0;
+  padding: 8px 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.clothing-explore-tools .clothing-filter-toggle {
+  align-self: stretch;
+  min-height: 54px;
+}
+
+.clothing-explore-tools .clothing-category-menu {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  max-height: min(360px, 60vh);
+  overflow-y: auto;
+}
+
+.clothing-explore-tools .clothing-category-option {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-width: 0;
+  text-align: start;
+}
+
+@media (max-width: 700px) {
+  .clothing-explore-tools {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+
+  .clothing-explore-tools .clothing-search {
+    min-height: 50px;
+    padding-inline: 12px;
+  }
+
+  .clothing-explore-tools .clothing-filter-toggle {
+    min-height: 50px;
+    padding-inline: 12px;
+  }
+
+  .clothing-explore-tools .clothing-category-menu {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 11px;
+  }
+}
+
+@media (max-width: 380px) {
+  .clothing-explore-tools {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .clothing-explore-tools .clothing-filter-toggle {
+    width: 100%;
+  }
+
+  .clothing-explore-tools .clothing-category-menu {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

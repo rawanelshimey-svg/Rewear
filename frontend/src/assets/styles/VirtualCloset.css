@@ -1,0 +1,277 @@
+/* ReWear personal wardrobe — scoped to avoid changing Explore. */
+.rw-closet-page { background: radial-gradient(ellipse at 50% 20%,#fffaf0 0%,#f2e7d5 72%,#eadbc7 100%); min-height: 80vh; }
+.rw-closet-page .clothing-heading { padding-block: 28px 20px; }
+.rw-closet-page .clothing-heading h1 { color:#142d46; }
+.rw-closet { --closet-navy:#142d46; --closet-gold:#b59a60; --closet-burgundy:#91383d; color:var(--closet-navy); max-width:1100px; margin:0 auto; }
+.rw-closet button,.rw-closet input,.rw-closet select { font:inherit; }
+.rw-closet button { cursor:pointer; }
+.rw-closet button:focus-visible,.rw-closet input:focus-visible,.rw-closet select:focus-visible { outline:2px solid #91383d; outline-offset:3px; }
+.rw-closet button:disabled { opacity:.48; cursor:not-allowed; }
+.rw-closet-toolbar { display:flex; flex-direction:column; gap:14px; padding: 6px 0 24px; }
+.rw-closet-tabs { display:flex; flex-wrap:wrap; justify-content:center; gap:8px 18px; }
+.rw-closet-tabs button { border:0; border-bottom:2px solid transparent; background:transparent; color:#655643; padding:8px 3px; font-size:.88rem; }
+.rw-closet-tabs button[aria-pressed=true] { border-color:#91383d; color:#91383d; font-weight:600; }
+.rw-closet-tabs span { font-size:.72em; opacity:.8; margin-inline-start:3px; }
+.rw-closet-filters { display:flex; justify-content:center; align-items:center; gap:8px; width:100%; }
+.rw-closet .rw-closet-filters input,.rw-closet .rw-closet-filters select { box-sizing:border-box; min-width:0; max-width:100%; height:36px; min-height:36px; margin:0; background:#fffaf0; color:#142d46; border:1px solid #c8b394; border-radius:3px; padding:6px 9px; font-size:13px; line-height:1.2; }
+.rw-closet-filters input { width:min(240px,55%); }
+.rw-closet-filters select { width:min(160px,42%); }
+.rw-closet .rw-closet-filters input:focus-visible,.rw-closet .rw-closet-filters select:focus-visible { outline:2px solid #91383d; outline-offset:1px; }
+@media(max-width:600px){ .rw-closet .rw-closet-filters input,.rw-closet .rw-closet-filters select { height:34px; min-height:34px; padding:5px 8px; font-size:12px; } .rw-closet-filters { gap:6px; } .rw-closet-filters input { width:min(175px,55%); } .rw-closet-filters select { width:min(135px,42%); } }
+.rw-closet-cabinet { position:relative; isolation:isolate; border:1px solid #806043; padding:14px 15px 19px; border-radius:4px 4px 2px 2px; background:repeating-linear-gradient(89deg,transparent 0px,rgba(84,46,19,.055) 1px,transparent 3px,transparent 11px),linear-gradient(90deg,#98734f,#d0b18a 3%,#b28b62 8%,#c6a37a 50%,#b08a63 92%,#dbb88d 97%,#92704d); box-shadow:0 20px 36px #63412133,0 5px 10px #50321932,inset 0 0 4px #50331d66; }
+.rw-closet-crown,.rw-closet-base { height:13px; margin:-8px -10px 8px; border-radius:2px; background:linear-gradient(180deg,#e1c49b,#b8956a 30%,#91704d 70%,#755234); box-shadow:0 3px 5px #50321936; }
+.rw-closet-base { margin:8px -10px -12px; height:15px; background:linear-gradient(180deg,#e0bd91,#9b744e 38%,#725032); }
+.rw-closet-interior { background:#e4d2b9; border:1px solid #7d5e43; box-shadow:inset 0 0 25px #6c513d55; }
+.rw-closet-compartment { position:relative; min-width:0; background:repeating-linear-gradient(90deg,transparent 0px,rgba(94,71,45,.035) 1px,transparent 2px,transparent 32px),linear-gradient(180deg,#c8b49a 0%,#e6d6bf 10%,#eee0ca 47%,#dfcdb1 100%); box-shadow:inset 7px 0 12px #63472c1c,inset -7px 0 12px #63472c1c; padding:12px 14px 14px; }
+.rw-closet-compartment::before { content:""; position:absolute; top:0; inset-inline:12px; height:5px; background:linear-gradient(90deg,#e5ce94,#fff5c8 30%,#fff8df 65%,#e5ce94); box-shadow:0 4px 16px 3px #fff3cb88; pointer-events:none; }
+.rw-closet-compartment h3 { font-size:.72rem; text-transform:uppercase; font-weight:600; letter-spacing:.14em; color:#735b40; text-align:center; margin:9px 0 14px; }
+.rw-closet-compartment h3 span { letter-spacing:0; opacity:.7; font-weight:400; margin-inline-start:4px; }
+.rw-closet-items { display:flex; align-items:flex-start; gap:12px; overflow-x:auto; padding:7px 2px 12px; scrollbar-color:#a88b65 #e1d0b6; scrollbar-width:thin; }
+.rw-closet-rail .rw-closet-items { position:relative; padding-top:5px; min-height:245px; }
+.rw-closet-rail .rw-closet-items::before { content:""; position:absolute; top:4px; left:0; right:0; height:7px; background:linear-gradient(180deg,#e8d2a0,#b29962 50%,#7d643c 100%); border-radius:5px; box-shadow:0 3px 5px #7f64384f; pointer-events:none; }
+.rw-closet-piece { position:relative; display:flex; flex:0 0 clamp(112px,17vw,174px); flex-direction:column; align-items:center; justify-content:flex-start; gap:5px; border:0; border-radius:4px; padding:0 3px 7px; background:transparent; color:#142d46; min-width:0; text-align:center; transition:transform .18s ease,background .18s ease; }
+.rw-closet-piece:hover { transform:translateY(-2px); background:#fffaf03d; }
+.rw-closet-hanger { width:80%; height:43px; display:block; margin-top:-1px; margin-bottom:-11px; position:relative; z-index:1; flex-shrink:0; }
+.rw-closet-photo { width:100%; height:clamp(128px,19vw,210px); display:grid; place-items:center; position:relative; z-index:2; }
+.rw-closet-photo img { display:block; width:100%; height:100%; object-fit:contain; filter:drop-shadow(3px 6px 4px #4c321f30); }
+.rw-closet-name { display:block; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:.82rem; font-weight:600; }
+.rw-closet-status { font-size:.71rem; line-height:1.3; color:#665136; background:#fff5e0bb; border-radius:3px; padding:3px 8px; display:inline-block; width:fit-content; }
+.rw-closet-status.listed { color:#345e40; background:#e9efdf; }
+.rw-closet-status.reserved { color:#803a3c; background:#f7e4dc; }
+.rw-closet-status.unavailable { color:#635e58; background:#e8e2d9; }
+.rw-closet-piece small,.rw-closet-detail small { font-size:.67rem; color:#865a40; }
+.rw-closet-lower { display:grid; grid-template-columns:1fr 1fr; border-top:11px solid #a4815d; box-shadow:0 -3px 0 #d9b990; }
+.rw-closet-lower .rw-closet-compartment+.rw-closet-compartment { border-inline-start:9px solid #ad8b65; }
+.rw-closet-shelf .rw-closet-items { min-height:140px; }
+.rw-closet-shelf .rw-closet-piece { flex-basis:clamp(86px,14vw,132px); }
+.rw-closet-shelf .rw-closet-photo { height:clamp(70px,12vw,126px); }
+.rw-closet-empty { align-self:center; width:100%; text-align:center; color:#78654e; font-size:.83rem; margin:28px 0; }
+.rw-closet-placeholder { display:grid; place-items:center; text-align:center; width:100%; height:100%; padding:10px; border:1px dashed #bda98c; color:#8d765b; background:#fff6e8aa; font-size:.78rem; }
+.rw-closet-add { display:block; margin:26px auto 0; padding:12px 28px; color:#91383d; border:1px solid #b49a71; background:#fffaf0; border-radius:4px; }
+.rw-closet-no-results,.rw-closet-login { text-align:center; color:#78654e; margin:18px 0; }
+.rw-closet-no-results button,.rw-closet-textbtn { border:0; background:transparent; color:#91383d; text-decoration:underline; padding:3px; }
+/* Native modal: keyboard focus, escape and backdrop supported. */
+.rw-closet-dialog { position:fixed; margin:auto; inset:0; border:1px solid #bda98c; border-radius:8px; width:min(780px,calc(100% - 28px)); max-height:calc(100dvh - 28px); padding:0; background:#fff9ee; color:#142d46; overflow:auto; box-shadow:0 18px 70px #17120d44; }
+.rw-closet-dialog:not([open]) { display:none; }
+.rw-closet-dialog::backdrop { background:#201b19a6; backdrop-filter:blur(3px); }
+.rw-closet-detail { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); position:relative; }
+.rw-closet-detail-image { min-height:350px; background:#e9dbc6; display:grid; place-items:center; padding:16px; }
+.rw-closet-detail-image img { width:100%; max-height: min(68dvh,520px); object-fit:contain; }
+.rw-closet-detail-info { padding:32px 22px 24px; min-width:0; }
+.rw-closet-detail-info h2 { font-size:1.12rem!important; color:#142d46; margin:0 28px 12px 0; }
+.rw-closet-x { position:absolute; z-index:5; top:10px; inset-inline-end:10px; border:1px solid #c4b397; border-radius:50%; width:36px; height:36px; color:#142d46; background:#fffaf0; line-height:1; font-size:24px!important; }
+.rw-closet-description { font-size:1.22rem; overflow-wrap:anywhere; margin:12px 0; white-space:pre-wrap; }
+.rw-closet-detail dl { margin:16px 0; }
+.rw-closet-detail dl div { display:flex; justify-content:space-between; gap:10px; padding:8px 0; border-bottom:1px solid #e3d6c1; font-size:.85rem; }
+.rw-closet-detail dd { margin:0; text-align:end; overflow-wrap:anywhere; }
+.rw-closet-detail dt,.rw-closet-hint { color:#806d55; }
+.rw-closet-hint,.rw-closet-error { font-size:.82rem; line-height:1.45; }
+.rw-closet-error { color:#91383d; }
+.rw-closet-primary { width:100%; padding:12px; background:#142d46; color:#fff9ee; border:0; border-radius:4px; }
+.rw-closet-detail-actions { display:flex; gap:10px; margin-top:12px; }
+.rw-closet-detail-actions button { flex:1; padding:9px; border:1px solid #c2ac8a; background:transparent; color:#142d46; border-radius:3px; }
+.rw-closet-detail-actions button:last-child { color:#91383d; }
+@media(max-width:600px){ .rw-closet-page { padding-inline:12px!important; } .rw-closet-page .clothing-heading { padding-block:20px 12px; } .rw-closet-tabs { gap:3px 9px; } .rw-closet-tabs button { font-size:.76rem; } .rw-closet-cabinet { padding:10px 9px 14px; } .rw-closet-crown { margin-inline:-5px; } .rw-closet-base { margin-inline:-5px; margin-bottom:-8px; } .rw-closet-compartment { padding-inline:7px; } .rw-closet-rail .rw-closet-items { min-height:210px; } .rw-closet-items { gap:6px; } .rw-closet-piece { flex-basis:112px; } .rw-closet-lower .rw-closet-compartment+.rw-closet-compartment { border-inline-start-width:5px; } .rw-closet-shelf .rw-closet-piece { flex-basis:83px; } .rw-closet-compartment h3 { font-size:.63rem; letter-spacing:.07em; } .rw-closet-detail { grid-template-columns:1fr; } .rw-closet-detail-image { min-height:0; max-height:40dvh; padding:8px; } .rw-closet-detail-image img { max-height:36dvh; } .rw-closet-detail-info { padding:17px; } }
+@media(prefers-reduced-motion:reduce){.rw-closet-piece{transition:none;}}
+.rw-closet-rail .rw-closet-items::before { display:none; }
+.rw-closet-rail::after { content:""; position:absolute; top:51px; left:14px; right:14px; height:7px; background:linear-gradient(180deg,#e8d2a0,#b29962 50%,#7d643c 100%); border-radius:5px; box-shadow:0 3px 5px #7f64384f; pointer-events:none; }
+.rw-closet-rail .rw-closet-items { z-index:1; }
+@media(max-width:600px){.rw-closet-rail::after{top:49px;left:7px;right:7px;}}
+
+/* Keep the Arabic closet in reading order and avoid clipped shelf items. */
+.rw-closet[dir="rtl"] .rw-closet-items { direction:rtl; }
+.rw-closet[dir="ltr"] .rw-closet-items { direction:ltr; }
+.rw-closet .rw-closet-items { scrollbar-width:thin; }
+.rw-closet .rw-closet-items::-webkit-scrollbar { height:4px; }
+.rw-closet .rw-closet-items::-webkit-scrollbar-track { background:transparent; }
+.rw-closet .rw-closet-items::-webkit-scrollbar-thumb { background:#a88b65; border-radius:8px; }
+.rw-closet .rw-closet-shelf .rw-closet-items { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,85px),1fr)); align-items:start; gap:12px 8px; overflow:visible; }
+.rw-closet .rw-closet-shelf .rw-closet-piece { width:100%; min-width:0; max-width:142px; justify-self:center; box-sizing:border-box; }
+.rw-closet .rw-closet-shelf .rw-closet-photo { height:clamp(68px,11vw,120px); min-width:0; }
+.rw-closet .rw-closet-photo img { min-width:0; max-width:100%; }
+.rw-closet .rw-closet-shelf .rw-closet-empty { grid-column:1/-1; }
+.rw-closet .rw-closet-piece .rw-closet-name { white-space:normal; overflow-wrap:anywhere; line-height:1.3; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+@media(max-width:600px){ .rw-closet .rw-closet-shelf .rw-closet-items { grid-template-columns:repeat(auto-fit,minmax(min(100%,70px),1fr)); gap:10px 5px; } .rw-closet .rw-closet-shelf .rw-closet-photo { height:76px; } }
+
+/* FULL-ROOM WARDROBE — the page itself is the cabinet, below the site nav. */
+main.clothing-page.rw-closet-page {
+  --rw-wood: repeating-linear-gradient(90deg,transparent 0px,rgba(87,54,30,.045) 1px,transparent 3px,transparent 13px),linear-gradient(100deg,#c1a17b,#e0c6a2 32%,#d4b68f 70%,#b8956d);
+  width:100% !important; max-width:none !important; min-height:calc(100dvh - 76px); box-sizing:border-box;
+  padding:0 !important; margin:0 !important; background:var(--rw-wood);
+  display:flex; flex-direction:column; color:#142d46;
+}
+main.rw-closet-page .clothing-heading {
+  display:flex !important; flex-direction:row !important; align-items:center !important; justify-content:space-between !important;
+  box-sizing:border-box; width:100%; max-width:none; gap:12px; margin:0 !important; padding:16px clamp(16px,3vw,46px) !important;
+  text-align:start !important; background:linear-gradient(180deg,#ead8bb,#d4b58e); border:0; border-top:3px solid #ad8a56; border-bottom:1px solid #ac8962;
+  box-shadow:inset 0 1px #fff3da,inset 0 -1px #f4dfbc;
+}
+main.rw-closet-page .clothing-heading-copy { max-width:none; margin:0; min-width:0; }
+main.rw-closet-page .clothing-heading .welcome-tagline,
+main.rw-closet-page .clothing-heading-copy > p { display:none !important; }
+main.rw-closet-page .clothing-heading h1 { margin:0 !important; font-size:clamp(25px,3.2vw,45px) !important; line-height:1.2; letter-spacing:normal; color:#142d46; }
+main.rw-closet-page .clothing-page-actions { display:flex !important; flex-direction:row; width:auto !important; margin:0 !important; justify-content:flex-end; align-items:center; gap:8px; flex-wrap:wrap; }
+main.rw-closet-page .clothing-page-action { min-height:34px !important; padding:7px 12px !important; width:auto !important; font-size:12px !important; margin:0 !important; }
+main.rw-closet-page .clothing-page-action.secondary { color:#142d46; border:1px solid #aa8b64; background:#fff4df9c; text-decoration:none; }
+main.rw-closet-page .clothing-wardrobe-section { flex:1; display:flex; flex-direction:column; width:100%; max-width:none; margin:0; padding:0; min-width:0; }
+main.rw-closet-page .rw-closet { width:100%; max-width:none; margin:0; flex:1; display:flex; flex-direction:column; min-width:0; }
+main.rw-closet-page .rw-closet-toolbar { flex-direction:row; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px 18px; padding:8px clamp(16px,3vw,46px) 11px; background:linear-gradient(180deg,#dfc39d,#e6cfaf); border-bottom:1px solid #94734d; box-shadow:inset 0 1px #f8e6cb; }
+main.rw-closet-page .rw-closet-tabs { justify-content:flex-start; gap:4px 14px; }
+main.rw-closet-page .rw-closet-tabs button { padding:5px 2px; font-size:.8rem; color:#554431; }
+main.rw-closet-page .rw-closet-tabs button[aria-pressed=true] { color:#91383d; }
+main.rw-closet-page .rw-closet-filters { width:auto; flex:0 1 auto; justify-content:flex-end; }
+main.rw-closet-page .rw-closet-filters input { width:clamp(140px,18vw,220px); }
+main.rw-closet-page .rw-closet-filters select { width:clamp(110px,13vw,155px); }
+main.rw-closet-page .rw-closet-cabinet { flex:1; display:flex; flex-direction:column; width:100%; box-sizing:border-box; padding:0 12px 0; border:0; border-radius:0; background:var(--rw-wood); box-shadow:none; }
+main.rw-closet-page .rw-closet-crown { height:15px; flex:none; margin:0 -12px; border-radius:0; background:linear-gradient(180deg,#f0d7b4,#bc9b70 30%,#91704d 80%,#795b3e); box-shadow:0 3px 6px #50321944; z-index:2; }
+main.rw-closet-page .rw-closet-interior { flex:1; min-height:0; display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); border:0; border-inline:1px solid #9a7954; background:#b28d65; box-shadow:none; gap:12px; }
+main.rw-closet-page .rw-closet-compartment { padding:13px clamp(12px,2vw,28px) 18px; background:repeating-linear-gradient(90deg,transparent 0px,rgba(94,71,45,.04) 1px,transparent 2px,transparent 44px),linear-gradient(180deg,#c9b396,#eee0ca 14%,#e8d7bd 72%,#ccb293); box-shadow:inset 9px 0 20px #63472c24,inset -9px 0 20px #63472c24; }
+main.rw-closet-page .rw-closet-compartment::before { inset-inline:12px; height:5px; }
+main.rw-closet-page .rw-closet-compartment h3 { margin:7px 0 14px; font-size:.76rem; }
+main.rw-closet-page .rw-closet-rail { min-height:350px; }
+main.rw-closet-page .rw-closet-rail::after { top:49px; inset-inline:clamp(12px,2vw,28px); height:8px; }
+main.rw-closet-page .rw-closet-rail .rw-closet-items { padding-top:9px; min-height:250px; }
+main.rw-closet-page .rw-closet-rail .rw-closet-piece { flex-basis:clamp(112px,14vw,190px); }
+main.rw-closet-page .rw-closet-rail .rw-closet-photo { height:clamp(135px,20vw,255px); }
+main.rw-closet-page .rw-closet-lower { display:grid; grid-template-columns:1fr; grid-template-rows:auto auto; align-content:stretch; gap:12px; border:0; box-shadow:none; }
+main.rw-closet-page .rw-closet-lower .rw-closet-compartment+.rw-closet-compartment { border:0; }
+main.rw-closet-page .rw-closet-shelf .rw-closet-items { grid-template-columns:repeat(auto-fit,minmax(min(100%,105px),1fr)); min-height:110px; gap:10px; align-items:end; }
+main.rw-closet-page .rw-closet-shelf .rw-closet-photo { height:clamp(78px,11vw,150px); }
+main.rw-closet-page .rw-closet-base { height:20px; flex:none; border-radius:0; margin:0 -12px; background:linear-gradient(180deg,#e4c59c,#b68f63 24%,#84603f 80%,#654a33); box-shadow:0 -2px 6px #5d442c35; }
+main.rw-closet-page .rw-closet-add { display:block; margin:0; width:100%; padding:11px 16px; border:0; border-top:1px solid #efd6b1; border-radius:0; background:linear-gradient(180deg,#d9ba94,#c4a078); color:#142d46; font-size:13px; font-weight:600; }
+main.rw-closet-page .rw-closet-no-results { margin:0; padding:8px; background:#f6e8d1; }
+main.rw-closet-page .clothing-message { margin:0; border-radius:0; }
+@media(max-width:900px){
+ main.rw-closet-page .rw-closet-toolbar { flex-direction:column; align-items:stretch; }
+ main.rw-closet-page .rw-closet-tabs,main.rw-closet-page .rw-closet-filters { justify-content:center; }
+ main.rw-closet-page .rw-closet-interior { grid-template-columns:1fr; gap:9px; }
+ main.rw-closet-page .rw-closet-lower { grid-template-columns:1fr 1fr; grid-template-rows:auto; gap:9px; }
+ main.rw-closet-page .rw-closet-rail { min-height:0; }
+ main.rw-closet-page .rw-closet-rail .rw-closet-items { min-height:210px; }
+}
+@media(max-width:600px){
+ main.rw-closet-page .clothing-heading { padding:12px 10px !important; gap:6px; }
+ main.rw-closet-page .clothing-heading h1 { font-size:clamp(21px,6vw,29px) !important; }
+ main.rw-closet-page .clothing-page-actions { gap:5px; }
+ main.rw-closet-page .clothing-page-action { min-height:30px !important; padding:5px 7px !important; font-size:11px !important; }
+ main.rw-closet-page .rw-closet-toolbar { padding:5px 7px 9px; gap:6px; }
+ main.rw-closet-page .rw-closet-tabs { gap:2px 8px; }
+ main.rw-closet-page .rw-closet-tabs button { font-size:.73rem; }
+ main.rw-closet-page .rw-closet-filters input { width:min(175px,55%); }
+ main.rw-closet-page .rw-closet-filters select { width:min(135px,42%); }
+ main.rw-closet-page .rw-closet-cabinet { padding:0 6px; }
+ main.rw-closet-page .rw-closet-crown,main.rw-closet-page .rw-closet-base { margin-inline:-6px; }
+ main.rw-closet-page .rw-closet-compartment { padding:12px 8px 12px; }
+ main.rw-closet-page .rw-closet-rail::after { top:49px; inset-inline:8px; height:6px; }
+ main.rw-closet-page .rw-closet-rail .rw-closet-items { min-height:170px; }
+ main.rw-closet-page .rw-closet-rail .rw-closet-piece { flex-basis:112px; }
+ main.rw-closet-page .rw-closet-rail .rw-closet-photo { height:132px; }
+ main.rw-closet-page .rw-closet-lower { grid-template-columns:1fr; gap:8px; }
+ main.rw-closet-page .rw-closet-shelf .rw-closet-items { grid-template-columns:repeat(auto-fit,minmax(min(100%,80px),1fr)); min-height:80px; gap:8px 6px; }
+ main.rw-closet-page .rw-closet-shelf .rw-closet-photo { height:85px; }
+}
+
+/* Demo wardrobe pieces are clearly labelled and remain separate from user listings. */
+.rw-closet-demo-note {
+  margin: 0;
+  padding: 7px clamp(16px, 3vw, 46px);
+  border-bottom: 1px solid #c5a77f;
+  background: #f2e4cc;
+  color: #725a3e;
+  text-align: center;
+  font-size: .73rem;
+  line-height: 1.4;
+}
+
+.rw-closet-status.demo {
+  color: #73512c;
+  background: #f6e8c9;
+  border: 1px solid #d9c198;
+}
+
+.rw-closet-demo-piece .rw-closet-status {
+  margin-top: 1px;
+}
+
+@media (max-width: 600px) {
+  .rw-closet-demo-note {
+    padding: 6px 12px;
+    font-size: .67rem;
+  }
+}
+
+
+/* ReWear organized wardrobe — only the wardrobe page is affected. */
+main.rw-closet-page .rw-closet-toolbar { gap: 12px 20px; align-items: center; padding-block: 10px 12px; }
+main.rw-closet-page .rw-closet-filters { display: flex; flex: 0 1 420px; width: auto; gap: 9px; align-items: center; }
+.rw-closet .rw-closet-search-field, .rw-closet .rw-closet-category-field {
+  display:flex; align-items:center; gap:8px; min-width:0; height:42px;
+  border:1px solid #bca583; border-radius:24px; box-sizing:border-box;
+  background:#fbf5e9; color:#142d46; padding-inline:12px;
+  transition:border-color .15s, box-shadow .15s;
+}
+.rw-closet .rw-closet-search-field { flex:1 1 0; }
+.rw-closet .rw-closet-category-field { flex:0 1 46%; position:relative; }
+.rw-closet .rw-closet-search-field:focus-within, .rw-closet .rw-closet-category-field:focus-within { border-color:#91383d; box-shadow:0 0 0 2px #91383d22; }
+.rw-closet .rw-closet-filters svg { width:17px; height:17px; flex:none; color:#806743; pointer-events:none; }
+main.rw-closet-page .rw-closet .rw-closet-filters input,
+main.rw-closet-page .rw-closet .rw-closet-filters select {
+  display:block; flex:1 1 0; width:100%; min-width:0; max-width:100%; height:100%; min-height:0;
+  box-sizing:border-box; border:0; outline:0; box-shadow:none; border-radius:0;
+  background:transparent; color:#142d46; padding:0; margin:0; font-size:13px;
+}
+main.rw-closet-page .rw-closet .rw-closet-filters input:focus-visible,
+main.rw-closet-page .rw-closet .rw-closet-filters select:focus-visible { outline:0; }
+.rw-closet .rw-closet-filters input::placeholder { color:#806e58; opacity:1; }
+.rw-closet .rw-closet-filters input::-webkit-search-cancel-button { display:none; }
+.rw-closet .rw-closet-search-clear { flex:none; display:grid; place-items:center; width:26px; height:28px; min-width:0; min-height:0; margin:0; padding:0; border:0; border-radius:50%; background:transparent; box-shadow:none; color:#91383d; font-size:20px; line-height:1; }
+.rw-closet .rw-closet-category-field select { appearance:none; cursor:pointer; padding-inline-end:18px!important; text-overflow:ellipsis; }
+.rw-closet .rw-closet-category-chevron { position:absolute; inset-inline-end:9px; }
+.rw-closet .rw-closet-category-field option { background:#fbf5e9; color:#142d46; }
+main.rw-closet-page .rw-closet-interior.rw-closet-organized { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; align-items:stretch; align-content:start; }
+main.rw-closet-page .rw-closet-organized.rw-closet-single-group { grid-template-columns:minmax(0,1fr); }
+main.rw-closet-page .rw-closet-organized .rw-closet-compartment { min-width:0; min-height:0; border-bottom:7px solid #ae8b63; box-shadow:inset 7px 0 18px #63472c24,inset -7px 0 18px #63472c24; }
+main.rw-closet-page .rw-closet-organized .rw-closet-rail .rw-closet-items { min-height:0; padding-block:9px 10px; align-items:flex-start; }
+main.rw-closet-page .rw-closet-organized .rw-closet-rail .rw-closet-piece { flex:0 0 clamp(112px,12vw,165px); }
+main.rw-closet-page .rw-closet-organized .rw-closet-rail .rw-closet-photo { height:clamp(135px,17vw,208px); }
+main.rw-closet-page .rw-closet-organized .rw-closet-shelf .rw-closet-items { grid-template-columns:repeat(auto-fill,minmax(min(100%,108px),1fr)); gap:12px 8px; align-items:start; }
+main.rw-closet-page .rw-closet-organized .rw-closet-shelf .rw-closet-photo { height:clamp(85px,10vw,130px); }
+.rw-closet-organized .rw-closet-photo img { object-position:center; }
+.rw-closet-organized .rw-closet-name { min-height:2.6em; }
+.rw-closet-dialog .rw-closet-description { font-size:1rem; line-height:1.55; }
+@media(max-width:900px){
+  main.rw-closet-page .rw-closet-toolbar { align-items:stretch; }
+  main.rw-closet-page .rw-closet-filters { flex:0 0 auto; width:100%; max-width:480px; align-self:center; }
+}
+@media(max-width:650px){
+  main.rw-closet-page .rw-closet-toolbar { gap:8px; padding:8px 10px 10px; }
+  main.rw-closet-page .rw-closet-tabs { justify-content:flex-start; flex-wrap:nowrap; overflow-x:auto; gap:12px; scrollbar-width:thin; }
+  main.rw-closet-page .rw-closet-tabs button { flex:none; min-height:36px; white-space:nowrap; }
+  main.rw-closet-page .rw-closet-filters { gap:6px; }
+  .rw-closet .rw-closet-search-field,.rw-closet .rw-closet-category-field { height:42px; padding-inline:9px; gap:5px; }
+  .rw-closet .rw-closet-category-field { flex-basis:45%; }
+  .rw-closet .rw-closet-filters svg { width:15px; height:15px; }
+  main.rw-closet-page .rw-closet .rw-closet-filters input,main.rw-closet-page .rw-closet .rw-closet-filters select { font-size:12px; }
+  main.rw-closet-page .rw-closet-interior.rw-closet-organized { grid-template-columns:minmax(0,1fr); gap:8px; }
+  main.rw-closet-page .rw-closet-organized .rw-closet-compartment { padding:12px 8px; border-bottom-width:5px; }
+  main.rw-closet-page .rw-closet-organized .rw-closet-rail .rw-closet-piece { flex:0 0 108px; }
+  main.rw-closet-page .rw-closet-organized .rw-closet-rail .rw-closet-photo { height:135px; }
+  main.rw-closet-page .rw-closet-organized .rw-closet-shelf .rw-closet-items { grid-template-columns:repeat(auto-fill,minmax(min(100%,90px),1fr)); gap:10px 5px; }
+  main.rw-closet-page .rw-closet-organized .rw-closet-shelf .rw-closet-photo { height:86px; }
+  .rw-closet-organized .rw-closet-name { font-size:.75rem; }
+}
+
+/* Keep every garment inside its allocated photo area, including long dresses. */
+.rw-closet .rw-closet-organized .rw-closet-photo {
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0; min-height:0; min-width:0; overflow:hidden;
+  box-sizing:border-box; padding:3px;
+}
+.rw-closet .rw-closet-organized .rw-closet-photo > img {
+  display:block; flex:0 1 auto; width:100%; height:100%;
+  min-width:0; min-height:0; max-width:100%; max-height:100%;
+  object-fit:contain; object-position:center;
+}
+.rw-closet .rw-closet-organized .rw-closet-photo > .rw-closet-placeholder {
+  box-sizing:border-box; min-height:0; min-width:0; overflow:hidden;
+}
